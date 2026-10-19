@@ -23,7 +23,7 @@ Limits that pertain to the usage of {{site.data.keyword.cloudantfull}} databases
 
 |Description|Limit|
 |--|--|
-|Database count|200 (default) on Standard Plan. You can contact {{site.data.keyword.cloudant_short_notm}} support if you need more databases.|
+|Database count|200 (default). You can contact {{site.data.keyword.cloudant_short_notm}} support if you need more databases.|
 |Database size|Consult the {{site.data.keyword.cloudant_short_notm}} team if your database is likely to exceed 5 TB in size|
 |Partition size|10 GB|
 {: caption="Limits for databases" caption-side="top"}
@@ -73,3 +73,13 @@ errors](/docs/apis/cloudant/cloudant-gen2#getreplicationdocument){: external}.
 |`_search`|200|
 |`_find` when using `text` index|200|
 {: caption="Limits for query results" caption-side="top"}
+
+## Instances
+{: #instances-overview}
+
+|Description|Standard plan|Isolated plan|
+|--|--|--|
+|Instance storage|Unlimited|16 TB of physical storage|
+{: caption="Limits for instances" caption-side="top"}
+
+For more information about plans, see [Plans and provisioning](/docs/cloudant-gen2?topic=cloudant-gen2-plans-and-provisioning#plan-summary). For information about how data storage is billed, see [Usage and charges](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges#data-usage).

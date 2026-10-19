@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-09-17"
+lastupdated: "2026-10-09"
 
 keywords: cloudant gen 2 overview
 
@@ -33,10 +33,10 @@ Gen 2 databases are built on {{site.data.keyword.cloud}}’s latest platform, ba
 
 | Category                     | Gen 1                                                            | Gen 2                                             |
 |-----------------------------|-------------------------------------------------------------------|---------------------------------------------------|
-| Regions                     | Dallas (us-south) <br> Sao Paulo (br-sao) <br> Toronto (ca-tor) <br> Washington (us-east) <br> Frankfurt (eu-de) <br> London (eu-gb) <br> Madrid (eu-es) <br> Osaka (jp-osa) <br> Sydney (au-syd) <br> Tokyo (jp-tok) | Dallas (us-south) <br> Washington (us-east) <br> Frankfurt (eu-de) <br> London (eu-gb) <br> Madrid (eu-es) <br> Sydney (au-syd)  |
-| Database editions           | Cloudant Standard <br> Cloudant Standard Dedicated | Cloudant Standard  |
-| Endpoints                   |Public endpoints <br>  Private endpoints (dedicated-only)                          | Public endpoints <br> Private endpoints                                |
-| Hosting models              | Multi-tenant <br> Dedicated  | Multi-tenant                                 |
+| Regions                     | Dallas (us-south) <br> Sao Paulo (br-sao) <br> Toronto (ca-tor) <br> Washington (us-east) <br> Frankfurt (eu-de) <br> London (eu-gb) <br> Madrid (eu-es) <br> Osaka (jp-osa) <br> Sydney (au-syd) <br> Tokyo (jp-tok) | Dallas (us-south) <br> Washington (us-east) <br> Frankfurt (eu-de) <br> London (eu-gb) <br> Madrid (eu-es) <br> Sydney (au-syd) <br> Toronto (ca-tor) <br> Tokyo (jp-tok) <br> Osaka (jp-osa) <br> Sao Paolo (br-sao)  |
+| Plan names           | Standard <br> Standard Dedicated | Standard <br> Isolated  |
+| Endpoints                   | Public endpoints(all plans) <br> Private endpoints (Standard Dedicated plan only) | Public endpoints <br> Private endpoints  |
+| Hosting models              | Multi-tenant <br> Dedicated  | Multi-tenant <br> Single-tenant  |
 {: caption="Feature differentiators" caption-side="bottom"}
 
 ## Performance differentiators

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-09-17"
+lastupdated: "2026-10-13"
 
 keywords:
 
@@ -24,8 +24,27 @@ content-type: release-note
 Use these release notes to learn about the latest updates to {{site.data.keyword.cloudant_short_notm}} Gen2 that are grouped by date. Release notes are available for a minimum of three years.
 {: shortdesc}
 
+## October 2026
+{: #cloudant-oct26}
+
+### 19 October 2026
+{: #cloudant-19oct2026}
+{: release-note}
+
+### Isolated-Gen2 plan on {{site.data.keyword.cloudant_short_notm}} is now available in {{site.data.keyword.cloud}} VPC regions.
+
+The Isolated-Gen2 plan on {{site.data.keyword.cloudant_short_notm}} is now available in {{site.data.keyword.cloud}} VPC regions. This plan offers predictable and consistent performance and improved data isolation. It is based on a single-tenancy model, where the underlying compute and storage is exclusively used by that customer, offering hypervisor-level isolation and dedicated storage bandwidth. Hosted on the {{site.data.keyword.cloud}} VPC platform, it offers better network and security controls than its previous-generation platform.
+Customers can provision the Isolated-Gen2 plan instances by selecting provisioned throughput (Capacity blocks which includes request class of reads, write and queries) in {{site.data.keyword.cloud}} VPC regions.
+
 ## September 2026
 {: #cloudant-sep26}
+
+### 30 September 2026
+{: #cloudant-30sep2026}
+{: release-note}
+
+{{site.data.keyword.cloudant_short_notm}} Gen 2 is now available in all VPC multizone regions.
+:  You can now deploy {{site.data.keyword.cloudant_short_notm}} Gen 2 in all supported {{site.data.keyword.cloud}} VPC multizone regions (MZRs). This release adds support for Toronto (ca-tor), Tokyo (jp-tok), Osaka (jp-osa), Mumbai (in-mum) and Sao Paulo (br-sao). For more information, see [Overview of Gen 1 and Gen 2](docs/cloudant-gen2?topic=cloudant-gen2-overview-gen1-gen2).
 
 ### 16 September 2026
 {: #cloudant-16sep2026}

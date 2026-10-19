@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-08-13"
+lastupdated: "2026-10-13"
 
 subcollection: cloudant-gen2
 
@@ -21,9 +21,8 @@ content-type: cli-docs
 To interact with {{site.data.keyword.cloudant_short_notm}} on Gen 2 through the CLI you must use the {{site.data.keyword.cloud_notm}} `resource` CLI commands. For more information, see [General {{site.data.keyword.cloud_notm}} CLI (ibmcloud) commands](/docs/cli?topic=cli-ibmcloud_cli).
 {: shortdesc}
 
-
-The {{site.data.keyword.cloudant_short_notm}} plug-in supports only Gen 1 instances. For Gen 2 instances, use the `resource` CLI commands.
-{: .note}
+The {{site.data.keyword.cloudant_short_notm}} plug-in supports only Gen 1 instances. For Gen 2 instances, use the `resource` CLI commands. If you are migrating from Gen 1, see [Migrating from Gen 1 to Gen 2 CLI commands](/docs/cloudant-gen2?topic=cloudant-gen2-cli-migration-guide).
+{: note}
 
 
 
@@ -43,14 +42,14 @@ You're notified on the command line when updates to the {{site.data.keyword.clou
 {: #cloudant-cli-resource-id}
 
 
-In the commands below, `RESOURCE_ID` refers to the Cloud Resource Name (CRN) or GUID of your {{site.data.keyword.cloudant_short_notm}} service instance. You can find this by running `ibmcloud resource service-instances` or in the {{site.data.keyword.cloud_notm}} console.
+In the commands on this page, `RESOURCE_ID` refers to the Cloud Resource Name (CRN) or GUID of your {{site.data.keyword.cloudant_short_notm}} service instance. You can find this by running `ibmcloud resource service-instances` or in the {{site.data.keyword.cloud_notm}} console.
 
-To get the GUID or CRN of your service instance:
+To retrieve the GUID or CRN of your service instance by name:
 
 ```sh
 # Get GUID of the service instance by service name
 ibmcloud resource service-instance SERVICE_NAME --guid
-# Get CRN ID of the service instance by service name
+# Get CRN of the service instance by service name
 ibmcloud resource service-instance SERVICE_NAME --crn
 ```
 {: pre}
@@ -123,8 +122,8 @@ For CLI usage `curl` is a good option, though there are many available options.
 
 This example obtains the rate over the range one minute before the most recent available data point.
 
-Replace the example Bearer token with your own [IAM OAuth token](/docs/monitoring?topic=monitoring-mon-curl#mon-curl-query), and the `time` parameter with your own evaluation timestamp.
-{: .note}
+Replace the example Bearer token with your own [IAM OAuth token](/docs/monitoring?topic=monitoring-mon-curl#mon-curl-query), and the `time` parameter with your own evaluation timestamp. `MONITORING_RESOURCE_ID` is the GUID of your {{site.data.keyword.mon_full_notm}} instance, not your {{site.data.keyword.cloudant_short_notm}} instance.
+{: note}
 
 ```sh
 curl "https://us-south.monitoring.cloud.ibm.com/api/v2/promql/query?query=rate(ibm_cloudant_permitted_operations_total%7Bibm_service_instance%3D%22RESOURCE_ID%22%7D%5B1m%5D)&time=2015-07-01T20:10:51.781Z" \

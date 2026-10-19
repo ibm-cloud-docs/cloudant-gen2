@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2022, 2026
-lastupdated: "2026-06-09"
+lastupdated: "2026-09-30"
 
 keywords: isolation for IBM Cloudant, service endpoints for IBM Cloudant, private network for IBM Cloudant, network isolation in IBM Cloudant, non-public routes for IBM Cloudant, private connection for IBM Cloudant, private connectivity for IBM Cloudant
 
@@ -43,3 +43,9 @@ Read more about [setting up a VPE](/docs/vpc?topic=vpc-about-vpe).
 After connectivity is established between your application's VPC and your {{site.data.keyword.cloudant_short_notm}} instance, you can use the VPE URL to access your {{site.data.keyword.cloudant_short_notm}} instance in your application code.
 
 Simply use the `vpe_url` instead of the (public) `url` and the traffic between application VMs and the database will flow on the private network.
+
+
+## Disabling public service endpoints for {{site.data.keyword.cloudant_short_notm}}
+{: #endpoint-disable}
+
+The public service endpoint cannot be disabled. However, see [Context-based restrictions](/docs/cloudant-gen2?topic=cloudant-gen2-cbr) for how to restrict access to a {{site.data.keyword.cloudant_short_notm}} instance.

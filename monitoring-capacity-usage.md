@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-10-08"
 
 keywords: capacity, provisioned throughput capacity, monitor usage, IBM Cloud Monitoring, metrics, denied requests, rate limiting, reads, writes, global queries
 
@@ -59,7 +59,7 @@ The `ibm_cloudant_permitted_requests_total` metric counts all permitted HTTP req
 ### Data usage
 {: #capacity-metrics-data}
 
-The `ibm_cloudant_data_usage_bytes` metric shows the total amount of data stored in the instance, in bytes. For information about how data storage is measured and billed, see [Calculating data usage for the Standard plans](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges#data-usage).
+The `ibm_cloudant_data_usage_bytes` metric shows the total amount of data stored in the instance, in bytes. For information about how data storage is measured and billed, see [Calculating data usage for the Standard or Isolated plans](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges#data-usage).
 
 The `ibm_cloudant_databases` metric shows the number of databases in the instance. For information about the database count limit per instance, see [Databases](/docs/cloudant-gen2?topic=cloudant-gen2-limits#databases-overview).
 

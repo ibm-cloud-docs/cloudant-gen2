@@ -26,7 +26,7 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.cloudant_short_notm}} calculates provisioned throughput capacity by totaling the usage for each request class per second, where 1 second is a sliding window. When an account exceeds the total number of a request class that is allotted by its plan, {{site.data.keyword.cloudant_short_notm}} rejects subsequent requests of that request class. No new requests are accepted until the usage of that request class inside the sliding window falls under the allowed limit. The sliding 1-second window is any consecutive period of 1,000 milliseconds.
 
-For example, the Standard plan instance limits you to 200 reads per second. When you exceed 200 read requests, {{site.data.keyword.cloudant_short_notm}} rejects future read requests made during the sliding 1,000-millisecond window. Read requests resume when the number of read requests for that time period is less than 200.
+For example, the Standard and Isolated plans limit you to 200 reads per second. When you exceed 200 read requests, {{site.data.keyword.cloudant_short_notm}} rejects future read requests made during the sliding 1,000-millisecond window. Read requests resume when the number of read requests for that time period is less than 200.
 
 Request class units do not necessarily have a one-to-one mapping with HTTP requests. A single HTTP request can consume multiple units of a request class or classes if, for example, it reads multiple documents or both reads and writes.
 {: note}

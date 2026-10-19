@@ -44,6 +44,7 @@ toc:
       - dig-deeper-dashboard.md
       - iot-partitioned-database.md
       - create_service_cli.md
+      - create_isolated_plan.md
       - create_backup.md
   - navgroup:
       id: howto
@@ -126,6 +127,7 @@ toc:
           topics:
           - migration-overview.md
           - migrate-to-gen2-standard-plan.md
+          - cli-migration-guide.md
       - topicgroup:
           label: Recovery and backup
           topics:
@@ -136,6 +138,7 @@ toc:
           label: Enhancing security for IBM Cloudant
           topics:
           - access-iam.md
+          - architecture-workload-isolation.md
           - service-endpoints.md
           - secure-connection.md
           - manage-scc.md
@@ -204,4 +207,5 @@ toc:
           - tombstones-automated-removal-faq.md
           - changes-feed-faq.md
           - cloudant-query-faq.md
+          - plans-faq.md
       - get-help.md

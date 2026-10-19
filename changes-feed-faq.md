@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-10-08"
 
 keywords: changes feed, filtered replication, using changes feed
 
@@ -85,7 +85,7 @@ At face value, following the changes feed seems as simple as chaining `_changes`
 {: #changes-feed-at-least-one-time}
 {: faq}
 
-The {{site.data.keyword.cloudant_short_notm}} Standard changes feed promises to return each document _at least one time_, which isn't the same as promising to return each document _only one time_. Put another way, it is possible for a consumer of the `changes feed` to see the same change again, or indeed a set of changes repeated.
+The {{site.data.keyword.cloudant_short_notm}} changes feed promises to return each document _at least one time_, which isn't the same as promising to return each document _only one time_. Put another way, it is possible for a consumer of the `changes feed` to see the same change again, or indeed a set of changes repeated.
 
 A consumer of the changes feed must treat the changes _idempotently_. In practice, you must remember whether a change was already dealt with before you trigger an action from a change. A naive changes feed consumer might send a message to a smartphone on every change received. But a user might receive duplicate text messages if a change is not treated idempotently when replayed changes occur.
 

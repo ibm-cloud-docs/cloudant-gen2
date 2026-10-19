@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-25"
+lastupdated: "2026-10-08"
 
 keywords: HA for Cloudant, DR for Cloudant, Cloudant recovery time objective, Cloudant recovery point objective
 
@@ -24,7 +24,7 @@ subcollection: content-kit
 
 [High availability](#x2284708){: term} (HA) is the ability for a service to remain operational and accessible in the presence of unexpected failures. [Disaster recovery](#x2113280){: term} is the process of recovering the service instance to a working state.
 
-{{site.data.keyword.cloudant_short_notm}} meets the [Service Level Objectives (SLO)](/docs/resiliency?topic=resiliency-slo) with the Standard plan.
+{{site.data.keyword.cloudant_short_notm}} meets the [Service Level Objectives (SLO)](/docs/resiliency?topic=resiliency-slo) with the Standard or Isolated plan.
 
 For more information about the available region and data center locations, see [Service and infrastructure availability by location](/docs/overview?topic=overview-services_region).
 

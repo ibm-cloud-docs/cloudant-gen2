@@ -30,6 +30,9 @@ The {{site.data.keyword.cloudantfull}} *Getting started* tutorial demonstrates h
 If you'd prefer to create a {{site.data.keyword.cloudant_short_notm}} instance using the command line, see the [Creating a service instance using the IBM Cloud CLI](/docs/cloudant-gen2?topic=cloudant-gen2-creating-an-ibm-cloudant-instance-on-ibm-cloud-by-using-the-ibm-cloud-cli) tutorial.
 {: tip}
 
+If you'd prefer to create a {{site.data.keyword.cloudant_short_notm}} Isolated instance, see the [Creating an Isolated Instance](/docs/cloudant-gen2?topic=xxxx) tutorial.
+{: tip}
+
 ## Objectives
 {: #objectives-get-started}
 

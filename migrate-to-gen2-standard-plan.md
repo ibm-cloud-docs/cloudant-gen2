@@ -1,9 +1,9 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-10-14"
 
-keywords: cloudant standard migration, gen1 to gen2, classic infrastructure, vpc, backup and restore, private endpoints, version upgrade
+keywords: cloudant standard migration, gen1 to gen2, classic infrastructure, vpc, replication, private endpoints, iam authentication
 
 subcollection: cloudant-gen2
 
@@ -16,53 +16,61 @@ subcollection: cloudant-gen2
 
 [Gen 2]{: tag-purple}
 
-This tutorial shows you how to migrate your {{site.data.keyword.cloudant_short_notm}} Standard deployment from Gen 1 on Classic Infrastructure to Gen 2 on VPC.
+Use this tutorial to migrate your {{site.data.keyword.cloudant_short_notm}} Standard deployment from Gen 1 (Classic) to Gen 2 (VPC) without using the Migration hub.
 {: shortdesc}
 
-Use this tutorial to prepare your network and complete a backup and restore migration for {{site.data.keyword.cloudant_short_notm}} Standard deployments.
+{{site.data.keyword.cloudant_short_notm}} uses continuous replication as its migration path. Because the source keeps running and replication runs in the background, this approach does not require a maintenance window or planned downtime. When you are satisfied that the target is in sync, you switch your applications over at a time of your choosing.
 
-This migration topic applies to {{site.data.keyword.cloudant_short_notm}} Standard only.
-
-Migration from Gen 1 to Gen 2 involves changing the URL and credentials that your application will use to connect with your {{site.data.keyword.cloudant_short_notm}} instance. It is not possible to retain your original URL.
+Migration from Gen 1 to Gen 2 changes the URL and credentials your application uses to connect to {{site.data.keyword.cloudant_short_notm}}. It is not possible to retain your original URL.
 {: important}
 
-Complete these steps to complete a backup and restore migration:
+## Key considerations before you begin
+{: #key-considerations}
 
-* [Before you begin](#prereqs)
-* [Step 1: Review the migration path](#migration-paths)
-* [Step 2: Confirm version and network readiness](#readiness)
-* [Step 3: Create a backup of your Gen 1 deployment](#backup-restore)
-* [Step 4: Restore the backup to a new Gen 2 deployment](#restore-gen2)
-* [Step 5: Update your applications and validate the migration](#validate-backup-restore)
-* [Step 6: Complete post-migration tasks](#post-migration)
-{: ui}
+Review these requirements before you start the migration.
+
+### Authentication requirement
+{: #auth-requirement}
+
+Gen 2 {{site.data.keyword.cloudant_short_notm}} supports IAM authentication only. Legacy credentials (username and password) are not available on Gen 2. Your application must be able to authenticate using IBM IAM API keys. The official {{site.data.keyword.cloudant_short_notm}} SDKs support IAM authentication. If you are using a custom HTTP client, confirm that it supports IBM IAM authentication before you begin.
+
 
 ## Before you begin
 {: #prereqs}
 
-- If you have more than one {{site.data.keyword.cloudant_short_notm}} instance, consider migrating them one at a time, acting on the least critical instance first. This will allow you to test the migration process and ensure that your applications are ready for the migration.
-- We will refer to the {{site.data.keyword.cloudant_short_notm}}  instance being migrated as the **source** and the new {{site.data.keyword.cloudant_short_notm}} instance as the **target**.
-- Ensure that you have the necessary permissions to perform the migration. You will need to have at least read/checkpoint access to the source {{site.data.keyword.cloudant_short_notm}} instance and manager access to create new target {{site.data.keyword.cloudant_short_notm}} instance and the databases on it.
-- Consider when you would like to perform the cutover when your application is reconfigured to point to the new target {{site.data.keyword.cloudant_short_notm}} instance. This might be a time when customer impact is low or when you have specialist staff on hand.
+Confirm the following before you start the migration:
 
-Gen 2 {{site.data.keyword.cloudant_short_notm}} can only use IAM authentication. Your application must be able to use IAM authentication. The official {{site.data.keyword.cloudant_short_notm}} SDKs support IAM authentication. If you are using a custom HTTP client, ensure that it supports IBM IAM authentication.
-{: important}
+* You have a Gen 1 {{site.data.keyword.cloudant_short_notm}} Standard deployment to migrate.
+* You have access to provision a Gen 2 deployment in the target account, resource group, and region.
+* You have access to the application configuration so that you can update connection strings and credentials during cutover.
+* Your application can authenticate using IAM.
 
+We will refer to the instance being migrated as the **source** and the new instance as the **target** throughout this tutorial.
+
+If you have more than one {{site.data.keyword.cloudant_short_notm}} instance, migrate them one at a time, starting with the least critical instance to validate the procedure before scheduling a production cutover.
+{: tip}
+
+---
 
 ## Step 1: Create target {{site.data.keyword.cloudant_short_notm}} instance
 {: #create-target-instance}
+{: step}
 
-- Use the [Getting Started guide](/docs/cloudant-gen2?topic=cloudant-gen2-getting-started-with-cloudant) to create a new {{site.data.keyword.cloudant_short_notm}} instance in the same region as the source instance.
-- Use the [Usage And Charges guide](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges) to ensure that you have sufficient provisioned capacity on your target instance to match the source instance.
-- Use the [Locating Your Service Credentials guide](/docs/cloudant-gen2?topic=cloudant-gen2-locating-your-service-credentials) to create a set of IAM service credentials to use during the migration process.
-- Make a note of the IAM API key and the `url` of the new target {{site.data.keyword.cloudant_short_notm}} instance.
+1. Use the [Getting Started guide](/docs/cloudant-gen2?topic=cloudant-gen2-getting-started-with-cloudant) to create a new {{site.data.keyword.cloudant_short_notm}} instance in the same region as the source instance.
+1. Use the [Usage and Charges guide](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges) to confirm that the provisioned throughput capacity (reads, writes, and queries per second) on the target meets or exceeds the source. Sizing the target correctly prevents query slowdowns after cutover.
+1. Use the [Locating Your Service Credentials guide](/docs/cloudant-gen2?topic=cloudant-gen2-locating-your-service-credentials) to create an IAM service credential with **Manager** access on the target instance. You will need this credential to create the target databases and authenticate the replication.
+1. Note the IAM API key and the `url` of the new target instance.
 
-## Step 2: Replication
+## Step 2: Set up replications
 {: #replication}
+{: step}
 
-For each database in the source instance, create a replication from the source database to a new target database. The replication will copy all documents and design documents from the source database to the target database. We will configure the replication to run in "continuous" mode, so any new changes arriving at the source will be copied to the target indefinitely.
+For each database in the source instance, create a replication document in the `_replicator` database. The replication copies all documents and design documents from the source to the target, and runs in continuous mode so any new changes written to the source are automatically reflected in the target.
 
-Replications are created by adding a document to the `_replicator` database. The document will look like this:
+Do not create replications for internal {{site.data.keyword.cloudant_short_notm}} databases such as `_replicator` or `_users`. Copy only your own application databases.
+{: important}
+
+A replication document using IAM authentication on both source and target looks like this:
 
 ```json
 {
@@ -89,9 +97,9 @@ Replications are created by adding a document to the `_replicator` database. The
 ```
 {: codeblock}
 
-The `source` and `target` variables use the same database name (`mydb` in this example) but different URLs. The `create_target` flag is set to `true` to create the target database if it does not exist. The `continuous` flag is set to `true` to run the replication in continuous mode.
+The `source` and `target` fields use the same database name (`mydb` in this example) but different URLs. Setting `create_target` to `true` creates the target database automatically if it does not exist. Setting `continuous` to `true` keeps the replication running so the target stays up to date as new changes arrive.
 
-If you prefer to use legacy authentication on the source database, your replication document might look like this:
+If the source instance still uses legacy authentication, you can pass the credentials inline in the source URL:
 
 ```json
 {
@@ -113,35 +121,60 @@ If you prefer to use legacy authentication on the source database, your replicat
 
 Create one replication document for each database to be copied.
 
-## Step 3: Monitoring replications
+## Step 3: Monitor replication progress
 {: #monitoring-replications}
+{: step}
 
-Replications take time to copy every change from the source to target database. The length of time taken will depend on the number of documents in the source database, the size of those documents and how many deleted documents are to be copied.
+Replication time depends on the number of documents in the source database, document size, and the number of deleted documents to be copied. Use the following approaches to track progress:
 
-We can monitor the progress of replications by following the [Replication Scheduler documentation in the Advanced Replication guide](/docs/cloudant-gen2?topic=cloudant-gen2-advanced-replication#the-replication-scheduler). Also, see the [Replication Scheduler blog post in the {{site.data.keyword.cloudant_short_notm}} blog](https://blog.cloudant.com/2024/08/15/Replication-Scheduler.html).
+Follow the [Replication Scheduler documentation](/docs/cloudant-gen2?topic=cloudant-gen2-advanced-replication#the-replication-scheduler) to check the state of each replication task. Also see the [Replication Scheduler blog post](https://blog.cloudant.com/2024/08/15/Replication-Scheduler.html){: external} for additional guidance.
 
-A simple way of determining that replication has the source and target in sync is to [look at the number of documents and deleted documents in the source and target databases](/docs/apis/cloudant/cloudant-gen2#getdatabaseinformation){: external}. If they are equal or very close, the replication is complete.
-
-## Step 4: Monitoring index building
+### Monitor index building
 {: #monitoring-index-building}
 
-Copying the data is only half the story. Without fully built secondary indexes, queries directed to target database could be slow or time out. To avoid this, we need to ensure that the secondary indexes are fully built in the target database.
+Copying the data is only part of the process. Without fully built secondary indexes, queries directed to the target database could be slow or time out.
 
-Use the [GET /_active_tasks](https://cloud.ibm.com/docs/apis/cloudant/cloudant-gen2#getactivetasks){: external} endpoint to check the status of the index building process. The response will include a list of tasks that are currently running, including any index-building tasks. An empty response indicates that all indexes are fully built, but if new data is being added to the source, there will inevitably be some tasks listed, which are keeping the target's indexes up to date.
+Use the [GET /_active_tasks](/docs/apis/cloudant/cloudant-gen2#getactivetasks){: external} endpoint to check the status of index building. The response lists tasks that are currently running, including any index-building tasks. An empty response indicates that all indexes are fully built. If new data is still arriving from the source, some tasks will always be listed as the target keeps its indexes up to date — this is expected.
 
-The best way to determine if the indexes are ready is to run a query on the target database and see if it returns results. If the query times out, the indexes are not ready yet. If the query returns results in a timely manner, the indexes are ready and we can proceed with the migration.
+The most reliable way to confirm that indexes are ready is to run a representative query against the target database. If the query returns results in a timely manner, the indexes are ready and you can proceed with the switchover. If the query times out, wait and check again.
 
-## Step 5: Update your applications and validate the migration
+Secondary indexes do not need to be fully built before you switch over your applications, but query performance on the target may be degraded until building is complete.
+{: note}
+
+## Step 4: Switch over your applications
 {: #validate-cutover}
+{: step}
 
-When the data is transferred and secondary indexes are built, we can update our applications to use the new instance. This can involve updating connection strings and configuring the application to use the target's IAM API key.
+Because replication is continuous, there is no required write-stop or maintenance window. Switch your applications to the target when you are satisfied that replication has caught up and the target is ready for production traffic.
 
-Remember that the option to back out of the migration remains: simply reconfigure your application to point to the source instance and cut over at a later time. The continuous replications will keep the source and target in sync, but be aware that any writes that landed in the target instance will only exist there, as there are no replications in the target -> source direction.
+When you are ready to switch:
 
-## Step 6: Complete post-migration tasks
+1. Update your application's connection string to use the target URL.
+1. Update credentials to use the target IAM API key.
+1. Update application calls and automation scripts as required.
+    - {{site.data.keyword.cloudant_short_notm}} Gen 2 uses {{site.data.keyword.cloud_notm}} resource management APIs for some configuration and monitoring tasks that {{site.data.keyword.cloudant_short_notm}}-specific APIs handled in Gen 1. Review the [Gen 2 API documentation](/docs/apis/cloudant/cloudant-gen2) and update your application requests if necessary.
+    - If you use a {{site.data.keyword.cloudant_short_notm}} SDK, review the compatibility notes and update your code if necessary:
+        - [Go SDK](https://github.com/IBM/cloudant-go-sdk/blob/main/KNOWN_ISSUES.md#cloudant-gen-2-compatibility){: external}
+        - [Java SDK](https://github.com/IBM/cloudant-java-sdk/blob/main/KNOWN_ISSUES.md#cloudant-gen-2-compatibility){: external}
+        - [Node.js SDK](https://github.com/IBM/cloudant-node-sdk/blob/main/KNOWN_ISSUES.md#cloudant-gen-2-compatibility){: external}
+        - [Python SDK](https://github.com/IBM/cloudant-python-sdk/blob/main/KNOWN_ISSUES.md#cloudant-gen-2-compatibility){: external}
+    - Update any CLI scripts that use `ibmcloud cloudant` commands to use `ibmcloud resource` commands instead. See [Migrating from Gen 1 to Gen 2 CLI commands](/docs/cloudant-gen2?topic=cloudant-gen2-cli-migration-guide) for a side-by-side command reference.
+1. Redeploy or restart your application to apply the changes.
+1. Confirm that your application can read existing data and write new data on the target.
+
+If you need to roll back before completing the cutover, reconfigure your application to point to the source instance. 
+{: important}
+
+## Step 5: Complete post-migration tasks
 {: #post-migration}
+{: step}
 
-After you have migrated successfully, we have two further tasks:
+After your applications are confirmed to be running on the target:
 
-1. Stop the migration replications. This is achieved by deleting the replication documents, either programmatically or using the dashboard.
-2. Delete the source instance. In the {{site.data.keyword.cloud_notm}} dashboard, locate the source instance and delete it.
+1. Stop the migration replications by deleting each replication document from the `_replicator` database, either programmatically or using the {{site.data.keyword.cloudant_short_notm}} dashboard.
+1. Validate application behavior and key business workflows on the Gen 2 deployment.
+1. Confirm that backup policies and alerting are configured on the Gen 2 deployment.
+1. Update runbooks, inventory records, and internal documentation to reflect the new Gen 2 endpoints and credentials.
+1. Delete migration-related service credentials that are no longer needed.
+1. Keep the Gen 1 source instance available through your planned retention period before decommissioning it, in line with your rollback policy.
+1. Delete the source instance from the {{site.data.keyword.cloud_notm}} dashboard only after validation and retention requirements are met.

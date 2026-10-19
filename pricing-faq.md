@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2022, 2026
-lastupdated: "2026-06-08"
+lastupdated: "2026-10-15"
 
 keywords: capacity settings, capacity limit, exceed limit, usage data, provisioned throughput capacity
 
@@ -35,12 +35,10 @@ and click the **Upgrade Capacity** link. Choose a plan size between 1 and 100 un
 {: #exceed-capacity}
 {: faq}
 
-
-
-The first 20 GB of storage comes free with the Standard plan. You can store as much data as you want, with any storage over the 20 GB limit charged per GB per hour.
+The first 20 GB of storage comes free with the Standard and Isolated plans, with any storage over the 20 GB limit charged per GB per hour.
 
 ## Where can I see my usage data?
 {: #see-usage-data}
 {: faq}
 
-You can see your current and historical usage bills in the {{site.data.keyword.cloud_notm}} Dashboard. Go to **Manage** > **Billing and usage** > **Usage**. Here you can see the total charges and usage for the month by service, plan, or instance. Only the hourly costs that are accrued for the current month and time are available. At the end of the month, you can see the average provisioned throughput capacity for each field: `LOOKUPS_PER_MONTH`, `WRITES_PER_MONTH`, and `QUERIES_PER_MONTH`.
+You can see your current and historical usage bills in the {{site.data.keyword.cloud_notm}} Dashboard. Go to **Manage** > **Billing and usage** > **Usage**. Here you can see the total charges and usage for the month by service, plan, or instance. Only the hourly costs that are accrued for the current month and time are available. At the end of the month, you can see the average provisioned throughput capacity for each field: `Read Capacity Accrued per Month`, `Write Capacity Accrued per Month`, and `Global Query Capacity Accrued per Month`.

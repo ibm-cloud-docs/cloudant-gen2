@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-09-17"
+lastupdated: "2026-09-30"
 
 keywords: dbaas data protection, top-tier physical platforms, secure access control, data loss, corruption, byok, encryption
 
@@ -57,7 +57,7 @@ for you to control access to data:
 | In-flight encryption | All access to {{site.data.keyword.cloudant_short_notm}} is encrypted by using HTTPS. |
 | Client-side encryption | Customers can use client-side encryption to ensure that the data protection is controlled by the data owner and the data is never visible to the service provider. |
 | TLS | {{site.data.keyword.cloudant_short_notm}} requires the use of TLS 1.2+. {{site.data.keyword.cloudant_short_notm}} strongly recommends that you do not pin certificates in your application. Certificates renew regularly, at least annually, and intermediate and root certificates could change when they do. {{site.data.keyword.cloudant_short_notm}} does not send out notifications before certificate renewals. We recommend that you keep your certificate truststore up to date with the latest root certificates. {{site.data.keyword.cloudant_short_notm}} acquires its certificates from Let's Encrypt. You can find their root certificates on the [Let's Encrypt Chains of Trust](https://letsencrypt.org/certificates/){: external} page. {{site.data.keyword.cloudant_short_notm}} sends a notification if we move to a different certificate authority. |
-| Endpoints | All {{site.data.keyword.cloudant_short_notm}} instances are provided with an external URL that is publicly accessible and a VPE URL that is only available on the private network. |
+| Endpoints | All {{site.data.keyword.cloudant_short_notm}} instances are provided with an external URL that is publicly accessible and a VPE URL that is only available on the private network.|
 | CORS | Enable CORS support for specific domains by using the {{site.data.keyword.cloudant_short_notm}} Dashboard or API. For more information, see the [CORS documentation](/docs/cloudant-gen2?topic=cloudant-gen2-cross-origin-resource-sharing). |
 | IP allowlisting | See [Context-based restrictions](/docs/cloudant-gen2?topic=cloudant-gen2-cbr). |
 {: caption="{{site.data.keyword.cloudant_short_notm}} security features" caption-side="bottom"}

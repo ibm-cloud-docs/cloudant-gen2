@@ -2,9 +2,9 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-10-15"
 
-keywords: standard plan, request class, provisioned throughput capacity, consumption, capacity, monitor usage, data usage, size limits
+keywords: standard plan, isolated plan, request class, provisioned throughput capacity, consumption, capacity, monitor usage, data usage, size limits
 
 subcollection: cloudant-gen2
 
@@ -19,7 +19,7 @@ subcollection: cloudant-gen2
 {: shortdesc}
 
 First, this page describes how data storage is measured in the
-{{site.data.keyword.cloudant_short_notm}} Standard plan. Next,
+{{site.data.keyword.cloudant_short_notm}} Standard and Isolated plans. Next,
 it explains what provisioned throughput capacity is and how it is used by
 your applications. By understanding these concepts, you can better estimate
 {{site.data.keyword.cloudant_short_notm}} usage and charging for your needs.
@@ -31,39 +31,40 @@ The estimated monthly cost for a particular level of provisioned throughput and 
 
 You can use the {{site.data.keyword.cloud_notm}} Cost Estimator to see estimated costs in other currencies by clicking **Add to estimate** from the {{site.data.keyword.cloudant_short_notm}} catalog tile. Specify storage, capacity, and select the country whose currency you want to see.
 
-Click **Calculate cost** and **Save**. Now, click **Review estimate**. Expand the estimate to see more details. If you save multiple estimates, you can then click **Review estimate** and compare them.
+Click **Calculate cost** and **Save**. Click **Review estimate**. Expand the estimate to see more details. If you save multiple estimates, you can then click **Review estimate** and compare them.
 
 You can launch the {{site.data.keyword.cloud_notm}} Dashboard. Click **Resource list** > **Services** > **your instance** > **Manage** > **Capacity** to view and change the provisioned throughput capacity, and see the hourly and approximate monthly costs.
 
-## Calculating data usage for the Standard plans
+## Calculating data usage
 {: #data-usage}
 
 The data storage that is measured for billable purposes for a {{site.data.keyword.cloudant_short_notm}} instance includes JSON data, secondary indexes, and attachments. While Cloudant stores data in triplicate for high availability, you are only charged as if there is a single copy of your data.
 
-| **Data storage** | **Standard Plan**                                      |
-|----------------------------------|-------------------------------------------------------|
-| **Included in plan**                | 20 GB |
-| **Extra storage**                | Charged per GB                   |
-| **Write limit on overuse** | No                                         |
-{: caption="Summary of data storage on {{site.data.keyword.cloudantfull}}" caption-side="top"}
+| **Data storage** | **Standard Plan** | **Isolated Plan** |
+|----------------------------------|-------------------------------------------------------|-------------------------------------------------------|
+| **Included in plan**                | 20 GB | 20 GB |
+| **Extra storage**                | Charged per GB | Charged per GB |
+| **Write limit on overuse** | No | No |
+{: caption="Summary of data storage on {{site.data.keyword.cloudantfull}}" caption-side="bottom"}
 
 
-### Charges for data in the Standard plan
-{: #standard-plan-bluemix}
+### Charges for data
+{: #charges-for-data}
 
-The Standard plan does not have limits on the amount of data stored. You are charged for storing data as follows:
+You are charged for storing data as follows:
 
 - Data storage under 20GB is not charged for.
 - Data storage over 20GB is charged for by the GB.
 - The cost for the amount of data stored over 20GB is calculated on an hourly basis.
 
-For example, if your Standard plan instance stores 107GB of data for an hour, you will be charged for storing 87GB of data during that hour (107GB minus 20GB). At the end of the billing period, every hour's data costs are totaled and you are billed for them. Data usage is measured once per hour.
+For example, if your instance stores 107GB of data for an hour, you will be charged for storing 87GB of data during that hour (107GB minus 20GB). At the end of the billing period, every hour's data costs are totaled and you are billed for them. Data usage is measured once per hour.
 
-## Provisioned throughput capacity units for the Standard plan
+The Standard plan does not have limits on the amount of data stored. The Isolated plan is limited to 16 TB of physical storage.
+
+## Provisioned throughput capacity units
 {: #provisioned-throughput-capacity-units}
 
-{{site.data.keyword.cloudant_short_notm}} throughput capacity is allocated to your instance using provisioned throughput capacity _units_. Each unit allows
-your application to perform a number of database operations each second.
+{{site.data.keyword.cloudant_short_notm}} throughput capacity is allocated to your instance using provisioned throughput capacity _units_. Each unit allows up to 100 reads, 50 writes and 5 queries per second to be accepted by {{site.data.keyword.cloudant_short_notm}} before  rate-limiting.
 
 Database operations are split into several _request classes_: reads, writes and global queries. Each provisioned throughput capacity unit contains separate allowances for reads, writes and global queries. To make more requests to your instance, you increase the number of allocated units.
 
@@ -78,9 +79,9 @@ The different request classes are as follows:
 
 | **Request Class** | **Description** | **Examples / Notes** |
 |-------------------|------------------|------------------------|
-| **Reads** | Operations that retrieve data from the database. | <ul><li>Reading a document by `_id`</li><li>Reading multiple documents by `_id` ([`_bulk_get`][bulkget]{: external})</li><li>Partition-scoped queries using:<ul><li>Primary Index ([`_all_docs`][palldocs]{: external})</li><li>View ([`_view`][pmrview]{: external})</li><li>Search ([`_search`][psearchindex]{: external})</li><li>Cloudant Query ([`_find`][pqueryfind]{: external})</li></ul></li></ul> |
-| **Writes** | Operations that create, update, or delete documents. | <ul><li>Creating a document</li><li>Updating a document</li><li>Deleting a document</li><li>Updating multiple documents ([`_bulk_docs`][bulkdocs]{: external})</li></ul> |
-| **Global Queries** | Queries that access global indexes (not partition-specific). | <ul><li>Global queries using:<ul><li>Primary Index ([`_all_docs`][galldocs]{: external})</li><li>View ([`_view`][gmrview]{: external})</li><li>Search ([`_search`][gsearchindex]{: external})</li><li>Cloudant Query ([`_find`][gqueryfind]{: external})</li></ul></li></ul> |
+| **Reads** | Operations that retrieve data from the database. | <ul><li>Reading a document by `_id`</li><li>Reading multiple documents by `_id` ([`_bulk_get`][bulkget])</li><li>Partition-scoped queries using:<ul><li>Primary Index ([`_all_docs`][palldocs])</li><li>View ([`_view`][pmrview])</li><li>Search ([`_search`][psearchindex])</li><li>Cloudant Query ([`_find`][pqueryfind])</li></ul></li></ul> |
+| **Writes** | Operations that create, update, or delete documents. | <ul><li>Creating a document</li><li>Updating a document</li><li>Deleting a document</li><li>Updating multiple documents ([`_bulk_docs`][bulkdocs])</li></ul> |
+| **Global Queries** | Queries that access global indexes (not partition-specific). | <ul><li>Global queries using:<ul><li>Primary Index ([`_all_docs`][galldocs])</li><li>View ([`_view`][gmrview])</li><li>Search ([`_search`][gsearchindex])</li><li>Cloudant Query ([`_find`][gqueryfind])</li></ul></li></ul> |
 
 [galldocs]: /docs/apis/cloudant/cloudant-gen2#postalldocs
 [gmrview]: /docs/apis/cloudant/cloudant-gen2#postview
@@ -113,11 +114,11 @@ query allowance, writes and reads can still continue. Once your application
 reduces the number of requests it is making, new requests will be allowed within
 a few seconds.
 
-When a request is rejected, your application receives a HTTP [`429` Too Many Requests](/docs/apis/cloudant/cloudant-gen2#error-handling){: external} response with a description of the error.
+When a request is rejected, your application receives a HTTP [`429` Too Many Requests](/docs/apis/cloudant/cloudant-gen2#error-handling) response with a description of the error.
 
 If your application regularly receives `429` responses, consider increasing the number of provisioned throughput capacity units allocated to your instance.
 
-{{site.data.keyword.cloudant_short_notm}} provides metrics for your instance's number of `429` responses in [IBM Cloud Monitoring](/docs/cloudant-gen2?topic=cloudant-gen2-monitor-ibm-cloud-pm). {{site.data.keyword.cloudant_short_notm}} recommend setting up alerts to ensure you are notified when your application receives sustained `429` responses.
+{{site.data.keyword.cloudant_short_notm}} provides metrics for your instance's number of `429` responses in [IBM Cloud Monitoring](/docs/cloudant-gen2?topic=cloudant-gen2-monitor-ibm-cloud-pm). {{site.data.keyword.cloudant_short_notm}} recommends setting up alerts to ensure you are notified when your application receives sustained `429` responses.
 {: tip}
 
 ### 429 support in client libraries
@@ -173,7 +174,7 @@ You can see example costs in the following table:
 | 25   | Yes    | **26** | 1 | 25 |
 | 1500 | No     | **15** | 15 | 0 |
 | 1500 | Yes    | **1515** | 15 | 1500 |
-{: caption="Example costs" caption-side="top"}
+{: caption="Example costs" caption-side="bottom"}
 
 Reducing use of `include_docs=true` is key for reducing read consumption for
 partitioned `_all_docs`, view, and search queries.
@@ -202,7 +203,7 @@ The cost is calculated as follows:
 |--------------|----------------|-------------|---------------------|---|
 | 5      | 250 | **253** | 3 | 250 |
 | 250 | 250 | **253** | 3 | 250 |
-{: caption="Read consumption" caption-side="top"}
+{: caption="Read consumption" caption-side="bottom"}
 
 For cost-efficient use of partition-scoped {{site.data.keyword.cloudant_short_notm}} Query, you must take care to create indexes that reduce the number of documents read for a query. The [`_explain` endpoint for partition-scoped queries](/docs/apis/cloudant/cloudant-gen2#postpartitionexplain-partitioned-databases) provides detailed execution plans to help you with this task.
 {: tip}
@@ -222,7 +223,7 @@ You can reduce the approximate read and write consumption of a replication job b
 | 6 | 2 | 1000 |
 | 12 | 3 | 2000 |
 | 20 | 4 | 3000 (This value is the default.) |
-{: caption="Alter read and write consumption of replication" caption-side="top"}
+{: caption="Alter read and write consumption of replication" caption-side="bottom"}
 
 
 ## Scaling provisioned throughput capacity
@@ -245,6 +246,9 @@ Reads, writes, and global queries scale together, not independently. Choose your
 Capacity can be scaled using the {{site.data.keyword.cloud_notm}} Dashboard or API to 100 blocks of capacity. This capacity equals 10,000 reads per second, 5,000 writes per second, and 500 global queries per second. If you require more capacity, see the `Need additional capacity?` tab on the Capacity page.
 {: note}
 
+- Standard Plan instances can be scaled in single to any number of capacity blocks between `1` and `100`.
+- Isolated Plan instances can be scaled to `40`, `60`, `80`, or `100` capacity blocks.
+
 ### Scaling using the {{site.data.keyword.cloud_notm}} dashboard
 {: #scaling-provisioned-throughput-dashboard}
 
@@ -252,16 +256,12 @@ You can view or change the capacity by following these instructions.
 
 1.  Log in to the {{site.data.keyword.cloud_notm}} Dashboard.
 1.  Go to the Service Details page for the instance.
-1.  Click **Manage** > **Capacity** to view the current and target capacity.
+1.  Click **Manage** > **Capacity** to view the current capacity. Click **Upgrade Capacity** to change the capacity.
 
     ![Capacity window shows current and target capacity.](images/capacity-1.png){: caption="Capacity" caption-side="bottom"}
 
 1.  To change the target capacity, slide the capacity slider to the setting you want.
-1.  Click **Update to Standard Plan**.
-1.  Select the pricing plan that you want, and click **Save**.
-1.  Select the type of account that you're looking for by clicking **Go**.
-
-    The checkmark turns yellow and says `Updating Capacity` until the target capacity is reached. Capacity changes are asynchronous. The time that is required to synchronize those changes depends on the size of the change in capacity that was requested and the data that is stored in the instance.
+1.  Click **Apply Changes**.
 
 ### Scaling using the API
 {: #scaling-provisioned-throughput-api}
