@@ -114,8 +114,6 @@ toc:
           label: Replicating databases
           topics:
           - replication_guide.md
-          - replication.md
-          - advanced_replication.md
       - topicgroup:
           label: Monitoring your instance
           topics:

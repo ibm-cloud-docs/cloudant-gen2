@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-10-15"
+lastupdated: "2026-11-25"
 
 keywords: standard plan, isolated plan, request class, provisioned throughput capacity, consumption, capacity, monitor usage, data usage, size limits
 
@@ -211,19 +211,13 @@ For cost-efficient use of partition-scoped {{site.data.keyword.cloudant_short_no
 ## Consumption of read and write operations by replication
 {: #consumption-of-read-and-write-operations-by-replication}
 
-[Replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide) between two databases uses read capacity on the source database and write capacity on the target database. The replicator is aware of the rate limits in {{site.data.keyword.cloudant_short_notm}} and employs staggered retry logic when encountering `429` responses associated with reaching the provisioned throughput capacity limits set for the instance.
+[Replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide) between two databases consumes read capacity on the source database and write capacity on the target database. The replicator is aware of provisioned throughput limits in {{site.data.keyword.cloudant_short_notm}} and applies staggered retry logic when encountering HTTP `429` (Too Many Requests) responses.
 
-You can use the default parameters and replicate a database with a large backlog of documents. In that case, a single replication job uses up to 2500 - 3000 reads per second on the source database and a few writes per second on the target database.
+When you use default parameters to replicate a database with a large backlog of documents, a single replication job can consume up to 2500–3000 reads per second on the source database and several writes per second on the target database.
 
-You can reduce the approximate read and write consumption of a replication job by adjusting the [performance-related options](/docs/cloudant-gen2?topic=cloudant-gen2-advanced-replication#performance-related-options) that are associated with [tuning replication speed](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide#tuning-replication-speed). The following table provides recommended options for users who want to reduce the read capacity used on the source database:
+You can reduce the read and write capacity consumed by a replication job by adjusting [performance tuning parameters](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide#performance-tuning-parameters) in the `_replicator` document, such as `http_connections` and `worker_processes`.
 
-| `http_connections` | `worker_processes` | Approximate maximum reads per second on source database |
-|------------------|------------------|-------------------------------------|
-| 2 | 1 | 200 |
-| 6 | 2 | 1000 |
-| 12 | 3 | 2000 |
-| 20 | 4 | 3000 (This value is the default.) |
-{: caption="Alter read and write consumption of replication" caption-side="bottom"}
+For a table of recommended configurations and their estimated read capacity consumption, see [Controlling the speed of a replication job](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide#controlling-replication-speed) in the Replication guide.
 
 
 ## Scaling provisioned throughput capacity

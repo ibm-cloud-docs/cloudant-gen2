@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2023, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-11-25"
 
 keywords: dashboard, example, create a database, populate database, queries, retrieve data, api endpoint, close connection, create database, retrieve data, query data, create query, monitor active tasks, replicate database, add documents
 
@@ -188,7 +188,7 @@ For more information, see the [{{site.data.keyword.cloudant_short_notm}} Query](
 
 When you replicate a database, it synchronizes the state of two databases: source and target. A replication copies all the changes that happened in the source database to the target database. When a document is deleted from the source database, the document is also deleted from the target database.
 
-For more information, see [Replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-api#replication-operation).
+For more information, see [Replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide#how-to-start-replicating-with-the-dashboard).
 
 1.  Click **Replication**.
 

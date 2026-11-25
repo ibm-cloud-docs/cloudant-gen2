@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-11-25"
 
 keywords: create database, create api key for replication, grant access permission, set up replications, test replication, configure application, active-active configuration, active-passive configuration, failover, recovering from failover
 
@@ -40,7 +40,7 @@ Remember these important facts:
 ## Before you begin an active-active deployment
 {: #before-you-begin-an-active-active-deployment}
 
-For an active-active deployment, a strategy for managing conflicts must be in place, so be sure to understand how [replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-api#replication-api) and [conflicts](/docs/cloudant-gen2?topic=cloudant-gen2-document-versioning-and-mvcc#document-versioning-and-mvcc) work before you consider this architecture.
+For an active-active deployment, a strategy for managing conflicts must be in place, so be sure to understand how [replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide#replication-guide) and [conflicts](/docs/cloudant-gen2?topic=cloudant-gen2-document-versioning-and-mvcc#document-versioning-and-mvcc) work before you consider this architecture.
 {: note}
 
 Go to the [{{site.data.keyword.cloud_notm}} Support portal](https://www.ibm.com/cloud/support) if you need help with how to model data to handle conflicts effectively.
@@ -82,58 +82,69 @@ Complete the instructions in [Locating your credentials](/docs/cloudant-gen2?top
 
 Replications in {{site.data.keyword.cloudant_short_notm}} are always uni-directional: from the source database to the target database. To replicate both ways between two databases, two replications are required, one for each direction.
 
-Use [the Dashboard](/docs/cloudant-gen2?topic=cloudant-gen2-navigate-the-dashboard) to create the `_replicator` database in each Cloudant instance - this is where the replication documents will be stored.
+For Gen 2 to Gen 2 replications, you must use private endpoint URLs in your replication definitions.
+{: important}
+
+Use [the dashboard](/docs/cloudant-gen2?topic=cloudant-gen2-navigate-the-dashboard) to create the `_replicator` database in each {{site.data.keyword.cloudant_short_notm}} instance where replication documents will be stored.
 
 Next, create a replication document in each instance's `_replicator` database. The first copies `mydb` from the Frankfurt instance to the Washington instance. Create a replication document in the `_replicator` database of the US East instance:
 
 ```json
 {
-  "_id": "mydb-replication-us-east-to-us-east",
-  "source" : {
-    "url": "https://00000000-0000-0000-0000-00000000.abc.cloudant.eu-de.dataservices.appdomain.cloud/mydb",
-		"auth": {
-			"iam": {
-				"apikey":	"<myapikey1>"
-			}
-		}
-	},
-  "target" : {
-		"url": "https://11111111-1111-1111-1111-11111111.abc.cloudant.us-east.dataservices.appdomain.cloud/mydb",
-		"auth": {
-			"iam": {
-			  "apikey":	"<myapikey2>"
-			}
-		}
-	},
-	"continuous": true
+  "_id": "mydb-replication-eu-de-to-us-east",
+  "source": {
+    "url": "https://00000000-0000-0000-0000-00000000.private.abc.cloudant.eu-de.dataservices.appdomain.cloud/mydb",
+    "auth": {
+      "ibm": {
+        "iam": {
+          "api_key": "<myapikey1>"
+        }
+      }
+    }
+  },
+  "target": {
+    "url": "https://11111111-1111-1111-1111-11111111.private.def.cloudant.us-east.dataservices.appdomain.cloud/mydb",
+    "auth": {
+      "ibm": {
+        "iam": {
+          "api_key": "<myapikey2>"
+        }
+      }
+    }
+  },
+  "continuous": true
 }
 ```
 {: codeblock}
 
-The above replication documents use the API keys created earlier in [Step 2](#step-2-create-an-api-key-for-each-cloudant-instance).
+The previous replication documents use the API keys created earlier in [Step 2](#step-2-create-an-api-key-for-each-cloudant-instance).
 {: note}
 
-The create a replication document in the `_replicator` database of the Washington instance:
+Then create a replication document in the `_replicator` database of the Washington instance:
 
 ```json
 {
-  "_id": "mydb-replication-us-east-to-us-east",
-  "source" : {
-		"url": "https://11111111-1111-1111-1111-11111111.abc.cloudant.us-east.dataservices.appdomain.cloud/mydb",
-		"auth": {
-			"iam": {
-			  "apikey":	"<myapikey2>"
-			}
-		}
-	},
-	"target" : {
-    "url": "https://00000000-0000-0000-0000-00000000.abc.cloudant.eu-de.dataservices.appdomain.cloud/mydb",
-		"auth": {
-			"iam": {
-				"apikey":	"<myapikey1>"
-			}
-		}
-	},
+  "_id": "mydb-replication-us-east-to-eu-de",
+  "source": {
+    "url": "https://11111111-1111-1111-1111-11111111.private.def.cloudant.us-east.dataservices.appdomain.cloud/mydb",
+    "auth": {
+      "ibm": {
+        "iam": {
+          "api_key": "<myapikey2>"
+        }
+      }
+    }
+  },
+  "target": {
+    "url": "https://00000000-0000-0000-0000-00000000.private.abc.cloudant.eu-de.dataservices.appdomain.cloud/mydb",
+    "auth": {
+      "ibm": {
+        "iam": {
+          "api_key": "<myapikey1>"
+        }
+      }
+    }
+  },
 	"continuous": true
 }
 ```
@@ -202,7 +213,7 @@ For example, in a "Write-Primary, Read-Replica" configuration, all writes go to 
 ## Step 6. Monitoring
 {: #step-6-monitoring}
 
-- Consider monitoring the [replications](/docs/cloudant-gen2?topic=cloudant-gen2-advanced-replication#advanced-replication) between the databases.
+- Consider monitoring the [replications](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide#monitoring-replication) between the databases.
     Use the data to determine whether your configuration might be optimized further.
 -	Consider how your design documents and indexes are deployed and updated.
     You might find it more efficient to automate these tasks.

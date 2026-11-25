@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-13"
+lastupdated: "2026-11-25"
 
 keywords:
 
@@ -33,7 +33,7 @@ Use these release notes to learn about the latest updates to {{site.data.keyword
 
 ### Isolated-Gen2 plan on {{site.data.keyword.cloudant_short_notm}} is now available in {{site.data.keyword.cloud}} VPC regions.
 
-The Isolated-Gen2 plan on {{site.data.keyword.cloudant_short_notm}} is now available in {{site.data.keyword.cloud}} VPC regions. This plan offers predictable and consistent performance and improved data isolation. It is based on a single-tenancy model, where the underlying compute and storage is exclusively used by that customer, offering hypervisor-level isolation and dedicated storage bandwidth. Hosted on the {{site.data.keyword.cloud}} VPC platform, it offers better network and security controls than its previous-generation platform.
+The Isolated-Gen2 plan on {{site.data.keyword.cloudant_short_notm}} is now available in {{site.data.keyword.cloud}} VPC regions. This plan offers more predictable and consistent performance and improved data isolation over Standard plan. It is based on a single-tenancy model, where the underlying compute and storage is exclusively used by that customer, offering hypervisor-level isolation and dedicated storage bandwidth. Hosted on the {{site.data.keyword.cloud}} VPC platform, it offers better network and security controls than its previous-generation platform.
 Customers can provision the Isolated-Gen2 plan instances by selecting provisioned throughput (Capacity blocks which includes request class of reads, write and queries) in {{site.data.keyword.cloud}} VPC regions.
 
 ## September 2026

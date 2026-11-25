@@ -2,9 +2,9 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-11-25"
 
-keywords:  api keys, enable iam, provisioning,  making requests, required client libraries, actions, endpoints, map actions to iam roles, manage credentials
+keywords: api keys, enable iam, provisioning, making requests, required client libraries, actions, endpoints, map actions to iam roles, manage credentials
 
 subcollection: cloudant-gen2
 
@@ -22,8 +22,6 @@ approach to managing user identities, services, and access control.
 The following text describes the integration of {{site.data.keyword.cloudantfull}} with {{site.data.keyword.cloud_notm}} Identity and
 Access Management. The following topics are discussed:
 
-
-
 - How to use IAM within {{site.data.keyword.cloudant_short_notm}}'s client libraries by using HTTP calls.
 - Description of the IAM actions and roles available within {{site.data.keyword.cloudant_short_notm}}.
 
@@ -33,10 +31,6 @@ For more information, see an overview of [IAM](/docs/iam?topic=iam-iamoverview){
 - Manage user and service IDs.
 - Manage available credentials.
 - Use IAM access policies that allow and revoke access to {{site.data.keyword.cloudant_short_notm}} service instances.
-
-
-
-
 
 ## Policy enforcement
 {: #iam-policy-enforcement}
@@ -52,15 +46,10 @@ If it is necessary to restrict access to a single database (or set of databases)
 
 See [Best practices for organizing resources and assigning access](/docs/account?topic=account-account_setup) to learn more.
 
-
-
-
-
-
 ### Service credential JSON examples for each option
 {: #service-credential-json-examples-for-each-option-ai}
 
- When you generate credentials within the primary {{site.data.keyword.cloud_notm}}
+When you generate credentials within the primary {{site.data.keyword.cloud_notm}}
 IAM interface, API keys are shown in that interface when generated.
 
 You can also generate credentials from the Service Credentials section of a
@@ -69,11 +58,9 @@ service instance. Generating service credentials this way creates a service cred
 Next, you can see what the service credential JSON looks like and what
 each value means.
 
-
-
 ```json
 {
-  "apikey": "MxVp86XHkU82Wc97tdvDF8qM8B0Xdit2RqR1mGfVXPWz",
+  "apikey": "a1b2c3d4e5f6f1g4h7j3k6l9m2p5q8s1t4v7x0z3",
   "iam_apikey_description": "Auto generated apikey during resource-key [...]",
   "iam_apikey_id": "050d21b5-5f4a-4a5b-8a2c-0a2c0a2c0a2c",
   "iam_apikey_name": "auto-generated-apikey-050d21b5-5f[...]",
@@ -110,8 +97,6 @@ Each value in the previous JSON example must be interpreted by using the followi
 
 `vpe_url`
 :  {{site.data.keyword.cloudant_short_notm}} private service URL.
-
-
 
 
 ## Database-level IAM policies
@@ -204,7 +189,7 @@ curl -k -X POST \
   --header "Content-Type: application/x-www-form-urlencoded" \
   --header "Accept: application/json" \
   --data-urlencode "grant_type=urn:ibm:params:oauth:grant-type:apikey" \
-  --data-urlencode "apikey=aSCsx4...2lN97h_2Ts" \
+  --data-urlencode "apikey=yourapikey" \
   "https://iam.cloud.ibm.com/identity/token"
 ```
 {: codeblock}
@@ -214,8 +199,8 @@ The `apiaccess` key returns the following information (abbreviated):
 
 ```json
 {
-   "access_token": "eyJraWQiOiIyMDE5MD...tIwkCO9A",
-   "refresh_token": "ReVbNrHo3UA38...mq67g",
+   "access_token": "{IAM_token}",
+   "refresh_token": "yourrefreshtoken",
    "token_type": "Bearer",
    "expires_in": 3600,
    "expiration": 1566313064,
@@ -260,7 +245,7 @@ Create a file called `data.json` that contains the following information. The tw
 ```json
 {
   "source": {
-    "url": "https://00000000-0000-0000-0000-00000000.abc.cloudant.eu-de.dataservices.appdomain.cloud/source",
+    "url": "https://00000000-0000-0000-0000-00000000.private.abc.cloudant.eu-de.dataservices.appdomain.cloud/source",
     "auth": {
       "iam": {
         "api_key": "xju1...TxuS"
@@ -268,10 +253,10 @@ Create a file called `data.json` that contains the following information. The tw
     }
   },
   "target": {
-    "url": "https://00000000-0000-0000-0000-00000000.abc.cloudant.eu-de.dataservices.appdomain.cloud/target",
+    "url": "https://11111111-1111-1111-1111-11111111.private.def.cloudant.eu-de.dataservices.appdomain.cloud/target",
     "auth": {
       "iam": {
-        "api_key": "UElc7...QIaL01Bjn"
+        "api_key": "yourapikey"
       }
     }
   },
@@ -298,8 +283,6 @@ See the results in the following example:
 {"ok":true,"id":"source_dest","rev":"1-89b01e42968acd5944ed657b87c49f0c"}
 ```
 {: codeblock}
-
-
 
 ## Making requests to instances by using IAM credentials
 {: #making-requests-to-instances-by-using-iam-credentials-ai}
@@ -354,9 +337,6 @@ The following link provides the latest supported version of the {{site.data.keyw
 
 For an example that uses {{site.data.keyword.cloudant_short_notm}} SDK for Go, see the [API and SDK documentation](/docs/apis/cloudant/cloudant-gen2?code=go#authentication){: external}.
 
-
-
-
 ## Roles and actions
 {: #reference-ai}
 
@@ -382,7 +362,6 @@ Manager is inclusive of all actions of Reader and Writer, and Writer is inclusiv
 {: #ibm-cloudant-actions-ai}
 
 The following table describes the available IAM actions and roles. For fine-grained authorization, you can use the roles of `Manager`, `Reader`, `Writer`, `Monitor`, or `Checkpointer`.
-
 
 
 | Method | Endpoint | Action name |
@@ -473,9 +452,6 @@ The following table describes the available IAM actions and roles. For fine-grai
 {: tab-title="Manager"}
 {: tab-group="Roles-simple"}
 
-
-
-
 | Method | Endpoint | Action name |
 |--------|----------|-------------|
 | `GET/HEAD` | `/_uuids` | `cloudantnosqldb.cluster-uuids.execute` |
@@ -519,8 +495,6 @@ The following table describes the available IAM actions and roles. For fine-grai
 {: tab-group="Roles-simple"}
 {: class="simple-tab-table"}
 
-
-
 | Method | Endpoint | Action name |
 |--------|----------|-------------|
 | `GET/HEAD` | `/_iam_session` | `cloudantnosqldb.iam-session.read` |
@@ -555,8 +529,6 @@ The following table describes the available IAM actions and roles. For fine-grai
 {: tab-group="Roles-simple"}
 {: class="simple-tab-table"}
 
-
-
 | Method | Endpoint | Action name |
 |--------|----------|-------------|
 | `GET/HEAD` | / | `cloudantnosqldb.account-meta-info.read` |
@@ -573,8 +545,6 @@ The following table describes the available IAM actions and roles. For fine-grai
 {: tab-title="Monitor"}
 {: tab-group="Roles-simple"}
 {: class="simple-tab-table"}
-
-
 
 | Method | Endpoint | Action name |
 |--------|----------|-------------|

@@ -2,9 +2,9 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-11-25"
 
-keywords: start replicating with dashboard, run replication across different accounts, run replication on source or destination, start replication with api, checkpoints, permissions, two-way replication, continuous replication, monitoring replication, canceling replication, filtered replication, changes feed, pitfalls, tuning replication speed
+keywords: replication, configuring replication, _replicator database, start replicating with dashboard, run replication across different accounts, run replication on source or destination, checkpoints, permissions, two-way replication, continuous replication, filtered replication, selector, monitoring replication, replication scheduler, replication states, tuning replication speed, throttling replication, bulk get
 
 subcollection: cloudant-gen2
 
@@ -15,85 +15,51 @@ subcollection: cloudant-gen2
 # What is replication?
 {: #replication-guide}
 
-Data can be copied from one database to another in the same {{site.data.keyword.cloudantfull}} account,
-across accounts and across data centers.
+Replication is the act of copying data from one database to another in the same {{site.data.keyword.cloudantfull}} instance,
+across instances or across regions.
 {: shortdesc}
 
-Data can even be replicated to and from an {{site.data.keyword.cloudant_short_notm}} account and a mobile device by
-using [PouchDB](https://pouchdb.com/){: external}.
-Replication can run in one direction or in both directions,
-as a "single shot" or continuous operation,
-and can be finely tuned by using parameters.
+Replication can be used for:
 
-{{site.data.keyword.cloudant_short_notm}}’s replication protocol is compatible with a range of other databases and libraries,
-making it a great fit for Internet of Things (IoT) and mobile applications.
+- Keeping two or more copies of a {{site.data.keyword.cloudant_short_notm}} database in sync across multiple regions. The distributed copies can be used to engineer very high availability systems.
+- Having another copy of critical data in a second location as form of backup.
+- Filtering a database to remove unwanted documents.
+- Creating an aggregate database fed from multiple smaller feeder databases.
+- Edge devices syncing data with a cloud database to power offline-first apps.
 
-{{site.data.keyword.cloudant_short_notm}} is a distributed JSON data store with an HTTP API.
-{{site.data.keyword.cloudant_short_notm}} can be run as a service on multiple clouds,
-or in your server rack.
-Documents are stored in databases and can grow to any size as {{site.data.keyword.cloudant_short_notm}} shards its data across many nodes.
-Replication is the copying of data from a source database to a target database.
-The source and target databases do not need to be on the same {{site.data.keyword.cloudant_short_notm}} account,
-or even in the same data center.
+## How does replication work?
+{: #how-does-replication-work}
 
-![The graphic shows a picture of database a and b. Database b has one document. After replication, the documents from database a are show in database b.](images/replication_guide_1.svg){: caption="Replication in pictures" caption-side="bottom"}
+Replication consists of three actors:
 
-Replication is complete when the most recent version of each document in the source transfers to the destination database.
-Transfers include new documents,
-updates to existing documents,
-and deletions.
-Only the most recent version of a document remains after replication;
-older versions are omitted.
+- The _source_. The {{site.data.keyword.cloudant_short_notm}} database that contains the data to be written to the target.
+- The _target_. The {{site.data.keyword.cloudant_short_notm}} database where data from the source is written.
+- The _mediator_. The {{site.data.keyword.cloudant_short_notm}} instance that administers the replication process. This can be either the _source_ or _target_ instance, or an entirely different {{site.data.keyword.cloudant_short_notm}} instance.
 
-The source database remains unaltered by replication,
-apart from checkpoint data that is written to it to allow partial replications to resume from the last known position.
-Any pre-existing data in the destination database remains.
+Replication data logically flows in one direction only: from the _source_ to the _target_. Changes that occur on the _source_ are grafted onto data that exists in the _target_ database. If two-way synchronization is required, then two separate replications are needed: one for data flowing from A to B, and another for data flowing from B to A.
 
-## How to start replicating with the dashboard
-{: #how-to-start-replicating-with-the-dashboard}
-
-The {{site.data.keyword.cloudant_short_notm}} Dashboard provides a convenient user interface to trigger replication.
-Click `Replication` on the {{site.data.keyword.cloudant_short_notm}} Dashboard, and click `Start Replication`.
-Complete the following Replication form:
-
-![This screen capture shows the replication form with all the proper fields filled out. There is a source section, which is the local database, and a target section, which is the new database and the authentication. In the Options section, you select one time replication or repeating, and add a replication document.](images/replication_guide_2.png){: caption="Replication form" caption-side="bottom"}
-
-For security purposes, the {{site.data.keyword.cloudant_short_notm}} team recommends that you use IAM API keys rather than account-level credentials for replication jobs. For more information, see [Managing access](/docs/cloudant-gen2?topic=cloudant-gen2-managing-access-for-cloudant).
-{: important}
-
-Using the form, define the source and target databases,
-then click `Start Replication`.
-
-The status of each replication task can be seen by clicking `Replication`.
-Each job changes state from `Running` to `Completed` as it progresses. The following screen capture shows the `Completed` state.
-
-![Under the State field in the table, you see Completed.](images/replication_guide_4.png){: caption="Completed state" caption-side="bottom"}
-
-## How to replicate across different {{site.data.keyword.cloudant_short_notm}} accounts
-{: #how-to-run-replication-across-different-ibm-cloudant-accounts}
-
-The source and target of a replication are URLs of {{site.data.keyword.cloudant_short_notm}} databases,
-as shown in the following example.
-
-See the following example that defines source and target URLs for replication:
+Replications are started by writing a document to the `_replicator` database on the _mediator_ (remember that the _mediator_ can be either the _source_ or _target_ {{site.data.keyword.cloudant_short_notm}} service, or a third party). The following example replicates database `a` on one {{site.data.keyword.cloudant_short_notm}} instance to database `b` on another:
 
 ```json
 {
+  "_id": "a_to_b",
   "source": {
-    "url": "https://myfirstaccount.cloudant.com/a",
+    "url": "https://00000000-0000-0000-0000-00000000.private.abc.cloudant.eu-de.dataservices.appdomain.cloud/a",
     "auth": {
-      "basic": {
-        "username": "$USERNAME",
-        "password": "$PASSWORD"
+      "ibm": {
+        "iam": {
+          "api_key": "MY_IAM_API_KEY"
+        }
       }
     }
   },
   "target": {
-    "url": "https://mysecondaccount.cloudant.com/b",
+    "url": "https://11111111-1111-1111-1111-11111111.private.def.cloudant.eu-gb.dataservices.appdomain.cloud/b",
     "auth": {
-      "basic": {
-        "username": "$USERNAME",
-        "password": "$PASSWORD"
+      "ibm": {
+        "iam": {
+          "api_key": "MY_IAM_API_KEY"
+        }
       }
     }
   }
@@ -101,1347 +67,498 @@ See the following example that defines source and target URLs for replication:
 ```
 {: codeblock}
 
-The source and target do not need to be on the same account.
-The source and target database names do not need to match.
-You must be authorized to access both the source and target,
-and you must be authorized to write to the target.
+Choose a meaningful `_id` for your replicator document so that you can see at-a-glance the replication's function, for example, "orders-london-to-washington-continuous".
+{: tip}
 
-## Is replication run on the source or the destination?
-{: #is-replication-run-on-the-source-or-the-destination}
+After the document is written to the `_replicator` database on the _mediator_ instance, the {{site.data.keyword.cloudant_short_notm}} service begins a repeating sequence of steps:
 
-Replication can be started at either the source or the destination end.
-This choice means that you can decide whether account A is pushing data to account B,
-or account B is pulling data from account A.
-In some cases,
-it might not be possible to run replication in either configuration,
-for example when one account is behind a firewall.
-Replication happens over HTTPS and so no non-standard ports need be opened.
-The decision as to which device starts replication is yours.
+1. A batch of changes is read from the _source_ instance. This step uses the [Changes feed](/docs/apis/cloudant/cloudant-gen2#postchanges-changes) API endpoint, which provides a list of document revisions that occurred since the last checkpoint.
+2. The _target_ database is queried to determine whether it already contains the changes from step 1. This step uses batched calls to the [_revs_diff](/docs/apis/cloudant/cloudant-gen2#postrevsdiff) API endpoint. Given a list of document revisions, the target replies with revisions that it does not already have. This is an optimization that avoids sending redundant data to the target.
+3. The revisions needed by the target are fetched from the _source_ using the [Document fetch](/docs/apis/cloudant/cloudant-gen2#getdocument) API endpoint.
+4. Batches of document revisions from step 3 are written to the _target_ database using the [Bulk write](/docs/apis/cloudant/cloudant-gen2#postbulkdocs) API endpoint. Document revisions written might include newly created documents, updates to existing documents, conflicted revisions, or document deletions.
+5. The progress state of the replication job is recorded to the _source_ and _target_ databases as local checkpoint documents. Checkpoints allow a stopped replication to resume from the last saved position.
 
-## How does replication affect the list of changes?
-{: #how-does-replication-affect-the-list-of-changes-}
+Steps 1 through 5 are repeated until there are no more changes for one-shot replications, or indefinitely for continuous replications.
 
-You can get a list of changes made to a document by using
-the [`_changes` endpoint](/docs/cloudant-gen2?topic=cloudant-gen2-get-changes).
-However,
-the distributed nature of {{site.data.keyword.cloudant_short_notm}} databases
-means that the response that is provided by the `_changes` feed
-cannot be a simple list of changes that occurred after a particular date and time.
+For replications mediated by {{site.data.keyword.cloudant_short_notm}} Gen 2, the `source` and `target` must be {{site.data.keyword.cloudant_short_notm}} Gen 2 instances and the URLs supplied must be each instance's **private endpoint**.
+{: important}
 
-The [CAP Theorem](/docs/cloudant-gen2?topic=cloudant-gen2-cap-theorem#cap-theorem) discussion makes it clear that
-{{site.data.keyword.cloudant_short_notm}} uses an "eventually consistent" model.
-This model means you might get different results when you ask two different replicas of a database for a document at the same time. This can happen when one of the database copies is still waiting to finish replication.
+For replications where the `source` or `target` is {{site.data.keyword.cloudant_short_notm}} Gen 1, Apache CouchDB, or [PouchDB](https://pouchdb.com/){: external}, a {{site.data.keyword.cloudant_short_notm}} Gen 2 database can be the `source` or the `target`, and the Gen 2 URLs supplied must be the instance's **public endpoint**. Such replications cannot be mediated by {{site.data.keyword.cloudant_short_notm}} Gen 2.
+{: important}
 
-Eventually,
-the database copies complete their replication
-so that all the changes to a document are present in each copy.
+Data transferred during replication includes new documents, updates to existing documents, deletions, conflicting document revisions, and attachments.
 
-This "eventual consistency" model has two characteristics that affect a list of changes:
+The source database remains unaltered by replication,
+apart from checkpoint data that is written to it to allow replications to resume from the last known position. Any pre-existing data in the target database remains.
 
-1. A change that affects a document almost certainly takes place at different times in different copies of the database.
-2. The order in which changes affect documents might differ between different copies of the database, depending on when and from where the replication took place.
+## Configuring replication
+{: #configuring-replication}
 
-A consequence of the first characteristic is that,
-when you ask for a list of changes,
-it is meaningless to ask for a list of changes after a specific point in time.
-The reason is that the list of changes might be supplied by a different database copy,
-which resulted in document updates at different times.
-However,
-it *is* meaningful to ask for a list of changes after a specific change,
-which is specified by using a sequence identifier.
+At a minimum, a `_replicator` document configures the `source` and `target` of the replication. The [API documentation](/docs/apis/cloudant/cloudant-gen2#postreplicator) describes each configuration option. The most commonly used options include:
 
-An extra consequence of the first characteristic is that
-it might be necessary to "look back" at preceding changes to agree on the list of changes.
-In other words,
-to get a list of changes,
-you start from the most recent change that the database copies agree on.
-The point of agreement between database copies is identified within
-{{site.data.keyword.cloudant_short_notm}} by using the [checkpoint](#checkpoints) mechanism
-that enables replication between database copies to be synchronized.
+| `_replicator` document key    | Description                                                                                                                                                                                                                                                                             | Default |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `source.url`                  | The URL of the database to copy data from, including the database name.                                                                                                                                                                                                                 |         |
+| `source.auth.ibm.iam.api_key` | The IBM IAM API key that has at least `Reader` and `Checkpointer` access to the source database.                                                                                                                                                                                        |         |
+| `source.headers`              | An object defining HTTP headers to supply when API calls are made to the `source` instance.                                                                                                                                                                                             |         |
+| `target.url`                  | The URL of the database to write data to, including the database name.                                                                                                                                                                                                                  |         |
+| `target.auth.ibm.iam.api_key` | The IBM IAM API key that has at least `Writer` access to the target database.                                                                                                                                                                                                           |         |
+| `target.headers`              | An object defining HTTP headers to supply when API calls are made to the `target` instance.                                                                                                                                                                                             |         |
+| `continuous`                  | A `continuous: false` replication proceeds until all changes from the `source` have been copied to the `target` and then stops. A `continuous: true` replication continues copying new changes from `source` to `target` indefinitely until stopped.                                      | `false` |
+| `create_target`               | If `true`, the replicator creates the `target` database before starting the replication job.                                                                                                                                                                                            | `false` |
+| `since_seq`                   | If supplied, the replication begins from this source database sequence token instead of `0`.                                                                                                                                                                                            | `0`     |
+| `use_bulk_get`                | If `true`, the `_bulk_get` API is used to fetch documents from the `source` in bulk, which can increase the replication rate.                                                                                                                                                          | `false` |
+| `winning_revs_only`           | If `true`, only winning revisions are copied from `source` to `target` (conflicted revisions are not copied). Use this option only when cleaning up a database with many conflicts.                                                                                                    | `false` |
+| `selector`                    | When a Cloudant Query selector object is supplied, only documents matching the selector are copied from `source` to `target`.                                                                                                                                                          |         |
+{: caption="Common replication document parameters" caption-side="bottom"}
 
-Finally, when you look at a list of changes, they might be presented in a different order in subsequent requests. The order depends on how documents were changed between different database copies.
-In other words,
-an initial list of changes might report changes `A`,
-`B`,
-then `C` in that order.
-But a subsequent list of changes might report changes `C`,
-`A`,
-then `B` in that order.
-All the changes are listed,
-but in a different order.
-This difference is because the sequence of changes that are received during replication
-might vary between two different copies of the database.
+## How to start replicating with the dashboard
+{: #how-to-start-replicating-with-the-dashboard}
 
-### What does "eventual consistency" mean for the list of changes?
-{: #what-eventual-consistency-means-for-the-list-of-changes}
+The {{site.data.keyword.cloudant_short_notm}} Dashboard provides a convenient user interface to trigger replication.
+In the navigation menu of the {{site.data.keyword.cloudant_short_notm}} dashboard, click **Replication**, and then click **Start replication**.
+Complete the following Replication form:
 
-When you request a list of changes,
-the response you get might vary depending on which database copy supplies the list.
+![This screen capture shows the replication form with all the proper fields filled out. There is a source section, which is the local database, and a target section, which is the new database and the authentication. In the Options section, you select one time replication or repeating, and add a replication document.](images/replication_guide_2.png){: caption="Replication form" caption-side="bottom"}
 
-The `since` option obtains a list of changes after a specific update sequence identifier. The list always includes changes after the update, but changes before the update might also be included.
-The reason is that the database copy that responds to the list request must ensure that it
-lists the changes,
-consistent with all the replicas.
-To achieve that consistency,
-the database copy might have to start the list of changes from the point
-when all the copies agreed.
-This point is identified by using checkpoints.
+Use IAM API keys for authentication when setting up replication and remember to use private endpoints when setting up Gen 2 -> Gen 2 replications.
+{: important}
 
-Therefore,
-an application that uses the `_changes` feed must
-be ['idempotent'](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html){: external}. Idempotency means that the application must be able to safely receive the same data multiple times,
-and potentially in a different order for repeated requests.
+Using the form, define the source and target databases,
+then click **Start replication**.
 
-## Checkpoints
-{: #checkpoints}
+The status of each replication task can be seen by clicking **Replication**.
+Each job changes state from `Running` to `Completed` as it progresses. The following screen capture shows the `Completed` state.
 
-Internally,
-the replication process writes its state in "checkpoint" documents that are stored
-in both the source and destination databases.
-Checkpoints allow a replication task to be resumed from where it stopped,
-without having to start from the beginning.
-Checkpoint creation can be prevented by supplying the
-[`"use_checkpoints": false`](/docs/apis/cloudant/cloudant-gen2#postreplicate){: external} option when you request replication.
-It is helpful to leave the feature on if your replication is to resume efficiently from its last known position.
+![Under the State field in the table, you see Completed.](images/replication_guide_4.png){: caption="Completed state" caption-side="bottom"}
+
+## How to start replication using the API and SDKs
+{: #how-to-start-replication-using-the-api-and-sdks}
+
+You can trigger and manage replication programmatically by creating a replication document in the `_replicator` database.
+You can create this document by sending a `PUT` request to `/_replicator/{doc_id}` using HTTP or by using the official {{site.data.keyword.cloudant_short_notm}} SDKs.
+
+When you create a replication document, specify the source and target database URLs and credentials.
+For {{site.data.keyword.cloudant_short_notm}} Gen 2 instances, supply the private endpoints in the `url` parameters and provide IAM API keys in the `auth.ibm.iam.api_key` object.
+Once the document is stored in the `_replicator` database, the replication scheduler detects it and initializes the task.
+
+See the following examples to start a replication using cURL and the {{site.data.keyword.cloudant_short_notm}}:
+
+```sh
+curl -X PUT "$SERVICE_URL/_replicator/a_to_b" \
+  -H "Authorization: Bearer $BEARER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "source": {
+      "url": "https://00000000-0000-0000-0000-00000000.private.abc.cloudant.eu-de.dataservices.appdomain.cloud/source_db",
+      "auth": {
+        "ibm": {
+          "iam": {
+            "api_key": "MY_IAM_API_KEY"
+          }
+        }
+      }
+    },
+    "target": {
+      "url": "https://11111111-1111-1111-1111-11111111.private.def.cloudant.eu-gb.dataservices.appdomain.cloud/target_db",
+      "auth": {
+        "ibm": {
+          "iam": {
+            "api_key": "MY_IAM_API_KEY"
+          }
+        }
+      }
+    },
+    "create_target": true,
+    "continuous": true
+  }'
+```
+{: codeblock}
+{: curl}
+
+For more information about all available configuration fields, see the [Create or modify a replication document API documentation](/docs/apis/cloudant/cloudant-gen2#putreplicationdocument).
+
+## How to stop and resume a replication
+{: #how-to-stop-and-resume-a-repliation}
+
+Stopping a replication is as simple as deleting the replication definition from the `_replicator` database. This can be achieved using:
+
+- The {{site.data.keyword.cloudant_short_notm}} Dashboard. Press the trash can icon next to the replication to be stopped in the list of replication documents.
+- The API/SDKs. See [Cancelling a Persistent Replication](/docs/apis/cloudant/cloudant-gen2#deletereplicationdocument) in the API docs.
+
+If the same replication is recreated, with the same source and target URLs (and the same `selector` filter, if present), {{site.data.keyword.cloudant_short_notm}} will use previously saved checkpoints to resume the replication from where it left off.
 
 ## Permissions
 {: #permissions}
 
-Admin access is necessary to insert a document into the `_replicator` database.
-The login credentials that are supplied in the source and target parameters do not require full admin permissions.
-It is sufficient if the credentials perform the following tasks:
+IAM `Manager` access is necessary to create a `_replicator` database and to insert a document into it.
+The IAM credentials that are supplied in the source and target parameters do not require full `Manager` permissions. The replicator needs:
 
-- Write documents at the destination end.
-- Write checkpoint documents at both ends.
+- At least `Reader` and `Checkpointer` access at the source side.
+- At least `Reader` and `Writer` access at the target side.
 
-{{site.data.keyword.cloudant_short_notm}} has a special `_replicator` user permission.
-This permission allows checkpoint documents to be created,
-but does not allow the creation of ordinary documents in a database.
-In general,
-[create API keys](/docs/cloudant-gen2?topic=cloudant-gen2-connecting) that have:
-
-- `_reader` and `_replicator` access at the source side.
-- `_reader` and `_writer` access at the destination side.
-
-API keys can be created and configured within the {{site.data.keyword.cloudant_short_notm}} Dashboard,
-on a per-database basis.
-
-![API keys can be created and configured within the {{site.data.keyword.cloudant_short_notm}} Dashboard, on a per-database basis.](images/replication_guide_5.png){: caption="{{site.data.keyword.cloudant_short_notm}} users and API keys with permissions" caption-side="bottom"}
-
-They can also be created [programmatically](/docs/apis/cloudant/cloudant-gen2#intro) by using the {{site.data.keyword.cloudant_short_notm}} API.
-
-For security purposes, the {{site.data.keyword.cloudant_short_notm}} team recommends that you use IAM API keys rather than account-level credentials for replication jobs. For more information, see [Managing access](/docs/cloudant-gen2?topic=cloudant-gen2-managing-access-for-cloudant).
-{: important}
-
-## Two-way replication
-{: #two-way-replication}
-
-Data can be copied in both directions in a process that is known as two-way replication or synchronization.
-You enable this synchronization by setting up two separate replication processes,
-one taking the data from A to B,
-the other taking data from B to A.
-Both replication processes work independently,
-with data moved seamlessly in both directions.
-
-![The graphic shows database a and b. Database a has four documents, one is crossed off. Database b has one document. After replicating database a to database b, database b has five documents, one is crossed off. After replicating database b to database a, database a also has five documents, one is crossed off.](images/replication_guide_6.svg){: caption="Two-way replication" caption-side="bottom"}
-
-## Discussion about continuous replication
-{: #discussion-about-continuous-replication}
-
-So far,
-the discussion deals only with one-shot replication,
-which finishes when all of the source data is written to the target database.
-With continuous replication,
-data flows continuously.
-All subsequent changes to the source database are transmitted to the target database in real time.
-
-Continuous replication is triggered by clicking the `Make this replication continuous` check box when you define a replication task in the {{site.data.keyword.cloudant_short_notm}} Dashboard,
-or by setting the [`continuous`](/docs/apis/cloudant/cloudant-gen2#postreplicate){: external} flag in the {{site.data.keyword.cloudant_short_notm}} API.
-
-Two-way replication can be made continuous in one or both of the directions,
-by setting the `continuous` flag.
-
-See the following example that uses HTTP to start a continuous replication:
-
-```http
-POST /_replicator HTTP/1.1
-Content-Type: application/json
-Host: $SERVICE_URL
-Authorization: ...
-```
-{: codeblock}
-
-See the following example to start a continuous replication:
-
-```sh
-curl -X POST \
-    -H "Content-type: application/json" \
-    "$SERVICE_URL/_replicator" \
-    -d '{ "_id": "repldoc-example",
-          "continuous": true,
-          "create_target": true,
-          "source": { "url": "'"$SOURCE_SERVICE_URL/source"'" },
-          "target": {
-            "auth": { "iam": { "api_key": "'"$API_KEY"'" } },
-            "url": "'"$TARGET_SERVICE_URL/target"'"
-          }
-        }'
-```
-{: codeblock}
-{: curl}
-
-```java
-import com.ibm.cloud.cloudant.v1.Cloudant;
-import com.ibm.cloud.cloudant.v1.model.DocumentResult;
-import com.ibm.cloud.cloudant.v1.model.PutReplicationDocumentOptions;
-import com.ibm.cloud.cloudant.v1.model.ReplicationDatabase;
-import com.ibm.cloud.cloudant.v1.model.ReplicationDatabaseAuth;
-import com.ibm.cloud.cloudant.v1.model.ReplicationDatabaseAuthIam;
-import com.ibm.cloud.cloudant.v1.model.ReplicationDocument;
-
-Cloudant service = Cloudant.newInstance();
-
-ReplicationDatabase sourceDb = new ReplicationDatabase.Builder()
-    .url("<your-source-service-url>/source")
-    .build();
-
-ReplicationDatabaseAuthIam targetAuthIam =
-    new ReplicationDatabaseAuthIam.Builder()
-        .apiKey("<your-iam-api-key>")
-        .build();
-
-ReplicationDatabaseAuth targetAuth = new ReplicationDatabaseAuth.Builder()
-    .iam(targetAuthIam)
-    .build();
-
-ReplicationDatabase targetDb = new ReplicationDatabase.Builder()
-    .auth(targetAuth)
-    .url("<your-target-service-url>/target")
-    .build();
-
-ReplicationDocument replDocument = new ReplicationDocument();
-replDocument.setSource(sourceDb);
-replDocument.setTarget(targetDb);
-replDocument.setContinuous(true);
-
-PutReplicationDocumentOptions replicationDocumentOptions =
-    new PutReplicationDocumentOptions.Builder()
-        .docId("repldoc-example")
-        .replicationDocument(replDocument)
-        .build();
-
-DocumentResult response =
-    service.putReplicationDocument(replicationDocumentOptions).execute()
-        .getResult();
-
-System.out.println(response);
-```
-{: codeblock}
-{: java}
-
-```javascript
-const { CloudantV1 } = require('@ibm-cloud/cloudant');
-
-const service = CloudantV1.newInstance({});
-
-const sourceDb: CloudantV1.ReplicationDatabase = {
-  url: '<your-source-service-url>/source'
-};
-
-const targetDb: CloudantV1.ReplicationDatabase = {
-  auth: {
-    iam: {
-      'api_key': '<your-iam-api-key>'
-    }
-  },
-  url: '<your-target-service-url>/target'
-};
-
-const replDocument: CloudantV1.ReplicationDocument = {
-  id: 'repldoc-example',
-  continuous: true,
-  create_target: true,
-  source: sourceDb,
-  target: targetDb
-}
-
-service.putReplicationDocument({
-  docId: 'repldoc-example',
-  replicationDocument: replDocument
-}).then(response => {
-  console.log(response.result);
-});
-```
-{: codeblock}
-{: node}
-
-```python
-from ibmcloudant.cloudant_v1 import CloudantV1, ReplicationDocument, ReplicationDatabase, ReplicationDatabaseAuthIam, ReplicationDatabaseAuth
-
-service = CloudantV1.new_instance()
-
-source_db = ReplicationDatabase(
-  url='<your-source-service-url>/source'
-)
-
-target_auth_iam = ReplicationDatabaseAuthIam(
-  api_key='<your-iam-api-key>'
-)
-target_auth = ReplicationDatabaseAuth(
-  iam=target_auth_iam
-)
-target_db = ReplicationDatabase(
-  auth=target_auth,
-  url='<your-target-service-url>/target'
-)
-
-replication_document = ReplicationDocument(
-  id='repldoc-example',
-  continuous=True,
-  create_target=True,
-  source=source_db,
-  target=target_db
-)
-
-response = service.put_replication_document(
-  doc_id='repldoc-example',
-  replication_document=replication_document
-).get_result()
-
-print(response)
-```
-{: codeblock}
-{: python}
-
-```go
-source, err := service.NewReplicationDatabase(
-  "<your-source-service-url>/source",
-)
-if err != nil {
-  panic(err)
-}
-
-target, err := service.NewReplicationDatabase(
-  "<your-target-service-url>/target",
-)
-if err != nil {
-  panic(err)
-}
-
-auth, err := service.NewReplicationDatabaseAuthIam(
-  "<your-iam-api-key>",
-)
-if err != nil {
-  panic(err)
-}
-target.Auth = &cloudantv1.ReplicationDatabaseAuth{Iam: auth}
-
-replicationDoc, err := service.NewReplicationDocument(
-  source,
-  target,
-)
-if err != nil {
-  panic(err)
-}
-
-replicationDoc.Continuous = core.BoolPtr(true)
-replicationDoc.CreateTarget = core.BoolPtr(true)
-
-putReplicationDocumentOptions := service.NewPutReplicationDocumentOptions(
-  "repldoc-example",
-  replicationDoc,
-)
-
-documentResult, response, err := service.PutReplicationDocument(putReplicationDocumentOptions)
-if err != nil {
-  panic(err)
-}
-
-b, _ := json.MarshalIndent(documentResult, "", "  ")
-fmt.Println(string(b))
-```
-{: codeblock}
-{: go}
-
-The previous Go example requires the following import block:
-{: go}
-
-```go
-import (
-   "encoding/json"
-   "fmt"
-   "github.com/IBM/cloudant-go-sdk/cloudantv1"
-)
-```
-{: codeblock}
-{: go}
-
-All Go examples require the `service` object to be initialized. For more information, see the API documentation's [Authentication section](/docs/apis/cloudant/cloudant-gen2?code=go#authentication-with-external-configuration) for examples.
-{: go}
-
-See the following example of a JSON document that defines a continuous replication:
-
-```json
-{
-    "_id": "weekly_continuous_backup",
-    "source": {
-      "url": "https://$SOURCE_SERVICE_DOMAIN/source",
-      "auth": {
-        "basic": {
-          "username": "$USERNAME",
-          "password": "$PASSWORD"
-        }
-      }
-    },
-    "target": {
-      "url": "https://$TARGET_SERVICE_DOMAIN/target",
-      "auth": {
-        "basic": {
-          "username": "$USERNAME",
-          "password": "$PASSWORD"
-        }
-      }
-    },
-    "continuous": true
-}
-```
-{: codeblock}
-
-## Other replication use cases
-{: #other-replication-use-cases}
-
-{{site.data.keyword.cloudant_short_notm}}’s replication protocol is compatible with other databases and libraries for various real-world applications.
-
-### Apache CouchDB
-{: #apache-couchdb}
-
-[Apache CouchDB](https://couchdb.apache.org/){: external} is an open source database
-that can communicate with {{site.data.keyword.cloudant_short_notm}},
-and that requires minimal setup.
-The following applications are included:
-
--   Backup - Replicate your data from {{site.data.keyword.cloudant_short_notm}} to your own CouchDB databases
-    and take nightly snapshots of your data for archiving purposes.
-    Send the data to a backup service such as
-    [Amazon Glacier](https://aws.amazon.com/s3/storage-classes/glacier/){: external} for safe keeping.
--   Local-first data collection - Write your data to local Apache CouchDB first,
-    then replicate it to {{site.data.keyword.cloudant_short_notm}} for long-term storage,
-    aggregation,
-    and analysis.
-
-### PouchDB
-{: #pouchdb}
-
-[PouchDB](https://pouchdb.com/){: external} is an open source,
-in-browser database that allows data to be replicated in both directions between the browser and {{site.data.keyword.cloudant_short_notm}}.
-Storing the data in a web browser on the client side allows web applications to function
-even without an internet connection.
-PouchDB can synchronize any changed data to and from {{site.data.keyword.cloudant_short_notm}} when an internet connection is present.
-Setting up replication from the client side requires a few lines of JavaScript.
-
-See the following example JavaScript that uses PouchDB to enable replication:
-
-```javascript
-var db = new PouchDB("myfirstdatabase");
-var URL = "https://$USERNAME:$PASSWORD@$SERVICE_DOMAIN/my_database");
-db.sync(URL, { live: true });
-```
-{: codeblock}
-{: node}
-
-## Filtered replications
+## Filtered replication
 {: #filtered-replications-repl-guide}
 
-It is useful to be able to remove some data during the replication process,
-when you replicate one database to another, as you can see in the following examples:
+By default, replication copies every document change from the source database to the target database.
+Filtered replication allows you to select a specific subset of documents to replicate.
 
-- Removing all traces of deleted documents, making the target database smaller than the source.
-- Separating data into smaller chunks, such as storing UK data in one database and US data in another.
+Filtered replication is useful in several scenarios:
 
-### Replication filter functions
-{: #replication-filter-functions}
+- **Partitioning data by user or tenant**: You can replicate only the documents that belong to a specific user to a mobile device or a dedicated database.
+- **Database migration and archiving**: You can split a large database into smaller, domain-specific databases or copy only non-deleted documents to a new database.
+- **Excluding design documents**: You can copy application data without replicating index definitions and design documents.
+- **Excluding deleted documents**: You can copy application data without replicating documents that have been deleted (tombstones).
 
-{{site.data.keyword.cloudant_short_notm}}’s filtered replication allows the definition of a JavaScript function that uses the return value
-to determine whether each document in a database is to be filtered or not.
-[Filter functions](/docs/cloudant-gen2?topic=cloudant-gen2-design-documents#filter-functions) are stored
-in [design documents](/docs/cloudant-gen2?topic=cloudant-gen2-design-documents#design-documents).
+### How filtering works
+{: #how-filtering-works}
 
-See the following example filter function for replicating non-deleted documents:
+During filtered replication, the filter is evaluated on the source database when it generates the changes feed.
+Only document revisions that satisfy the filter criteria are returned in the changes feed and transferred to the target database.
 
-```javascript
-function(doc, req) {
-    if (doc._deleted) {
-        return false;
-    }
-    return true;
-}
-```
-{: codeblock}
-{: node}
+You can configure filtering by with:
 
-When a replication job starts,
-a filter function’s name is specified as a combination of the design document where it is stored,
-and the filter function’s name.
-You can also specify a `query_params` value.
-This value is an object that contains properties that are passed to the
-filter function in the `query` field of its second (`req`) argument.
+`selector`
+:   A {{site.data.keyword.cloudant_short_notm}} Query selector object that specifies which documents to replicate based on field values. This method is recommended because it is evaluated natively in the database engine and does not require design documents.
 
-See the following example that uses HTTP to start a filtered replication:
+`doc_ids`
+:   An array of specific document IDs to copy. This method is ideal when you know the exact list of documents to replicate.
 
-```http
-POST /_replicator HTTP/1.1
-Content-Type: application/json
-Host: $SERVICE_URL
-Authorization: ...
-```
-{: codeblock}
+### Filtering with a selector
+{: #filtering-with-a-selector}
 
-See the following example that uses the command line to start a filtered replication:
+Using a `selector` is the preferred and most efficient method for filtered replication.
+You define a standard {{site.data.keyword.cloudant_short_notm}} Query selector inside the replication document.
 
-```sh
-curl -X POST \
-    -H "Content-type: application/json" \
-    "$SERVICE_URL/_replicator" \
-    -d @filtered-replication.json
-```
-{: codeblock}
-{: curl}
+See the following example replication document that uses a `selector` to copy only documents where `type` is `user` and `status` is `active`:
 
-```java
-import com.ibm.cloud.cloudant.v1.Cloudant;
-import com.ibm.cloud.cloudant.v1.model.DocumentResult;
-import com.ibm.cloud.cloudant.v1.model.PutReplicationDocumentOptions;
-import com.ibm.cloud.cloudant.v1.model.ReplicationDatabase;
-import com.ibm.cloud.cloudant.v1.model.ReplicationDatabaseAuth;
-import com.ibm.cloud.cloudant.v1.model.ReplicationDatabaseAuthIam;
-import com.ibm.cloud.cloudant.v1.model.ReplicationDocument;
-
-Cloudant service = Cloudant.newInstance();
-
-ReplicationDatabase sourceDb = new ReplicationDatabase.Builder()
-    .url("<your-source-service-url>/source")
-    .build();
-
-ReplicationDatabaseAuthIam targetAuthIam =
-    new ReplicationDatabaseAuthIam.Builder()
-        .apiKey("<your-iam-api-key>")
-        .build();
-
-ReplicationDatabaseAuth targetAuth = new ReplicationDatabaseAuth.Builder()
-    .iam(targetAuthIam)
-    .build();
-
-ReplicationDatabase targetDb = new ReplicationDatabase.Builder()
-    .auth(targetAuth)
-    .url("<your-target-service-url>/target"))
-    .build();
-
-ReplicationDocument replDocument = new ReplicationDocument();
-replDocument.setSource(sourceDb);
-replDocument.setTarget(targetDb);
-replDocument.setFilter("mydesigndoc/myfilter");
-
-Map queryParams = new HashMap<>();
-queryParams.put("foo", "bar");
-queryParams.put("baz", 5);
-replDocument.setQueryParams(queryParams);
-
-PutReplicationDocumentOptions replicationDocumentOptions =
-    new PutReplicationDocumentOptions.Builder()
-        .docId("repldoc-example")
-        .replicationDocument(replDocument)
-        .build();
-
-DocumentResult response =
-    service.putReplicationDocument(replicationDocumentOptions).execute()
-        .getResult();
-
-System.out.println(response);
-```
-{: codeblock}
-{: java}
-
-```javascript
-const { CloudantV1 } = require('@ibm-cloud/cloudant');
-
-const service = CloudantV1.newInstance({});
-
-const sourceDb: CloudantV1.ReplicationDatabase = {
-  url: '<your-source-service-url>/source'
-};
-
-const targetDb: CloudantV1.ReplicationDatabase = {
-  auth: {
-    iam: {
-      'api_key': '<your-iam-api-key>'
+```json
+{
+  "_id": "filtered_replication_selector",
+  "source": {
+    "url": "https://00000000-0000-0000-0000-00000000.private.abc.cloudant.eu-de.dataservices.appdomain.cloud/source_db",
+    "auth": {
+      "ibm": {
+        "iam": {
+          "api_key": "MY_IAM_API_KEY"
+        }
+      }
     }
   },
-  url: '<your-target-service-url>/target'
-};
-
-const replDocument: CloudantV1.ReplicationDocument = {
-  id: 'repldoc-example',
-  filter: 'mydesigndoc/myfilter',
-  query_params: {'foo': 'bar', 'baz': 5},
-  source: sourceDb,
-  target: targetDb
-}
-
-service.putReplicationDocument({
-  docId: 'repldoc-example',
-  replicationDocument: replDocument
-}).then(response => {
-  console.log(response.result);
-});
-```
-{: codeblock}
-{: node}
-
-```python
-from ibmcloudant.cloudant_v1 import CloudantV1, ReplicationDocument, ReplicationDatabase, ReplicationDatabaseAuthIam, ReplicationDatabaseAuth
-
-service = CloudantV1.new_instance()
-
-source_db = ReplicationDatabase(
-  url='<your-source-service-url>/source'
-)
-
-target_auth_iam = ReplicationDatabaseAuthIam(
-  api_key='<your-iam-api-key>'
-)
-target_auth = ReplicationDatabaseAuth(
-  iam=target_auth_iam
-)
-target_db = ReplicationDatabase(
-  auth=target_auth,
-  url='<your-target-service-url>/target'
-)
-
-replication_document = ReplicationDocument(
-  id='repldoc-example',
-  filter='mydesigndoc/myfilter',
-  query_params={'foo': 'bar', 'baz': 5},
-  source=source_db,
-  target=target_db
-)
-
-response = service.put_replication_document(
-  doc_id='repldoc-example',
-  replication_document=replication_document
-).get_result()
-
-print(response)
-```
-{: codeblock}
-{: python}
-
-```go
-source, err := service.NewReplicationDatabase(
-  "<your-source-service-url>/source",
-)
-if err != nil {
-  panic(err)
-}
-
-target, err := service.NewReplicationDatabase(
-  "<your-target-service-url>/target",
-)
-if err != nil {
-  panic(err)
-}
-
-auth, err := service.NewReplicationDatabaseAuthIam(
-  "<your-iam-api-key>",
-)
-if err != nil {
-  panic(err)
-}
-target.Auth = &cloudantv1.ReplicationDatabaseAuth{Iam: auth}
-
-replicationDoc, err := service.NewReplicationDocument(
-  source,
-  target,
-)
-if err != nil {
-  panic(err)
-}
-
-replicationDoc.Filter := "mydesigndoc/myfilter"
-replicationDoc.QueryParams := map[string]interface{}{"foo": "bar", "baz": 5}
-
-putReplicationDocumentOptions := service.NewPutReplicationDocumentOptions(
-  "repldoc-example",
-  replicationDoc,
-)
-
-documentResult, response, err := service.PutReplicationDocument(putReplicationDocumentOptions)
-if err != nil {
-  panic(err)
-}
-
-b, _ := json.MarshalIndent(documentResult, "", "  ")
-fmt.Println(string(b))
-```
-{: codeblock}
-{: go}
-
-The previous Go example requires the following import block:
-{: go}
-
-```go
-import (
-   "encoding/json"
-   "fmt"
-   "github.com/IBM/cloudant-go-sdk/cloudantv1"
-   "github.com/IBM/go-sdk-core/core"
-)
-```
-{: codeblock}
-{: go}
-
-All Go examples require the `service` object to be initialized. For more information, see the API documentation's [Authentication section](/docs/apis/cloudant/cloudant-gen2?code=go#authentication-with-external-configuration) for examples.
-{: go}
-
-See the following example of a JSON document that defines a filtered replication:
-
-```json
-{
-    "_id": "weekly_backup",
-    "source": {
-      "url": "https://$SOURCE_SERVICE_DOMAIN/source",
-      "auth": {
-        "basic": {
-          "username": "$USERNAME",
-          "password": "$PASSWORD"
+  "target": {
+    "url": "https://11111111-1111-1111-1111-11111111.private.def.cloudant.eu-gb.dataservices.appdomain.cloud/target_db",
+    "auth": {
+      "ibm": {
+        "iam": {
+          "api_key": "MY_IAM_API_KEY"
         }
       }
-    },
-    "target": {
-      "url": "https://$TARGET_SERVICE_DOMAIN/target",
-      "auth": {
-        "basic": {
-          "username": "$USERNAME",
-          "password": "$PASSWORD"
-        }
-      }
-    },
-    "filter": "mydesigndoc/myfilter",
-    "query_params": {
-        "foo": "bar",
-        "baz": 5
     }
+  },
+  "selector": {
+    "type": "user",
+    "status": "active"
+  }
 }
 ```
 {: codeblock}
 
-## Changes feed
-{: #changes-feed}
+#### Example selector patterns
+{: #example-selector-patterns}
 
-{{site.data.keyword.cloudant_short_notm}} publishes the adds,
-edits,
-and deletes affecting a database through a single HTTP feed from
-the [`_changes` endpoint](/docs/apis/cloudant/cloudant-gen2#postchanges-databases).
-This feed can be used by your application to trigger events.
-You can access the feed by using HTTP or `curl`,
-as shown in the examples.
-Using the `feed=continuous` option means that the stream provides you with
-every change that is necessary to get the most recent version of every document in the database.
+You can use the full power of [{{site.data.keyword.cloudant_short_notm}} Query selector syntax](/docs/cloudant-gen2?topic=cloudant-gen2-selector-syntax) to define filtering rules. The following examples demonstrate common selector patterns:
 
-For more information, see [Using the {{site.data.keyword.cloudant_short_notm}} changes feed FAQ](/docs/cloudant-gen2?topic=cloudant-gen2-faq-using-changes-feed&code=javascript).
+- **Filter by date or timestamp**: Copy documents created on or after a specific date.
 
-See the following example that uses HTTP to query the changes feed:
+  ```json
+  "selector": {
+    "created_at": {
+      "$gte": "2024-01-01T00:00:00Z"
+    }
+  }
+  ```
+  {: codeblock}
 
-```http
-GET /$DATABASE/_changes?feed=continuous HTTP/1.1
-Host: $SERVICE_URL
-Authorization: ...
-```
-{: codeblock}
+- **Filter by document ID range**: Copy documents within a specific key range (such as partitioned or prefixed IDs).
 
-See the following example that uses the command line to query the changes feed:
+  ```json
+  "selector": {
+    "_id": {
+      "$gte": "tenant_100:",
+      "$lte": "tenant_100:\ufff0"
+    }
+  }
+  ```
+  {: codeblock}
+
+- **Exclude deleted documents (tombstones)**: Copy only active documents and omit deletion markers.
+
+  ```json
+  "selector": {
+    "_deleted": {
+      "$exists": false
+    }
+  }
+  ```
+  {: codeblock}
+
+- **Exclude design documents**: Copy only application data documents and omit design documents.
+
+  ```json
+  "selector": {
+    "_id": {
+      "$regex": "^(?!_design/)"
+    }
+  }
+  ```
+  {: codeblock}
+
+- **Combine multiple conditions**: Use combination operators (such as `$or` and `$and`) to filter across multiple fields.
+
+  ```json
+  "selector": {
+    "type": "order",
+    "$or": [
+      { "status": "shipped" },
+      { "status": "delivered" }
+    ],
+    "total": {
+      "$gte": 50
+    }
+  }
+  ```
+  {: codeblock}
+
+### Performance considerations and best practices
+{: #filtered-replication-performance}
+
+When you use filtered replication, keep the following considerations in mind:
+
+- **No index acceleration**: Filtered replication does not use secondary indexes (such as {{site.data.keyword.cloudant_short_notm}} Query JSON indexes or MapReduce views) to find matching documents. The source changes feed must sequentially scan through every change in the source database.
+- **Filter sparsity penalty**: If only a small percentage of documents match the filter (for example, 100 matching documents out of 1,000,000 changes), the source must still inspect all 1,000,000 changes. This scan can consume substantial CPU resources on the source database and slow replication progress.
+- **Handling deleted documents**: When a document is deleted, {{site.data.keyword.cloudant_short_notm}} retains a tombstone containing only `_id`, `_rev`, and `_deleted: true`. Selectors that match specific user fields evaluate to `false` for deleted documents because those fields no longer exist. As a result, deletions will not replicate to the target database unless your selector explicitly accommodates deleted documents.
+- **Do not use for operational queries**: Filtered replication and filtered changes feeds are designed for data synchronization, not for ad-hoc querying. For operational queries, use {{site.data.keyword.cloudant_short_notm}} Query, MapReduce views, or search indexes.
+- **Prefer `selector` over filter functions**: The `selector` method executes in the core database engine and performs significantly better than JavaScript filter functions, which require serializing documents to a JavaScript process.
+
+For more information, see the [Filtered Replication blog post](https://blog.cloudant.com/2019/12/13/Filtered-Replication.html){: external}.
+
+## Monitoring replications
+{: #monitoring-replication}
+
+{{site.data.keyword.cloudant_short_notm}} uses a built-in replication scheduler to manage, execute, and monitor all replication tasks.
+The scheduler manages a pool of worker slots and automatically rotates active jobs when there are more replication tasks than available slots.
+
+You can monitor replication progress, job health, and performance statistics through the scheduler endpoints:
+
+- `GET /_scheduler/jobs`: Returns a list of active replication jobs that are currently managed by the scheduler.
+- `GET /_scheduler/docs`: Returns the state of all replication documents in the `_replicator` database.
+- `GET /_scheduler/docs/_replicator/$DOCID`: Returns detailed status, history, and statistics for a specific replication document.
+
+### Checking replication status
+{: #checking-replication-status}
+
+To retrieve the status of a specific replication job, send a `GET` request to `/_scheduler/docs/_replicator/<replication_doc_id>`:
 
 ```sh
-curl "$SERVICE_URL/$DATABASE/_changes?feed=continuous"
+curl "$SERVICE_URL/_scheduler/docs/_replicator/a_to_b"
 ```
 {: codeblock}
 {: curl}
 
-The changes are described by using one line per change.
-Each change consists of:
-
-1.  A string that contains a sequence number (`seq`).
-2.  A string that contains the ID of the document that was changed.
-3.  An array of changes.
-
-To see the document body itself,
-append `&include_docs=true` to the curl command.
-
-Each change is described by using the format that is shown in the following (abbreviated) example.
-
-See the following example `_changes` feed:
+See the following example response:
 
 ```json
 {
-    "seq":"11-g1A...c1Q",
-    "id":"6f8ab9fa52c117eb76240daa1a55827f",
-    "changes":[
-        {
-          "rev":"1-619d7981d7027274a4b88810d318a7b1"
-        }
-    ]
+  "database": "_replicator",
+  "doc_id": "a_to_b",
+  "id": "c1f7f98504eb...",
+  "source": "https://00000000-0000-0000-0000-00000000.private.abc.cloudant.eu-de.dataservices.appdomain.cloud/a",
+  "target": "https://11111111-1111-1111-1111-11111111.private.def.cloudant.eu-gb.dataservices.appdomain.cloud/b",
+  "state": "running",
+  "start_time": "2024-08-15T10:00:00Z",
+  "last_updated": "2024-08-15T10:05:00Z",
+  "info": {
+    "changes_pending": 0,
+    "checkpointed_source_seq": "100-g1AAAA...",
+    "doc_write_failures": 0,
+    "docs_read": 1500,
+    "docs_written": 1500,
+    "missing_revisions_found": 1500,
+    "revisions_checked": 1500,
+    "source_seq": "100-g1AAAA..."
+  },
+  "history": [
+    {
+      "type": "started",
+      "timestamp": "2024-08-15T10:00:00Z"
+    }
+  ]
 }
 ```
 {: codeblock}
 
-To join the changes feed from a known position,
-pass a [`since` argument](/docs/cloudant-gen2?topic=cloudant-gen2-get-changes#the-since-argument) with the sequence number you want to start from.
+### Understanding replication states
+{: #replication-scheduler-states}
 
-See the following example (abbreviated) that uses HTTP to supply the `since` option to join a `_changes` feed at a known position:
+The `state` field indicates the current lifecycle status of the replication task:
 
-```http
-GET /$DATABASE/_changes?feed=continuous&include_docs=true&since=11-g1A...c1Q HTTP/1.1
-HOST: $SERVICE_URL
-Authorization: ...
-```
-{: codeblock}
+`initializing`
+:   The replication document is added to the `_replicator` database and is being parsed by the scheduler.
 
-See the following example (abbreviated) that uses the command line to supply the `since` option to join a `_changes` feed at a known position:
-
-```sh
-curl "$SERVICE_URL/$DATABASE/_changes?feed=continuous&include_docs=true&since=11-g1A...c1Q"
-```
-{: codeblock}
-{: curl}
+`pending`
+:   The replication task is valid and waiting in the queue for an available scheduler execution slot.
 
-To rejoin the changes feed from the current moment in time,
-set `since=now`.
-
-See the following example that uses HTTP to supply `since=now` to join a `_changes` feed at the current moment in time:
+`running`
+:   The replication job is actively running and transferring documents from the source database to the target database.
 
-```http
-GET /$DATABASE/_changes?feed=continuous&include_docs=true&since=now HTTP/1.1
-Host: $SERVICE_URL
-Authorization: ...
-```
-{: codeblock}
+`crashing`
+:   The job encountered a temporary error (such as a network timeout or rate limit). The scheduler automatically retries the job using exponential backoff.
 
-See the following example that uses the command line to supply `since=now` to join a `_changes` feed at the current moment in time:
-
-```sh
-curl "$SERVICE_URL/$DATABASE/_changes?feed=continuous&include_docs=true&since=now"
-```
-{: codeblock}
-{: curl}
+`completed`
+:   The replication job has finished copying all changes from the source to the target. This state applies only to one-shot (non-continuous) replications.
 
-Accessing the `_changes` data programmatically is straightforward.
-For example,
-see the SDK examples in the [{{site.data.keyword.cloudant_short_notm}} API docs](/docs/apis/cloudant/cloudant-gen2#postchanges-databases)
-to follow changes with a few lines of code.
+`failed`
+:   A non-recoverable error occurred (such as invalid credentials or missing source/target database). The scheduler does not retry the job until you fix and update the replication document.
 
-The following list includes some example use cases:
+### Monitoring replication health and progress
+{: #monitoring-replication-health-and-progress}
 
-- Adding items to a message queue to trigger actions within your application, such as sending a customer email.
-- Update an in-memory database to record live counts of activity.
-- Writing data to a text file to push data into an SQL database.
+The `info` object in the scheduler response provides real-time metrics to help you assess replication health:
 
-The changes feed can be filtered with a filter function,
-by using a similar technique to [filtering during replication](#filtered-replications-repl-guide).
+`changes_pending`
+:   The estimated number of document changes on the source database that have not yet been copied to the target. For continuous replications, a consistently rising `changes_pending` value indicates replication lag.
 
-See the following example that uses HTTP to filter the changes feed:
+`docs_read`
+:   The total number of document revisions read from the source database.
 
-```http
-GET /$DATABASE/_changes?feed=continuous&include_docs=true&since=now&filter=mydesigndoc/myfilter HTTP/1.1
-Host: $SERVICE_URL
-Authorization: ...
-```
-{: codeblock}
+`docs_written`
+:   The total number of document revisions successfully written to the target database.
 
-See the following example that uses the command line to filter the changes feed:
+`doc_write_failures`
+:   The number of documents that failed to write to the target. This number is normally `0`. Non-zero values might indicate document size limit violations or write authorization issues.
 
-```sh
-curl "$SERVICE_URL/$DATABASE/_changes?feed=continuous&include_docs=true&since=now&filter=mydesigndoc/myfilter"
-```
-{: codeblock}
-{: curl}
+`checkpointed_source_seq`
+:   The latest source sequence token stored in the replication checkpoint document.
 
-The ordering of documents within the `_changes` feed is not always the same. In other words, changes might not appear in strict time order. The reason is that data is returned from multiple {{site.data.keyword.cloudant_short_notm}} nodes, and eventual consistency rules apply.
-{: tip}
+`history`
+:   An array that records recent events, state transitions, and error messages for the replication task. Inspect this array if a job enters the `crashing` or `failed` state.
 
-## Replication pitfalls
-{: #replication-pitfalls}
-
-To replicate successfully, the sum of the document size and all attachment sizes must be less than the maximum request size of the target cluster. For example, if the maximum HTTP request size is 11 MB, then the following scenarios apply:
-
-| Document size | Attachment size | Total size | Replicates? |
-|--------------|----------------------|------------|------------|
-| 1 MB | Five 2-MB attachments | 11 MB | Yes |
-| 1 MB | One 10-MB attachment | 11 MB | Yes |
-| 1 MB | One hundred 1-MB attachments | 101 MB | No |
-{: caption="Various scenarios based on maximum HTTP request size 11 MB" caption-side="top"}
-
-Several considerations apply when you use replication.
-
-### Incorrect user permissions
-{: #incorrect-user-permissions}
-
-For replication to proceed optimally when you replicate from database "a" to database "b",
-the credentials that are supplied must have:
-
-- `_reader` and `_replicator` permissions on database "a".
-- `_writer` permissions on database "b".
-
-API keys are generated in the {{site.data.keyword.cloudant_short_notm}} Dashboard or through the [API](/docs/apis/cloudant/cloudant-gen2){: external}.
-Each key can be given individual permissions that relate to a specific {{site.data.keyword.cloudant_short_notm}} database.
-{{site.data.keyword.cloudant_short_notm}} must be able to write its checkpoint documents at the "read" end of replication,
-otherwise no state is saved and replication cannot resume from where it stopped.
-If the state is not saved,
-it can lead to performance problems when replication of large data sets resumes.
-The reason is that without checkpoints,
-the replication process restarts from the beginning each time that it is resumed.
-
-### Replication document is conflicted
-{: #replication-document-is-conflicted}
-
-Another consequence of setting user permissions incorrectly is that the `_replicator` document becomes conflicted.
-The `_replicator` document records the current state of the replication process.
-In an extreme case,
-the document can become huge because it contains many unresolved conflicts.
-Such a large document uses much of the available space and causes extra server load.
-
-You can check the size of your `_replicator` database by sending a `GET` request to the `/_replicator` endpoint:
-
-```sh
-curl "$SERVICE_URL/_replicator"
-```
-{: codeblock}
-{: curl}
-
-```java
-import com.ibm.cloud.cloudant.v1.Cloudant;
-import com.ibm.cloud.cloudant.v1.model.DatabaseInformation;
-import com.ibm.cloud.cloudant.v1.model.GetDatabaseInformationOptions;
-
-Cloudant service = Cloudant.newInstance();
-
-GetDatabaseInformationOptions databaseInfoOptions =
-    new GetDatabaseInformationOptions.Builder()
-        .db("_replicator")
-        .build();
-
-DatabaseInformation response =
-    service.getDatabaseInformation(databaseInfoOptions).execute()
-        .getResult();
-
-System.out.println(response);
-
-```
-{: codeblock}
-{: java}
-
-```javascript
-const { CloudantV1 } = require('@ibm-cloud/cloudant');
-
-const service = CloudantV1.newInstance({});
-
-service.getDatabaseInformation({db: '_replicator'}).then(response => {
-  console.log(response.result);
-});
-```
-{: codeblock}
-{: node}
-
-```python
-from ibmcloudant.cloudant_v1 import CloudantV1
-
-service = CloudantV1.new_instance()
-
-response = service.get_database_information(db='_replicator').get_result()
-print(response)
-```
-{: codeblock}
-{: python}
-
-```go
-getDatabaseInformationOptions := service.NewGetDatabaseInformationOptions(
-  "_replicator",
-)
-
-databaseInformation, response, err := service.GetDatabaseInformation(getDatabaseInformationOptions)
-if err != nil {
-  panic(err)
-}
-
-b, _ := json.MarshalIndent(databaseInformation, "", "  ")
-fmt.Println(string(b))
-```
-{: codeblock}
-{: go}
-
-The previous Go example requires the following import block:
-{: go}
-
-```go
-import (
-   "encoding/json"
-   "fmt"
-   "github.com/IBM/cloudant-go-sdk/cloudantv1"
-)
-```
-{: codeblock}
-{: go}
-
-All Go examples require the `service` object to be initialized. For more information, see the API documentation's [Authentication section](/docs/apis/cloudant/cloudant-gen2?code=go#authentication-with-external-configuration) for examples.
-{: go}
-
-#### Get conflicts from replication document
-{: #get-conflicts-from-replication-doc}
-
-In the returned JSON,
-look for the `disk_size` value.
-If the value indicates a size of over 1 GB,
-go to the [{{site.data.keyword.cloud_notm}} Support portal](https://www.ibm.com/products/cloud/support) for further advice.
-
-You can check an individual `_replicator` document for conflicts,
-as shown in the following example:
-
-```sh
-curl "$SERVICE_URL/_replicator/$DOCID?conflicts=true"
-```
-{: codeblock}
-{: curl}
-
-```java
-import com.ibm.cloud.cloudant.v1.Cloudant;
-import com.ibm.cloud.cloudant.v1.model.GetReplicationDocumentOptions;
-import com.ibm.cloud.cloudant.v1.model.ReplicationDocument;
-
-Cloudant service = Cloudant.newInstance();
-
-GetReplicationDocumentOptions replicationDocOptions =
-    new GetReplicationDocumentOptions.Builder()
-        .conflicts(true)
-        .docId("$DOCID")
-        .build();
-
-ReplicationDocument response =
-    service.getReplicationDocument(replicationDocOptions).execute()
-        .getResult();
-
-System.out.println(response);
-```
-{: codeblock}
-{: java}
-
-```javascript
-const { CloudantV1 } = require('@ibm-cloud/cloudant');
-
-const service = CloudantV1.newInstance({});
-
-service.getReplicationDocument({
-  conflicts: true,
-  docId: '$DOCID'
-}).then(response => {
-  console.log(response.result);
-});
-```
-{: codeblock}
-{: node}
-
-```python
-from ibmcloudant.cloudant_v1 import CloudantV1
-
-service = CloudantV1.new_instance()
-
-response = service.get_replication_document(
-  conflicts=True,
-  doc_id='$DOCID'
-).get_result()
-
-print(response)
-```
-{: codeblock}
-{: python}
-
-```go
-getReplicationDocumentOptions := service.NewGetReplicationDocumentOptions(
-  "$DOCID",
-)
-
-replicationDocument, response, err := service.GetReplicationDocument(getReplicationDocumentOptions)
-if err != nil {
-  panic(err)
-}
-
-replicationDocument.Conflicts = core.BoolPtr(true)
-
-b, _ := json.MarshalIndent(replicationDocument, "", "  ")
-fmt.Println(string(b))
-```
-{: codeblock}
-{: go}
-
-The previous Go example requires the following import block:
-{: go}
-
-```go
-import (
-   "encoding/json"
-   "fmt"
-   "github.com/IBM/cloudant-go-sdk/cloudantv1"
-   "github.com/IBM/go-sdk-core/core"
-)
-```
-{: codeblock}
-{: go}
-
-All Go examples require the `service` object to be initialized. For more information, see the API documentation's [Authentication section](/docs/apis/cloudant/cloudant-gen2?code=go#authentication-with-external-configuration) for examples.
-{: go}
-
-### Cancel all replications
-{: #cancel-all-replications}
-
-If you want to cancel all replications and start with a new,
-clean `_replicator` database,
-delete then re-create the `replicator` database.
-
-See the following HTTP to remove and re-create the `_replicator` database:
-
-```http
-DELETE /_replicator HTTP/1.1
-HOST: $SERVICE_URL
-Authorization: ...
-
-PUT /_replicator HTTP/1.1
-HOST: $SERVICE_URL
-Authorization: ...
-```
-{: codeblock}
-
-#### Delete the replicator database
-{: #delete-the-replicator-database}
-
-See the following example to remove the `_replicator` database:
-
-```sh
-curl -X DELETE "$SERVICE_URL/_replicator"
-```
-{: codeblock}
-{: curl}
-
-```java
-import com.ibm.cloud.cloudant.v1.Cloudant;
-import com.ibm.cloud.cloudant.v1.model.DeleteDatabaseOptions;
-import com.ibm.cloud.cloudant.v1.model.Ok;
-
-Cloudant service = Cloudant.newInstance();
-
-DeleteDatabaseOptions deleteDatabaseOptions = new DeleteDatabaseOptions.Builder()
-        .db("_replicator")
-        .build();
-
-Ok response = service.deleteDatabase(deleteDatabaseOptions).execute()
-        .getResult();
-
-System.out.println(response);
-```
-{: codeblock}
-{: java}
-
-```javascript
-const { CloudantV1 } = require('@ibm-cloud/cloudant');
-
-const service = CloudantV1.newInstance({});
-
-service.deleteDatabase({db: '_replicator'}).then(response => {
-  console.log(response.result);
-});
-```
-{: codeblock}
-{: node}
-
-```python
-from ibmcloudant.cloudant_v1 import CloudantV1
-
-service = CloudantV1.new_instance()
-
-response = service.delete_database(db='_replicator').get_result()
-
-print(response)
-```
-{: codeblock}
-{: python}
-
-```go
-deleteDatabaseOptions := service.NewDeleteDatabaseOptions(
-  "_replicator",
-)
-
-ok, response, err := service.DeleteDatabase(deleteDatabaseOptions)
-if err != nil {
-  panic(err)
-}
-
-b, _ := json.MarshalIndent(ok, "", "  ")
-fmt.Println(string(b))
-```
-{: codeblock}
-{: go}
-
-The previous Go example requires the following import block:
-{: go}
-
-```go
-import (
-   "encoding/json"
-   "fmt"
-   "github.com/IBM/cloudant-go-sdk/cloudantv1"
-)
-```
-{: codeblock}
-{: go}
-
-All Go examples require the `service` object to be initialized. For more information, see the API documentation's [Authentication section](/docs/apis/cloudant/cloudant-gen2?code=go#authentication-with-external-configuration) for examples.
-{: go}
-
-#### Re-create the replicator database
-{: #re-create-the-replicator-database}
-
-See the following example to re-create the `_replicator` database:
-
-```sh
-curl -X PUT "$SERVICE_URL/_replicator"
-```
-{: codeblock}
-{: curl}
-
-```java
-import com.ibm.cloud.cloudant.v1.Cloudant;
-import com.ibm.cloud.cloudant.v1.model.Ok;
-import com.ibm.cloud.cloudant.v1.model.PutDatabaseOptions;
-
-Cloudant service = Cloudant.newInstance();
-
-PutDatabaseOptions databaseOptions = new PutDatabaseOptions.Builder()
-    .db("_replicator")
-    .build();
-
-Ok response =
-    service.putDatabase(databaseOptions).execute()
-        .getResult();
-
-System.out.println(response);
-```
-{: codeblock}
-{: java}
-
-```javascript
-const { CloudantV1 } = require('@ibm-cloud/cloudant');
-
-const service = CloudantV1.newInstance({});
-
-service.putDatabase({
-  db: '_replicator'
-}).then(response => {
-  console.log(response.result);
-});
-```
-{: codeblock}
-{: node}
-
-```python
-from ibmcloudant.cloudant_v1 import CloudantV1
-
-service = CloudantV1.new_instance()
-
-response = service.put_database(db='_replicator').get_result()
-
-print(response)
-```
-{: codeblock}
-{: python}
-
-```go
-putDatabaseOptions := service.NewPutDatabaseOptions(
-  "_replicator",
-)
-
-ok, response, err := service.PutDatabase(putDatabaseOptions)
-if err != nil {
-  panic(err)
-}
-
-b, _ := json.MarshalIndent(ok, "", "  ")
-fmt.Println(string(b))
-```
-{: codeblock}
-{: go}
-
-The previous Go example requires the following import block:
-{: go}
-
-```go
-import (
-   "encoding/json"
-   "fmt"
-   "github.com/IBM/cloudant-go-sdk/cloudantv1"
-)
-```
-{: codeblock}
-{: go}
-
-All Go examples require the `service` object to be initialized. For more information, see the API documentation's [Authentication section](/docs/apis/cloudant/cloudant-gen2?code=go#authentication-with-external-configuration) for examples.
-{: go}
-
-### Many simultaneous replications
-{: #many-simultaneous-replications}
-
-It is easy to forget that you previously set up replication between two databases,
-and so create extra replication processes in error.
-Each replication job is independent of the other,
-so {{site.data.keyword.cloudant_short_notm}} does not prevent you from doing creating extra replication processes.
-However, each replication task uses up system resources.
-
-You can check your "active replications" in the {{site.data.keyword.cloudant_short_notm}} Dashboard
-to ensure that no unwanted replication tasks are in progress.
-Delete any `_replicator` documents that are no longer needed.
+For more information, see [The Replication Scheduler](https://blog.cloudant.com/2024/08/15/Replication-Scheduler.html){: external}.
 
 ## Tuning replication speed
 {: #tuning-replication-speed}
 
-By default,
-{{site.data.keyword.cloudant_short_notm}} replication runs at an appropriate rate to get the data from the source to the target
-without adversely affecting performance.
-Choosing between replication rate and cluster performance for other tasks is a tradeoff.
-Your use case might require faster replication at the expense of other {{site.data.keyword.cloudant_short_notm}} services.
-Alternatively,
-you might require cluster performance to take priority,
-with replication treated as a background process.
+By default, {{site.data.keyword.cloudant_short_notm}} replication runs as fast as possible to copy data from the source database to the target database.
+Choosing the right replication speed is a tradeoff between completing the replication quickly and preserving provisioned throughput capacity for application workloads.
 
-[Advanced replication API options](/docs/cloudant-gen2?topic=cloudant-gen2-advanced-replication#advanced-replication) are available. These options enable an increase or decrease in the amount of computing power that is used during replication, as shown in the following examples:
+Replication consumes read capacity on the source database and write capacity on the target database.
+On a database with a large backlog of documents, an unthrottled replication job can consume up to 2500–3000 reads per second on the source database.
+If your instance has a lower provisioned throughput limit, an unthrottled replication job can consume all available read capacity, causing application requests to receive HTTP `429` (Too Many Requests) responses.
 
-- If your documents contain attachments, you might want to consider reducing the batch_size and increasing the worker_processes, to accommodate larger documents in smaller batches.
-- If you have many tiny documents, then you might consider increasing the [`worker_process`](/docs/cloudant-gen2?topic=cloudant-gen2-advanced-replication#performance-related-options) and [`http_connections`](/docs/cloudant-gen2?topic=cloudant-gen2-advanced-replication#performance-related-options) values.
-- If you want to run replication with minimal impact, setting `worker_processes` and `http_connections` to 1 might be appropriate.
-- For more information, see [{{site.data.keyword.cloudant_short_notm}} replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-api).
+Although the replication scheduler automatically handles HTTP `429` errors by using exponential backoff, throttling replication in advance prevents replication from competing with primary application traffic.
 
-For further assistance about the best configuration for your use case,
-go to the [{{site.data.keyword.cloud_notm}} Support portal](https://www.ibm.com/products/cloud/support).
+### Performance tuning parameters
+{: #performance-tuning-parameters}
 
-Replication performance can be improved by enabling the `"use_bulk_get": true"` replication option. In that case, the replicator fetches documents from the source in batches rather than individually.
+You can control replication speed by setting tuning parameters in the `_replicator` document:
+
+`worker_processes`
+:   The number of parallel worker processes that are spawned by the replicator. The default value is `4`. Reducing this value limits concurrency and reduces throughput.
+
+`http_connections`
+:   The maximum number of simultaneous HTTP connections that the replicator opens. The default value is `20`. Lowering this parameter restricts the number of concurrent network requests sent to the endpoints.
+
+`worker_batch_size`
+:   The number of document revisions that are processed per worker batch. The default value is `500`.
+
+`checkpoint_interval`
+:   The interval in milliseconds at which the replicator saves progress checkpoints to the source and target databases. The default value is `30000` (30 seconds).
+
+`use_bulk_get`
+:   When set to `true`, the replicator uses the `_bulk_get` endpoint to fetch document batches rather than individual documents. This option accelerates replication on high-capacity instances, but consumes more read capacity. The default value is `false`.
+
+### Controlling the speed of a replication job
+{: #controlling-replication-speed}
+
+The following table lists recommended configurations for `http_connections` and `worker_processes` to control the read capacity consumed on the source database:
+
+| `http_connections` | `worker_processes` | Approximate maximum reads per second on source database |
+| ------------------ | ------------------ | ------------------------------------------------------- |
+| 2                  | 1                  | 200                                                     |
+| 6                  | 2                  | 1000                                                    |
+| 12                 | 3                  | 2000                                                    |
+| 20                 | 4                  | 3000 (Default)                                          |
+{: caption="Replication configuration and estimated read capacity usage" caption-side="bottom"}
+
+### Configuring a throttled replication
+{: #configuring-throttled-replication}
+
+To run a low-impact background replication that consumes minimal read capacity, set `worker_processes` to `1` and `http_connections` to `2`.
+
+See the following example replication document with throttled settings:
 
 ```json
 {
-  "_id": "rep_doc_id",
-  "source": "https://account1.cloudant.com/db1",
-  "target": "https://account2.cloudant.com/db2",
-  "use_bulk_get": true
+  "_id": "throttled_replication_job",
+  "source": {
+    "url": "https://00000000-0000-0000-0000-00000000.private.abc.cloudant.eu-de.dataservices.appdomain.cloud/source_db",
+    "auth": {
+      "ibm": {
+        "iam": {
+          "api_key": "MY_IAM_API_KEY"
+        }
+      }
+    }
+  },
+  "target": {
+    "url": "https://11111111-1111-1111-1111-11111111.private.def.cloudant.eu-gb.dataservices.appdomain.cloud/target_db",
+    "auth": {
+      "ibm": {
+        "iam": {
+          "api_key": "MY_IAM_API_KEY"
+        }
+      }
+    }
+  },
+  "http_connections": 2,
+  "worker_processes": 1
 }
 ```
 {: codeblock}
 
-The increased replication rate might consume the available read or write rate capacity on the source and target endpoint accounts.
+### Maximizing replication speed
+{: #maximizing-replication-speed}
 
-## Removing conflicting document revisions with replication
-{: #remove-conflict-document-revision}
+If you are running replication on instances with high provisioned throughput capacity and want to copy data as fast as possible, enable `"use_bulk_get": true` and use higher values of `http_connetions` and `worker_processes`:
 
-One way to remove conflicted document revisions via replication is by enabling the `"winning_revs_only": true` option. This option only replicates the *winning* document revisions. That is the revision returned by default by a `GET $SERVICE_URL/$DATABASE/$DOCID` request. This option is an advanced option, as it discards conflicted document revisions. *Use this option with care.*
+```json
+{
+  "_id": "high_throughput_replication_job",
+  "source": {
+    "url": "https://00000000-0000-0000-0000-00000000.private.abc.cloudant.eu-de.dataservices.appdomain.cloud/source_db",
+    "auth": {
+      "ibm": {
+        "iam": {
+          "api_key": "MY_IAM_API_KEY"
+        }
+      }
+    }
+  },
+  "target": {
+    "url": "https://11111111-1111-1111-1111-11111111.private.def.cloudant.eu-gb.dataservices.appdomain.cloud/target_db",
+    "auth": {
+      "ibm": {
+        "iam": {
+          "api_key": "MY_IAM_API_KEY"
+        }
+      }
+    }
+  },
+  "use_bulk_get": true,
+  "http_connections": 40,
+  "worker_processes": 8
+}
+```
+{: codeblock}
+
+For more information, see the [Throttling Replication blog post](https://blog.cloudant.com/2024/02/01/Throttling-Replication.html){: external}.

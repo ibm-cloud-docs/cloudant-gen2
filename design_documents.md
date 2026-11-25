@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-11-25"
 
 keywords: create design document, update design document, copy design document, filter functions, update validators, partitioned index, global index
 
@@ -508,7 +508,7 @@ If the function returns a `true` result when applied to a change,
 the change remains in the feed.
 In other words, filter functions "remove" or "ignore" changes that you don't want to monitor.
 
-Filter functions can also be used to modify a [replication task](/docs/cloudant-gen2?topic=cloudant-gen2-advanced-replication#filtered-replication-adv-repl).
+Filter functions can also be used to modify a [replication task](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide#filtered-replications-repl-guide).
 {: tip}
 
 Filter functions require two arguments: `doc` and [`req`](https://docs.couchdb.org/en/stable/json-structure.html#request-object){: external}.

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-09-03"
+lastupdated: "2026-11-25"
 
 keywords: connect to ibm cloudant, http api, json, distributed systems, replication, proper tools, organize documents, organize databases, primary index, secondary index, query
 
@@ -112,7 +112,7 @@ see the [CAP Theorem](/docs/cloudant-gen2?topic=cloudant-gen2-cap-theorem) guide
 ## Replication
 {: #replication-basics}
 
-[Replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-api) is a procedure followed by {{site.data.keyword.cloudant_short_notm}},
+[Replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide) is a procedure followed by {{site.data.keyword.cloudant_short_notm}},
 [CouchDB](https://couchdb.apache.org/){: external},
 [PouchDB](https://pouchdb.com/){: external},
 and other distributed databases.

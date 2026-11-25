@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-25"
+lastupdated: "2026-11-25"
 
 keywords: cloudant, gen 2, benefits
 
@@ -25,7 +25,10 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.cloudant_short_notm}} distributes copies of data and indexes across a region's availability zones to ensure that your data is always available and that the database can continue to operate with the loss of a zone.
 
+## Cross-region replication
+{: #cross-region-replication}
 
+{{site.data.keyword.cloudant_short_notm}} Gen 2 supports replication with Cloudant instances in other IBM Cloud regions. Having another ready-to-go database in another region allows an application to survive the failure of an entire region.
 
 ## IAM and security
 {: #iam-and-security}
