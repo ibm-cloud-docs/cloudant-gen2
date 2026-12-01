@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: cloudant query, how to use, create an index, sort search results, sort reverse order, efficient query, partitioned databases
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Using {{site.data.keyword.cloudant_short_notm}} Query FAQ
+# {{site.data.keyword.cloudant_short_notm}} Query FAQ: indexes, sorting, and efficiency
 {: #faq-using-cloudant-query}
+
+Get answers about {{site.data.keyword.cloudant_short_notm}} Query, including how to create indexes, sort results, check which index backs a query, and avoid operators that skip them.
+{: shortdesc}
 
 [{{site.data.keyword.cloudantfull}} Query](/docs/cloudant-gen2?topic=cloudant-gen2-query) is an API for querying slices of data based on the values of a database's document attributes. It is a flexible API that must be used carefully to ensure that database performance can be maintained as the data size grows over time.
 

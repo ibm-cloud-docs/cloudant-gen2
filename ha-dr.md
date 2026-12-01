@@ -2,11 +2,11 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-08"
+lastupdated: "2026-12-01"
 
 keywords: HA for Cloudant, DR for Cloudant, Cloudant recovery time objective, Cloudant recovery point objective
 
-subcollection: content-kit
+subcollection: cloudant-gen2
 
 ---
 
@@ -14,13 +14,15 @@ subcollection: content-kit
 
 
 
-# Understanding high availability and disaster recovery for {{site.data.keyword.cloudant_short_notm}}
+# High availability and disaster recovery for {{site.data.keyword.cloudant_short_notm}}
 {: #service-name-ha-dr}
+
+Understand the high availability and disaster recovery architecture of {{site.data.keyword.cloudant_short_notm}}, your responsibilities, and how IBM maintains the service for you.
+{: shortdesc}
 
 
 
 {{site.data.keyword.cloudantfull}} is designed for applications requiring very high availability. Customer data remains readable and writable during zone outages, with no need for customer action, such as failover.
-{: shortdesc}
 
 [High availability](#x2284708){: term} (HA) is the ability for a service to remain operational and accessible in the presence of unexpected failures. [Disaster recovery](#x2113280){: term} is the process of recovering the service instance to a working state.
 

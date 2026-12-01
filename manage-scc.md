@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2022
-lastupdated: "2022-11-30"
+  years: 2020, 2026
+lastupdated: "2026-12-01"
 
 keywords: security, compliance, standardize resource configuration
 
@@ -15,8 +15,10 @@ subcollection: cloudant-gen2
 # Managing security and compliance with {{site.data.keyword.cloudant_short_notm}}
 {: #manage-security-compliance}
 
-{{site.data.keyword.cloudantfull}} is integrated with the {{site.data.keyword.compliance_short}} to help you manage security and compliance for your organization.
+Manage security and compliance for {{site.data.keyword.cloudant_short_notm}} by using {{site.data.keyword.cloud_notm}} Security and Compliance Center to monitor your posture against your chosen profiles.
 {: shortdesc}
+
+{{site.data.keyword.cloudantfull}} is integrated with the {{site.data.keyword.compliance_short}} to help you manage security and compliance for your organization.
 
 With the {{site.data.keyword.compliance_short}}, you can:
 

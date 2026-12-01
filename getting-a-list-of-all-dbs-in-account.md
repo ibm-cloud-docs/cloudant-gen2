@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: create database, database topology, multiple queries, work with databases, partition database, delete database, back up data, create database applications
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Getting a list of all databases in the account
+# Getting a list of all databases in an {{site.data.keyword.cloudant_short_notm}} account
 {: #get-a-list-of-all-databases-in-the-account}
+
+List all the databases in your {{site.data.keyword.cloudant_short_notm}} account by sending a GET request to the _all_dbs endpoint. Review the request format and the response.
+{: shortdesc}
 
 To list all the databases in an account,
 send a `GET` request to `https://$ACCOUNT.abc.cloudant.eu-de.dataservices.appdomain.cloud/_all_dbs`.

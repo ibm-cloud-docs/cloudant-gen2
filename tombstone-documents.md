@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-09-03"
+lastupdated: "2026-12-01"
 
 keywords: create document, update document, read document, bulk operations, tombstone documents
 
@@ -12,12 +12,14 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# "Tombstone" documents
+# Tombstone documents in {{site.data.keyword.cloudant_short_notm}} and deleted data
 {: #tombstone-docs}
+
+Learn what tombstone documents are in {{site.data.keyword.cloudant_short_notm}}, why deleted documents leave them behind, how replication uses them, and how long they are retained.
+{: shortdesc}
 
 Tombstone documents are small documents that are kept in place within a database when the original document is deleted.
 Their purpose is to allow the deletion to be replicated.
-{: shortdesc}
 
 The tombstone is kept for 90 days from the moment of deletion, after which the tombstone document is _completely removed_. This allows enough time for replicating parties to be notified of the document's removal, while keeping a cap on the number of deleted documents in the database.
 

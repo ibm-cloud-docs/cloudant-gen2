@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-12-01"
 
 keywords: links, couchdb endpoints, ibm cloudant endpoints
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Comparison of {{site.data.keyword.cloudant_short_notm}} and Apache CouchDB API endpoints
+# Comparing {{site.data.keyword.cloudant_short_notm}} and Apache CouchDB API endpoints
 {: #comparison-of-ibm-cloudant-and-couchdb-api-endpoints}
 
-The {{site.data.keyword.cloudantfull}} and Apache CouchDB 3.x API endpoints, and the methods for accessing them, are described here.
+Compare which API endpoints are available in {{site.data.keyword.cloudant_short_notm}} and Apache CouchDB 3.x, including the endpoints that exist in only one of the two services.
 {: shortdesc}
+
+The {{site.data.keyword.cloudantfull}} and Apache CouchDB 3.x API endpoints, and the methods for accessing them, are described here.
 
 The table shows you which endpoints are present in the CouchDB or {{site.data.keyword.cloudant_short_notm}} service.
 
@@ -51,9 +53,9 @@ click the corresponding link.
 | `GET /_scheduler/jobs/{job_id}` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#getschedulerjob){: external} | Retrieve the state of a single replication task based on its replication ID. |
 | `HEAD /_scheduler/jobs/{job_id}` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#headschedulerjob){: external} | Retrieve the HTTP headers of a single replication task based on its replication ID. |
 | `POST /_search_analyze` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#postsearchanalyze){: external}, [CouchDB](https://docs.couchdb.org/en/latest/api/server/common.html#search-analyze){: external} | Retrieve the results of analyzer tokenization of the provided sample text. |
-| `GET /_session` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#getsessioninformation){: external}, [CouchDB](https://docs.couchdb.org/en/latest/api/server/authn.html?highlight=_session#get--_session){: external} | Retrieve information about the authenticated user. \n CouchDB documentation references a query parameter (basic). |
-| `POST /_session` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#postsession){: external}, [CouchDB](https://docs.couchdb.org/en/latest/api/server/authn.html?highlight=_session#post--_session){: external} | Start a new session for the specified user credentials. Cookie-based user login. \n CouchDB documentation references an extra query parameter (next). |
-| `DELETE /_session` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#deletesession){: external}, [CouchDB](https://docs.couchdb.org/en/latest/api/server/authn.html?highlight=_session#delete--_session){: external} | Retrieve a response that instructs the HTTP client to clear the cookie. |
+| `GET /_session` \n  [CouchDB](https://docs.couchdb.org/en/latest/api/server/authn.html?highlight=_session#get--_session){: external} | Retrieve information about the authenticated user. \n CouchDB documentation references a query parameter (basic). |
+| `POST /_session` \n  [CouchDB](https://docs.couchdb.org/en/latest/api/server/authn.html?highlight=_session#post--_session){: external} | Start a new session for the specified user credentials. Cookie-based user login. \n CouchDB documentation references an extra query parameter (next). |
+| `DELETE /_session` \n  [CouchDB](https://docs.couchdb.org/en/latest/api/server/authn.html?highlight=_session#delete--_session){: external} | Retrieve a response that instructs the HTTP client to clear the cookie. |
 | `GET /_utils` \n [CouchDB](https://docs.couchdb.org/en/latest/api/server/common.html#utils){: external} | Access the built-in Fauxton administration interface. |
 | `GET /_uuids` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#getuuids){: external}, [CouchDB](https://docs.couchdb.org/en/latest/api/server/common.html?highlight=_uuids#get--_uuids){: external} | Request one or more Universally Unique Identifiers (UUIDs). |
 | `GET /favicon.ico` \n [CouchDB](https://docs.couchdb.org/en/latest/api/server/common.html#get--favicon.ico){: external} | Get the binary content for the favicon.ico site icon. |
@@ -98,8 +100,8 @@ click the corresponding link.
 | `POST /{db}/_missing_revs` \n Cloudant (This endpoint is deprecated. See [POST /{db}/_revs_diff](/docs/apis/cloudant/cloudant-gen2#postrevsdiff){: external}.), [CouchDB](https://docs.couchdb.org/en/latest/api/database/misc.html#post--db-_missing_revs){: external} | Retrieve the document revisions from the list that don't exist in the database. |
 | `POST /{db}/_purge` \n [CouchDB](https://docs.couchdb.org/en/latest/api/database/misc.html#post--db-_purge){: external} | Remove the references to deleted documents from the database. |
 | `POST /{db}/_revs_diff` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#postrevsdiff){: external}, [CouchDB](https://docs.couchdb.org/en/latest/api/database/misc.html#post--db-_revs_diff){: external} | Given a set of document or revision IDs, retrieve the subset of document or revision IDs that don't correspond to revisions stored in the database. |
-| `GET /{db}/_security` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#getsecurity){: external}, [CouchDB](https://docs.couchdb.org/en/latest/api/database/security.html#get--db-_security){: external} | Retrieve the current security object from the specified database. |
-| `PUT /{db}/_security` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#putsecurity){: external}, [CouchDB](https://docs.couchdb.org/en/latest/api/database/security.html#put--db-_security){: external} | Set the security object for the specific database. |
+| `GET /{db}/_security` \n  [CouchDB](https://docs.couchdb.org/en/latest/api/database/security.html#get--db-_security){: external} | Retrieve the current security object from the specified database. |
+| `PUT /{db}/_security` \n  [CouchDB](https://docs.couchdb.org/en/latest/api/database/security.html#put--db-_security){: external} | Set the security object for the specific database. |
 | `GET /{db}/_shards` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#getshardsinformation){: external}, [CouchDB](https://docs.couchdb.org/en/latest/api/database/shard.html#get--db-_shards){: external} | Retrieve information about the shards in the cluster. |
 | `POST /{db}/_view_cleanup` \n [CouchDB](https://docs.couchdb.org/en/latest/api/database/compact.html#post--db-_view_cleanup){: external} | Remove view index files that are no longer required because of changed views within design documents. |
 | `HEAD /{db}/{docid}` \n [Cloudant](/docs/apis/cloudant/cloudant-gen2#headdocument){: external}, [CouchDB](https://docs.couchdb.org/en/latest/api/document/common.html#db-doc){: external} | Retrieve the HTTP headers that contain a minimal amount of information about the specified document. |

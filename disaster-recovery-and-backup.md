@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2017, 2022
-lastupdated: "2022-12-23"
+  years: 2017, 2026
+lastupdated: "2026-12-01"
 
 keywords: types and levels of protection, data redundancy, cross-region redundancy, database backup and recovery
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Disaster recovery and backup for {{site.data.keyword.cloudant_short_notm}}
+# Disaster recovery and backup for {{site.data.keyword.cloudant_short_notm}}: protection
 {: #disaster-recovery-and-backup}
+
+Protect your {{site.data.keyword.cloudant_short_notm}} data with in-region redundancy, cross-region replication for disaster recovery, and database backup and recovery tools.
+{: shortdesc}
 
 Your data is important and valuable.
 You want to protect your data
@@ -21,7 +24,6 @@ to help ensure it's secure,
 available,
 and maintains integrity.
 {{site.data.keyword.cloudantfull}} provides several ways to protect your data and help keep your applications operational.
-{: shortdesc}
 
 Some of these protection features are automatic.
 For other forms of protection,

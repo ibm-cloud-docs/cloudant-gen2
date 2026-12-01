@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2022, 2026
-lastupdated: "2026-09-30"
+  years: 2020, 2026
+lastupdated: "2026-12-01"
 
 keywords: isolation for IBM Cloudant, service endpoints for IBM Cloudant, private network for IBM Cloudant, network isolation in IBM Cloudant, non-public routes for IBM Cloudant, private connection for IBM Cloudant, private connectivity for IBM Cloudant
 
@@ -15,8 +15,10 @@ subcollection: cloudant-gen2
 # Connecting to {{site.data.keyword.cloudant_short_notm}} on the private network
 {: #connecting-on-the-private-network}
 
-To connect to {{site.data.keyword.cloudant_short_notm}}, a Virtual Private Endpoint (VPE) for VPC must be created to establish a secure private connection. Credentials must then be created to authenticate with IAM.
+Connect to {{site.data.keyword.cloudant_short_notm}} over the {{site.data.keyword.cloud_notm}} private network by creating a Virtual Private Endpoint (VPE) gateway, and optionally disable public endpoints.
 {: shortdesc}
+
+To connect to {{site.data.keyword.cloudant_short_notm}}, a Virtual Private Endpoint (VPE) for VPC must be created to establish a secure private connection. Credentials must then be created to authenticate with IAM.
 
 ## Locating your {{site.data.keyword.cloudant_short_notm}} VPE URL
 {: #locating-your-vpe-url}

@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2026
-lastupdated: "2026-10-13"
+  years: 2026, 2026
+lastupdated: "2026-12-01"
 
 subcollection: cloudant-gen2
 
@@ -13,13 +13,15 @@ content-type: cli-docs
 
 {{site.data.keyword.attribute-definition-list}}
 
-# {{site.data.keyword.cloudant_short_notm}} CLI
+# Using the {{site.data.keyword.cloudant_short_notm}} CLI and resource commands on Gen 2
 {: #cloudant-cli}
 
 [Gen 2]{: tag-purple}
 
-To interact with {{site.data.keyword.cloudant_short_notm}} on Gen 2 through the CLI you must use the {{site.data.keyword.cloud_notm}} `resource` CLI commands. For more information, see [General {{site.data.keyword.cloud_notm}} CLI (ibmcloud) commands](/docs/cli?topic=cli-ibmcloud_cli).
+Manage {{site.data.keyword.cloudant_short_notm}} Gen 2 instances from the command line by using the {{site.data.keyword.cloud_notm}} resource commands. Review prerequisites, RESOURCE_ID, and the CLI list.
 {: shortdesc}
+
+To interact with {{site.data.keyword.cloudant_short_notm}} on Gen 2 through the CLI you must use the {{site.data.keyword.cloud_notm}} `resource` CLI commands. For more information, see [General {{site.data.keyword.cloud_notm}} CLI (ibmcloud) commands](/docs/cli?topic=cli-ibmcloud_cli).
 
 The {{site.data.keyword.cloudant_short_notm}} plug-in supports only Gen 1 instances. For Gen 2 instances, use the `resource` CLI commands. If you are migrating from Gen 1, see [Migrating from Gen 1 to Gen 2 CLI commands](/docs/cloudant-gen2?topic=cloudant-gen2-cli-migration-guide).
 {: note}

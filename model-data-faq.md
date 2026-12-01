@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-06-22"
+lastupdated: "2026-12-01"
 
 keywords: immutable data, pre-calculate results, de-normalize data, avoid conflicts, conflict resolution
 
@@ -12,13 +12,15 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Modeling data to scale FAQ
+# Modeling your data to scale in {{site.data.keyword.cloudant_short_notm}}: FAQ
 {: #five-tips-for-modeling-your-data-to-scale-faq}
 {: faq}
 {: support}
 
-The way you model data on {{site.data.keyword.cloudantfull}} significantly impacts how your application can scale. The underlying data model differs substantially from a relational model, and ignoring this distinction can be the cause of performance issues down the road.
+Get answers about modeling data to scale in {{site.data.keyword.cloudant_short_notm}}, including immutable documents, conflicts, pre-calculating with views, and denormalizing data.
 {: shortdesc}
+
+The way you model data on {{site.data.keyword.cloudantfull}} significantly impacts how your application can scale. The underlying data model differs substantially from a relational model, and ignoring this distinction can be the cause of performance issues down the road.
 
 As always, successful modeling involves achieving a balance between ease of use versus the
 performance characteristics you're hoping to achieve.
@@ -223,4 +225,4 @@ performance. {{site.data.keyword.cloudant_short_notm}}’s data store has some s
 and to take advantage of, that ensure the database performance scales as your application
 grows. {{site.data.keyword.cloudant_short_notm}} support understands the shift can be confusing, so they are always available to give advice.
 
-For more information, see the [example from our friends at Twilio](https://www.twilio.com/blog/2013/01/building-a-real-time-sms-voting-app-part-3-scaling-node-js-and-couchdb.html){: external}.
+For more information, see the [example from our friends at Twilio](https://www.twilio.com/en-us/blog/archive/2013/building-a-real-time-sms-voting-app-part-3-scaling-node-js-and-couchdb-html){: external}.

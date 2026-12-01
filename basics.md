@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-11-25"
+lastupdated: "2026-12-01"
 
 keywords: connect to ibm cloudant, http api, json, distributed systems, replication, proper tools, organize documents, organize databases, primary index, secondary index, query
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Using {{site.data.keyword.cloudant_short_notm}}
+# Using {{site.data.keyword.cloudant_short_notm}}: basics, HTTP API, and best practices
 {: #ibm-cloudant-basics}
 
-If you never use {{site.data.keyword.cloudant_short_notm}} or NoSQL databases in general, scan this introduction and some best practices before you read further. It describes the most important things you need to know about {{site.data.keyword.cloudant_short_notm}} and how to use it best. The rest of the documentation assumes that you know these basics.
+Learn the basics of {{site.data.keyword.cloudant_short_notm}}, including connecting, the HTTP API, JSON, distributed systems, replication, and how to organize documents and databases.
 {: shortdesc}
+
+If you never use {{site.data.keyword.cloudant_short_notm}} or NoSQL databases in general, scan this introduction and some best practices before you read further. It describes the most important things you need to know about {{site.data.keyword.cloudant_short_notm}} and how to use it best. The rest of the documentation assumes that you know these basics.
 
 You can find more information about {{site.data.keyword.cloudant_short_notm}} in the following sections:
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: couchbackup, back up your data, restore data, limitations, use the tools, use couchbackup as a library, compress backup, schedule backup
 
@@ -12,14 +12,16 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# {{site.data.keyword.cloudant_short_notm}} backup and recovery
+# {{site.data.keyword.cloudant_short_notm}} backup and recovery with CouchBackup
 {: #ibm-cloudant-backup-and-recovery}
+
+Back up and restore your {{site.data.keyword.cloudant_short_notm}} data by using CouchBackup. Review its limitations, the command-line tools, scripting examples, and library use.
+{: shortdesc}
 
 Although data is stored redundantly within an {{site.data.keyword.cloudant_short_notm}} cluster,
 it's important to consider extra backup measures.
 For example,
 redundant data storage doesn't protect against mistakes when data is changed.
-{: shortdesc}
 
 Review the [{{site.data.keyword.cloudantfull}} Disaster Recovery guide](/docs/cloudant-gen2?topic=cloudant-gen2-disaster-recovery-and-backup#disaster-recovery-and-backup) to understand where backup fits in
 with the other features that {{site.data.keyword.cloudant_short_notm}} offers to support Disaster Recovery (DR) and High Availability (HA) requirements.

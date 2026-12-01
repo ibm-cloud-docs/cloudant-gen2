@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-11-25"
+lastupdated: "2026-12-01"
 
 keywords: create database, create api key for replication, grant access permission, set up replications, test replication, configure application, active-active configuration, active-passive configuration, failover, recovering from failover
 
@@ -15,10 +15,12 @@ subcollection: cloudant-gen2
 # Configuring {{site.data.keyword.cloudant_short_notm}} for cross-region disaster recovery
 {: #configuring-ibm-cloudant-for-cross-region-disaster-recovery}
 
+Configure {{site.data.keyword.cloudant_short_notm}} for cross-region disaster recovery with an active-active deployment. Create databases and IAM API keys, set up replications, test.
+{: shortdesc}
+
 The [{{site.data.keyword.cloudant_short_notm}} disaster recovery guide](/docs/cloudant-gen2?topic=cloudant-gen2-disaster-recovery-and-backup#disaster-recovery-and-backup)
 explains that one way to enable disaster recovery is to use
 {{site.data.keyword.cloudant_short_notm}} replication to create redundancy across regions.
-{: shortdesc}
 
 For more information, see how to [retrieve replication scheduler documents](/docs/apis/cloudant/cloudant-gen2#getschedulerdocs) and monitor replication status.
 
@@ -43,7 +45,7 @@ Remember these important facts:
 For an active-active deployment, a strategy for managing conflicts must be in place, so be sure to understand how [replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide#replication-guide) and [conflicts](/docs/cloudant-gen2?topic=cloudant-gen2-document-versioning-and-mvcc#document-versioning-and-mvcc) work before you consider this architecture.
 {: note}
 
-Go to the [{{site.data.keyword.cloud_notm}} Support portal](https://www.ibm.com/cloud/support) if you need help with how to model data to handle conflicts effectively.
+Go to the [{{site.data.keyword.cloud_notm}} Support portal](https://www.ibm.com/products/cloud/support) if you need help with how to model data to handle conflicts effectively.
 
 ## Overview
 {: #overview-active-active}
@@ -117,7 +119,7 @@ Next, create a replication document in each instance's `_replicator` database. T
 ```
 {: codeblock}
 
-The previous replication documents use the API keys created earlier in [Step 2](#step-2-create-an-api-key-for-each-cloudant-instance).
+The previous replication documents use the API keys created earlier in [Step 2](#step-2-create-an-api-key-for-your-replications).
 {: note}
 
 Then create a replication document in the `_replicator` database of the Washington instance:

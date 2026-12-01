@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: concepts, index partitioning type, simple view, complex keys, reduce functions, built-in reduce functions, referential transparency, commutative and associative properties, document partitioning, reduced value size, execution environment, example, map function, view definition
 
@@ -12,27 +12,29 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Creating Views (MapReduce)
+# Creating MapReduce views in {{site.data.keyword.cloudant_short_notm}} to index data
 {: #creating-views-mapreduce}
+
+Create MapReduce views in {{site.data.keyword.cloudant_short_notm}} to index and aggregate your data. Learn map functions, built-in and custom reduce functions, and their restrictions.
+{: shortdesc}
 
 ## Overview
 
-Views can be secondary data structures in {{site.data.keyword.cloudantfull}}, storing key/value pairs derived from document attributes. They can be used to query and aggregate over document projections.
-{: shortdesc}
+Views are secondary data structures in {{site.data.keyword.cloudantfull}} that store key/value pairs derived from document attributes. You can use them to query and aggregate over document projections.
 
-They serve two primary purposes:
+Views serve two primary purposes:
 
-- **Indexing (Projection)**: Use **map-only views** to project documents into new key spaces. This enables efficient lookups and sorting by fields other than the document ID (e.g., email, timestamp, or category).
-- **Aggregation and Analytics**: Use **MapReduce views** to emit and aggregate data across documents — for example, counting documents by type, summing values, or computing averages.
+- **Indexing (projection)**: Use **map-only views** to project documents into new key spaces. This approach enables efficient lookups and sorting by fields other than the document ID (for example, email, timestamp, or category).
+- **Aggregation and analytics**: Use **MapReduce views** to emit and aggregate data across documents. For example, you can count documents by type, summing values, or computing averages.
 
 ## How views work
 
 Views are defined in _design documents_ and consist of:
 
-- A **map function** (JavaScript): Executed against every document to determine which attributes form the view’s _key_ and _value_. A map function can emit zero, one, or many rows per document.
-- An optional **reduce function**: Used to aggregate emitted values, supporting operations like counting, summing, or averaging.
+- A **map function** (JavaScript): Runs against every document to determine which attributes form the _key_ and _value_ of the view. A map function can emit zero, one, or many rows per document.
+- An optional **reduce function**: Aggregates emitted values and supports operations like counting, summing, or averaging.
 
-Once built, views are automatically maintained and updated by {{site.data.keyword.cloudant_short_notm}} as documents change.
+After a view is built, {{site.data.keyword.cloudant_short_notm}} automatically maintains and updates it as documents change.
 
 For partitioned databases, views can operate on a single partition when `options.partitioned` is set to `true` in the design document.
 
@@ -40,17 +42,17 @@ For partitioned databases, views can operate on a single partition when `options
 
 Views are ideal for:
 
-- **Efficient lookups and range queries** on document attributes other than the ID (e.g., find documents by customer email or order status).
-- **Covering indexes**: Queries that can be satisfied using only the view’s key/value data, avoiding the need to fetch full documents.
-- **Aggregated summaries**: Generate totals, averages, or counts grouped by keys (e.g., sales by year/month/day).
-- **Partial indexes**: Including only a subset of documents (e.g., a list of only completed e-commerce orders).
+- **Efficient lookups and range queries** on document attributes other than the ID (for example, find documents by customer email or order status).
+- **Covering indexes**: Queries that can be satisfied by using only the key/value data of the view, avoiding the need to fetch full documents.
+- **Aggregated summaries**: Generate totals, averages, or counts grouped by keys (for example, sales by year, month, and day).
+- **Partial indexes**: Include only a subset of documents (for example, a list of only completed e-commerce orders).
 
 ## When *not* to use views
 
 Avoid views for:
 
-- **Ad-hoc queries** — use **Cloudant Search** instead.
-- **Free-text or wildcard searches** — use **Cloudant Search** instead.
+- **Ad hoc queries**: Use {{site.data.keyword.cloudant_short_notm}} Search instead.
+- **Free-text or wildcard searches**: Use {{site.data.keyword.cloudant_short_notm}} Search instead.
 
 ## A simple view
 {: #a-simple-view}
@@ -67,13 +69,12 @@ it means the user completed the registration, and you can contact them by email.
 If the field isn't present or has a value of something else than `true`,
 the user didn't complete the registration.
 
-Using the `emit` function in a view function makes it easy to produce a list
-in response to running a query by using the view.
+When you use the `emit` function in a view function, a query that uses the view returns a list.
 The list consists of key and value pairs,
-where the key helps you identify the specific document and the value provides just the precise detail you want.
+where the key helps you identify the specific document and the value provides the precise detail that you want.
 The list also includes metadata such as the number of `key:value` pairs returned.
 
-The document `_id` is automatically included in each of the `key:value` pair result records. The document `_id` is included to make it easier for the client to work with the results.
+{{site.data.keyword.cloudant_short_notm}} automatically includes the document `_id` in each of the `key:value` pair result records to make it easier for the client to work with the results.
 {: note}
 
 See an example of a simple view by using a map function:
@@ -148,7 +149,7 @@ The production and use of the index significantly increases the speed of access 
 
 The following sections describe indexing with simple and complex keys, and reduce functions.
 
-Your indexing functions work in a memory-constrained environment where the document forms part of the memory used in the environment. Your code's stack and document must fit within the memory. We limit documents to a maximum size of 64 MB.
+Your indexing functions work in a memory-constrained environment where the document forms part of the memory used in the environment. Your code's stack and document must fit within the [document size limit](/docs/cloudant-gen2?topic=cloudant-gen2-limits#request-payload-overview).
 
 ### Indexing a field
 {: #indexing-a-field}
@@ -210,10 +211,10 @@ For more information, see [Using views](/docs/cloudant-gen2?topic=cloudant-gen2-
 
 The second parameter of a MapReduce definition's `emit` function is the "value", which is stored along with the key in the resultant index. The value has two uses:
 
-1. For selection-only views, the value can be used to store a subset of the document to avoid having to use `?include_docs=true` at query-time. This can yield a query-time performance boost at the expense of having a larger index.
-2. For views that use a reducer, the value will generally contain a single numeric quantity, a small object with fixed keys and numeric values, or a short array of numbers. The numeric data is summed (with the `_sum`) reducer or produces statistical data with the `_stats` reducer.
+1. For selection-only views, you can use the value to store a subset of the document to avoid using `?include_docs=true` at query time. This approach can improve query-time performance at the expense of a larger index.
+2. For views that use a reducer, the value generally contains a single numeric quantity, a small object with fixed keys and numeric values, or a short array of numbers. The `_sum` reducer sums the numeric data, or the `_stats` reducer produces statistical data from it.
 
-Some examples:
+The following examples show some options:
 
 ```javascript
 // create a view to allow selection of orders by year/month/day,
@@ -263,7 +264,7 @@ function(doc) {
 {: node}
 
 Do not put high-cardinality keys in a view's value such as `order_id` or
-`customer_id` as this will lead to _expansion_ of a view's reduced value rather than a _reduction_. Such queries may time out or be rejected by the
+`customer_id`. High-cardinality values lead to _expansion_ of the reduced value of a view rather than a _reduction_. Such queries might time out or be rejected by the
 {{site.data.keyword.cloudant_short_notm}} service. For numeric reducers, high-cardinality data is usually a component of a view's "key", with the "value" reserved for numeric data.
 {: tip}
 
@@ -468,7 +469,7 @@ The `_top_x` and `_bottom_x` reducers (where `x` is a number between 1 and 100) 
 ```
 {: codeblock}
 
-If we query the view without any parameters, the top three scores in the entire view are returned:
+If you query the view without any parameters, the response returns the top three scores in the entire view:
 
 ```json
 {"rows":[
@@ -491,7 +492,7 @@ With grouping (`?group=true`), each distinct user's top three scores are returne
 #### The first/last reducers
 {: #built-in-reduce-functions-first-last-reducer}
 
-The `_first`/`_last` reducers return the _value_ of the first or last _key_ in a view grouping, respectively. If we have an IoT application storing readings from many devices periodically, we can create a view keyed on the device id & the time the reading was taken. The view's _value_ is the entire document:
+The `_first`/`_last` reducers return the _value_ of the first or last _key_ in a view grouping, respectively. For example, an IoT application might store readings from many devices periodically. You can create a view that is keyed on the device ID and the time that the reading was taken. The _value_ of the view is the entire document:
 
 ```json
 {
@@ -520,7 +521,7 @@ This view produces keys and values of this form, with the view sorted by `device
 | ["A02","2025-01-01T10:02:00.000Z"] | {"_id": "A01:4002","reading":   56,"timestamp":2025-01-01T10:02:00.000Z","deviceid":"A02"} |                               | x                            |
 {: caption="Example key-value pairs for the latestReading view" caption-side="bottom"}
 
-Querying the view with `group_level=1`, using the `_last` reducer, will return the newest reading for every device_id in the database:
+Querying the view with `group_level=1` and the `_last` reducer returns the newest reading for every `device_id` in the database:
 
 ```json
 {"rows":[
@@ -549,14 +550,14 @@ Querying the view with `group_level=1`, using the `_last` reducer, will return t
 | `_approx_count_distinct` | Approximates the number of distinct keys in a view index by using a variant of the [HyperLogLog](https://en.wikipedia.org/wiki/HyperLogLog){: external} algorithm. |
 | `_top_x`/`_bottom_x` | Returns an array of the top x or bottom x _values_ in the view grouping as an array, where `x` is a number between 1 and 100. |
 | `_first`/`_last` | Returns the _values_ of the lowest or highest sorting _key_, respectively, for each view group. |
-{: caption="Built-in reduce functions" caption-side="top"}
+{: caption="Built-in reduce functions" caption-side="bottom"}
 
 ## Custom reduce functions
 {: #custom-reduce-functions}
 
-Most customers find that built-in reducers are sufficient to perform aggregations on the view `key-value` pairs emitted from their Map functions. However, for unusual use-cases, a JavaScript reduce function can be supplied instead of the name of one of the built-in reducers.
+Most built-in reducers are sufficient to perform aggregations on the view `key-value` pairs that your map functions emit. However, for unusual use cases, you can supply a JavaScript reduce function instead of the name of one of the built-in reducers.
 
-Custom reduce functions are much slower and more difficult to maintain than built-in reducers, so check if a use-case can be satisfied with a built-in reducer before writing a custom one.
+Custom reduce functions are slower and more difficult to maintain than built-in reducers. Check whether a built-in reducer satisfies your use case before you write a custom one.
 {: tip}
 
 Reduce functions are passed three arguments in the following order:
@@ -708,13 +709,13 @@ characteristic restriction.
 ### Execution environment
 {: #execution-environment}
 
-Your indexing functions work in a memory-constrained environment where the document forms part of the memory used in the environment. Your code's stack and document must fit within the memory. We limit documents to a maximum size of 64 MB.
+Your indexing functions work in a memory-constrained environment where the document forms part of the memory used in the environment. Your code's stack and document must fit within the memory and within the [document size limit](/docs/cloudant-gen2?topic=cloudant-gen2-limits#request-payload-overview).
 
 ### No JavaScript reducers when `options.partitioned` is `true`
 {: #no-javascript-reducers-when-options.partitioned-is-true-}
 
 Design documents with `options.partitioned` set to `true` can't contain JavaScript
-reduce functions, only built-ins Erlang reducers such as `_stats`.
+reduce functions. They can contain only built-in Erlang reducers such as `_stats`.
 
 ## Storing the view definition
 {: #storing-the-view-definition}
@@ -723,7 +724,7 @@ Each view is a JavaScript function.
 Views are stored in design documents.
 So,
 to store a view,
-{{site.data.keyword.cloudant_short_notm}} simply stores the function definition within a design document.
+{{site.data.keyword.cloudant_short_notm}} stores the function definition within a design document.
 A design document can be [created or updated](/docs/cloudant-gen2?topic=cloudant-gen2-design-documents#creating-or-updating-a-design-document)
 just like any other document.
 

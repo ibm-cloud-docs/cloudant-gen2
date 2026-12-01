@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2023, 2026
-lastupdated: "2026-09-30"
+  years: 2020, 2026
+lastupdated: "2026-12-01"
 
 keywords: public isolation, compute isolation, cloudant architecture, workload isolation, byok
 
@@ -10,11 +10,13 @@ keywords: public isolation, compute isolation, cloudant architecture, workload i
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Learning about {{site.data.keyword.cloudant_short_notm}} architecture and workload isolation
+# {{site.data.keyword.cloudant_short_notm}} architecture and workload isolation models
 {: #compute-isolation}
 
-Review the following sample architecture for {{site.data.keyword.cloudantfull}}, and learn more about different isolation levels. After that, you can choose the solution that best meets the requirements of the workloads that you want to run in the cloud.
+Review a sample {{site.data.keyword.cloudant_short_notm}} architecture, learn about the isolation models, and choose the solution that best meets the requirements of your workloads.
 {: shortdesc}
+
+Review the following sample architecture for {{site.data.keyword.cloudantfull}}, and learn more about different isolation levels. After that, you can choose the solution that best meets the requirements of the workloads that you want to run in the cloud.
 
 ## {{site.data.keyword.cloudant_short_notm}} isolation models and architecture
 {: #isolation-models-architecture}

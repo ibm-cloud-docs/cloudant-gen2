@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2022
-lastupdated: "2022-11-30"
+  years: 2020, 2026
+lastupdated: "2026-12-01"
 
 keywords: read, write, global query, throughput, operation type, event, reject request, retry, provision, capacity, provision throughput capacity calculated, exceed the provisioned throughput capacity limit
 
@@ -12,13 +12,15 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Provisioned throughput capacity model FAQ
+# Provisioned throughput capacity FAQ for {{site.data.keyword.cloudant_short_notm}}
 {: #faq-provisioned-throughput-capacity-model}
 {: faq}
 {: support}
 
-{{site.data.keyword.cloudantfull}} calculates your provisioned throughput capacity based on these operation types: *Read*, *Write*, and *Global Query*.
+Learn how {{site.data.keyword.cloudant_short_notm}} calculates provisioned throughput capacity for reads, writes, and global queries, and what happens if you exceed the limit.
 {: shortdesc}
+
+{{site.data.keyword.cloudantfull}} calculates your provisioned throughput capacity based on these operation types: *Read*, *Write*, and *Global Query*.
 
 ## How is provisioned throughput capacity calculated?
 {: #provisioned-throughput-capacity-calculated}

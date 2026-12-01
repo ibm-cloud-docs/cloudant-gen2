@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: database shards, non-partitioned databases, partition key, global query, partition query, create partition database, create partition query index  partition search, tutorials, cardinality, partitioned
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Creating an IoT historian using partitioned databases
+# Creating an IoT historian with partitioned databases
 {: #creating-an-iot-historian-using-partitioned-databases}
+
+Learn how to model data for partitioned databases by using an IoT historian example. Create the database, design documents, and run partition queries.
+{: shortdesc}
 
 Partitioned databases can be difficult to understand in the abstract. In this
 document you will learn about a concrete use-case to learn how to apply concepts

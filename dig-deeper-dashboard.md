@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-06-01"
+lastupdated: "2026-12-01"
 
 keywords: cloudant dashboard, indexes, cloudant query, create, run, cloudant search
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Digging deeper into {{site.data.keyword.cloudant_short_notm}} Dashboard
+# Creating indexes and queries in the {{site.data.keyword.cloudant_short_notm}} Dashboard
 {: #dig-deeper-dashboard}
+
+Use the {{site.data.keyword.cloudant_short_notm}} Dashboard to run queries, create indexes, build Search indexes, and aggregate data with MapReduce views in a step-by-step tutorial.
+{: shortdesc}
 
 The {{site.data.keyword.cloudantfull}} Dashboard gives new and experienced {{site.data.keyword.cloudant_short_notm}} users the opportunity to add, edit, and delete documents. The {{site.data.keyword.cloudant_short_notm}} users can refine the indexing and querying options that best suit their application's use-cases.
 

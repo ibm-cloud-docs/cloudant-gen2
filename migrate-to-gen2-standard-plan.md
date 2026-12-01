@@ -1,7 +1,7 @@
 ---
 copyright:
-  years: 2026
-lastupdated: "2026-11-25"
+  years: 2026, 2026
+lastupdated: "2026-12-01"
 
 keywords: cloudant standard migration, gen1 to gen2, classic infrastructure, vpc, replication, private endpoints, iam authentication
 
@@ -16,8 +16,10 @@ subcollection: cloudant-gen2
 
 [Gen 2]{: tag-purple}
 
-Use this tutorial to migrate your {{site.data.keyword.cloudant_short_notm}} Standard deployment from Gen 1 (Classic) to Gen 2 (VPC) without using the Migration hub.
+Migrate your {{site.data.keyword.cloudant_short_notm}} Standard deployment from Gen 1 to Gen 2 by using continuous replication. Create a target instance, replicate, and switch over.
 {: shortdesc}
+
+Use this tutorial to migrate your {{site.data.keyword.cloudant_short_notm}} Standard deployment from Gen 1 (Classic) to Gen 2 (VPC) without using the Migration hub.
 
 {{site.data.keyword.cloudant_short_notm}} uses continuous replication as its migration path. Because the source keeps running and replication runs in the background, this approach does not require a maintenance window or planned downtime. When you are satisfied that the target is in sync, you switch your applications over at a time of your choosing.
 

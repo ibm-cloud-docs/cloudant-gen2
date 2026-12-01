@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-10-08"
+lastupdated: "2026-12-01"
 
 keywords: capacity, provisioned throughput capacity, monitor usage, IBM Cloud Monitoring, metrics, denied requests, rate limiting, reads, writes, global queries
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Monitoring capacity usage
+# Monitoring capacity usage in {{site.data.keyword.cloudant_short_notm}} with metrics
 {: #monitoring-capacity-usage}
 
-{{site.data.keyword.cloudant_short_notm}} exposes metrics through {{site.data.keyword.mon_full_notm}} that let you monitor how your instance is consuming its provisioned throughput capacity and identify when you are approaching or exceeding your limits.
+Monitor how your {{site.data.keyword.cloudant_short_notm}} instance uses provisioned throughput capacity. Set up monitoring, review the metrics, and detect when you near your limits.
 {: shortdesc}
+
+{{site.data.keyword.cloudant_short_notm}} exposes metrics through {{site.data.keyword.mon_full_notm}} that let you monitor how your instance is consuming its provisioned throughput capacity and identify when you are approaching or exceeding your limits.
 
 For information about how provisioned throughput capacity is allocated and how to view or change it, see [Scaling provisioned throughput capacity](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges#scaling-provisioned-throughput-capacity).
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-25"
+lastupdated: "2026-12-01"
 
 keywords: cloudant, gen 2, benefits
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Advantages of {{site.data.keyword.cloudant_short_notm}} Gen 2
+# Advantages of {{site.data.keyword.cloudant_short_notm}} Gen 2: HA, security, Lucene 10
 {: #advantages-gen2}
+
+Review the advantages of {{site.data.keyword.cloudant_short_notm}} Gen 2, including high availability, cross-region replication, IAM security, private networking, and Lucene 10.
+{: shortdesc}
 
 ## The platform
 {: #platform}

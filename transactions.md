@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: generate uuid, record payments, add more documents, advantages, uuid
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Grouping related documents together in {{site.data.keyword.cloudant_short_notm}}
+# Grouping related documents in {{site.data.keyword.cloudant_short_notm}} for e-commerce
 {: #grouping-related-documents-together-in-ibm-cloudant}
+
+Learn how to model e-commerce data in {{site.data.keyword.cloudant_short_notm}} by grouping related documents instead of using relational joins. Review unique IDs and payments.
+{: shortdesc}
 
 Traditionally,
 e-commerce systems are built with relational databases.
@@ -21,7 +24,6 @@ These databases typically use a number of tables joined to record sales,
 customer details,
 purchased products,
 and delivery tracking information.
-{: shortdesc}
 
 Relational databases offer high consistency, which means that application developers can build their applications to a database's strengths. This practice includes joins between collections,
 enumerations to record the state of an object,

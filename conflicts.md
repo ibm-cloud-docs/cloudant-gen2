@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-12-01"
 
 keywords: find conflicts, resolve conflicts, merge changes, upload new revision, delete revision
 
@@ -12,12 +12,14 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Conflicts
+# Finding and resolving document conflicts in {{site.data.keyword.cloudant_short_notm}}
 {: #conflicts}
+
+Learn why document conflicts occur in a distributed database, how to find conflicted documents in {{site.data.keyword.cloudant_short_notm}}, and how to resolve them in your app.
+{: shortdesc}
 
 In distributed databases, copies of data might be stored in more than one location. The natural network and system characteristics of the network might mean that changes made to a
 document stored in one location can't instantly update or replicate to other parts of the database.
-{: shortdesc}
 
 In other words,
 independent updates can be made to different copies of documents. The effect of these updates might be to introduce disagreement or "conflicts" as to what is the correct, definitive content for the document.

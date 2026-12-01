@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-09-17"
+lastupdated: "2026-12-01"
 
 keywords: endpoints, service credentials, authentication,cloudant dashboard, curl, client libraries, IP allowlisting
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Securing your connection
+# Securing your connection to {{site.data.keyword.cloudant_short_notm}}: TLS and IAM
 {: #securing-your-connection-to-cloudant}
+
+Secure your connection to {{site.data.keyword.cloudant_short_notm}} by using TLS endpoints, service credentials, IAM authentication, the Dashboard, client SDKs, and access limits.
+{: shortdesc}
 
 {{site.data.keyword.cloudantfull}} is accessed through an HTTP API where the traffic is encrypted in flight and at rest. This document describes the different parts that you use to connect to {{site.data.keyword.cloudant_short_notm}}:
 
@@ -22,7 +25,6 @@ subcollection: cloudant-gen2
 - Authentication
 - Accessing the {{site.data.keyword.cloudant_short_notm}} Dashboard
 - Programmatically accessing {{site.data.keyword.cloudant_short_notm}} through client SDKs
-{: shortdesc}
 
 ## Endpoints
 {: #endpoints-sc}

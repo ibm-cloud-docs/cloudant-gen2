@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-06-01"
+lastupdated: "2026-12-01"
 
 keywords: query, json index type, text index type, query performance, query plan
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Retrieving query plans
+# Retrieving {{site.data.keyword.cloudant_short_notm}} Query plans by using _explain
 {: #explain-plans}
 
-Understanding the index that {{site.data.keyword.cloudant_short_notm}} Query uses when executing your queries is essential to achieving good performance. Use the `_explain` endpoint to retrieve query plans.
+Use the _explain endpoint to see which index {{site.data.keyword.cloudant_short_notm}} Query selects for a request. Learn how indexes are chosen and how to specify the one to use.
 {: shortdesc}
+
+Understanding the index that {{site.data.keyword.cloudant_short_notm}} Query uses when executing your queries is essential to achieving good performance. Use the `_explain` endpoint to retrieve query plans.
 
 ## How indexes are selected
 {: #how-indexes-are-selected}

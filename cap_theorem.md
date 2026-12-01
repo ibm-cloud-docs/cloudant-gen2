@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2015, 2022
-lastupdated: "2022-11-10"
+  years: 2015, 2026
+lastupdated: "2026-12-01"
 
 keywords: tradeoffs in partition tolerance, change approach to data, availability, consistency, theory
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# CAP Theorem
+# CAP theorem and eventual consistency in {{site.data.keyword.cloudant_short_notm}}
 {: #cap-theorem}
 
-{{site.data.keyword.cloudantfull}} uses an ["Eventually Consistent"](https://en.wikipedia.org/wiki/Eventual_consistency){: external} model. When you make an update to one part of {{site.data.keyword.cloudant_short_notm}}, the update is eventually seen by other parts of the system.
+Learn how the CAP theorem shapes {{site.data.keyword.cloudant_short_notm}}, why it uses an eventually consistent model, and how to design applications for consistency tradeoffs.
 {: shortdesc}
+
+{{site.data.keyword.cloudantfull}} uses an ["Eventually Consistent"](https://en.wikipedia.org/wiki/Eventual_consistency){: external} model. When you make an update to one part of {{site.data.keyword.cloudant_short_notm}}, the update is eventually seen by other parts of the system.
 
 To understand how this model works,
 and why it's an essential part of using {{site.data.keyword.cloudant_short_notm}},

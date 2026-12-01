@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2026
-lastupdated: "2026-10-09"
+  years: 2026, 2026
+lastupdated: "2026-12-01"
 
 keywords: example, isolated plan, connect to service instance, create service instance, service credentials, instance, IBM Cloudant, cloudant
 
@@ -17,14 +17,16 @@ completion-time: 20m
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Getting started with {{site.data.keyword.cloudant_short_notm}} Isolated plan
+# Getting started with the {{site.data.keyword.cloudant_short_notm}} Isolated plan
 {: #getting-started-with-cloudant-isolated-plan}
 {: toc-content-type="tutorial"}
 {: toc-services="Cloudant"}
 {: toc-completion-time="20m"}
 
-The {{site.data.keyword.cloudantfull}} Getting started with the Isolated Plan tutorial demonstrates how to use the {{site.data.keyword.cloud}} dashboard to create an {{site.data.keyword.cloudant_short_notm}} Isolated service instance and obtain service credentials to connect to it. Finally, you will use the {{site.data.keyword.cloudant_short_notm}} database using the Dashboard.
+Create an {{site.data.keyword.cloudant_short_notm}} Isolated plan service instance from the {{site.data.keyword.cloud_notm}} dashboard and scale its capacity by following this step-by-step tutorial.
 {: shortdesc}
+
+The {{site.data.keyword.cloudantfull}} Getting started with the Isolated Plan tutorial demonstrates how to use the {{site.data.keyword.cloud}} dashboard to create an {{site.data.keyword.cloudant_short_notm}} Isolated service instance and obtain service credentials to connect to it. Finally, you will use the {{site.data.keyword.cloudant_short_notm}} database using the Dashboard.
 
 If you'd prefer to create a {{site.data.keyword.cloudant_short_notm}} instance using the command line, see the [Creating a service instance using the IBM Cloud CLI](/docs/cloudant-gen2?topic=cloudant-gen2-creating-an-ibm-cloudant-instance-on-ibm-cloud-by-using-the-ibm-cloud-cli) tutorial.
 {: tip}

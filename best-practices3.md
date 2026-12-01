@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-09-03"
+lastupdated: "2026-12-01"
 
 keywords: design document management, rate limits, partitioned queries, time boxed database, logging, http traffic, primary index
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# {{site.data.keyword.cloudant_short_notm}} in practice
+# {{site.data.keyword.cloudant_short_notm}} in practice: conflicts, deletes, replication
 {: #cloudant-in-practice}
+
+Learn practical {{site.data.keyword.cloudant_short_notm}} advice on avoiding conflicts, deleting documents, updating safely, using eventual consistency, replication, and the bulk API.
+{: shortdesc}
 
 The {{site.data.keyword.cloudant_short_notm}} in practice document is the third best practice document in the series. It shows you the following best practices:
 
@@ -27,7 +30,6 @@ The {{site.data.keyword.cloudant_short_notm}} in practice document is the third 
 - How rate limits work.
 - What logging tracks.
 - How to compress your HTTP traffic.
-{: shortdesc}
 
 For more information, see [Data modeling](/docs/cloudant-gen2?topic=cloudant-gen2-data-modeling) or [Indexing and querying](/docs/cloudant-gen2?topic=cloudant-gen2-indexing-and-querying).
 
@@ -113,7 +115,7 @@ It’s difficult to put a number on replication throughput. The answer is always
 For more information, see the following websites:
 
 - Blog post on [replication topology](https://blog.cloudant.com/2017/11/07/Cloudant-replication-topologies.html)
-- {{site.data.keyword.cloudant_short_notm}} [guide to replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide#replication)
+- {{site.data.keyword.cloudant_short_notm}} [guide to replication](/docs/cloudant-gen2?topic=cloudant-gen2-replication-guide)
 
 ## Use the bulk API
 {: #use-bulk-api}
@@ -210,9 +212,9 @@ It is also worth understanding that the rates aren’t directly equivalent to HT
 
 {{site.data.keyword.logs_full_notm}} is a metered service that offers a variety of retention periods and log consumption tiers. Tiers allow data to be retained to archive to COS, cold or hot searched, and alerted upon at varying costs. Slices and aggregations of your data can be built up into visual dashboards to give you an at-a-glance view of your {{site.data.keyword.cloudant_short_notm}} traffic. For more information, see the following documentation:
 
-- [Getting started with IBM Cloud Logs](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-getting-started){: external}
-- [Getting started with IBM Cloud Logs Routing](https://cloud.ibm.com/docs/logs-router?topic=logs-router-getting-started){: external}
-- [IBM Cloud Logs Total Cost of Ownership Optimizer](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-tco-optimizer){: external}
+- [Getting started with IBM Cloud Logs](/docs/cloud-logs?topic=cloud-logs-getting-started)
+- [Getting started with IBM Cloud Logs Routing](/docs/logs-router?topic=logs-router-getting-started)
+- [IBM Cloud Logs Total Cost of Ownership Optimizer](/docs/cloud-logs?topic=cloud-logs-tco-optimizer)
 
 ## Compress your HTTP traffic
 {: #how-to-compress-my-http-traffic}

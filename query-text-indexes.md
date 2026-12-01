@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-06-22"
+lastupdated: "2026-12-01"
 
 keywords: cloudant query, create index, text index type, performance
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Text indexes
+# Creating text indexes for {{site.data.keyword.cloudant_short_notm}} Query requests
 {: #text-indexes}
 
-Text indexes are {{site.data.keyword.cloudant_short_notm}} Query indexes that excel at supporting flexible queries, where the exact fields are not known in advance or use `$or` and `$not` operators. Create text indexes to support queries that have these characteristics.
+Create text indexes for {{site.data.keyword.cloudant_short_notm}} Query to support flexible queries that use $or and $not. Review the index, default_field, and partitioned fields.
 {: shortdesc}
+
+Text indexes are {{site.data.keyword.cloudant_short_notm}} Query indexes that excel at supporting flexible queries, where the exact fields are not known in advance or use `$or` and `$not` operators. Create text indexes to support queries that have these characteristics.
 
 ## Creating text indexes
 {: #creating-text-indexes}
@@ -229,7 +231,6 @@ The default follows the `partitioned` setting for the database:
 The basic premise for full text indexes is that a document
 is "expanded" into a list of `key:value` pairs that are indexed by Lucene.
 This expansion enables the use of Lucene's search syntax as a basis for the query capability.
-{: shortdesc}
 
 This technique supports enhanced searches,
 but does have certain limitations.

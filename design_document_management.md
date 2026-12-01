@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-06-05"
+lastupdated: "2026-12-01"
 
 keywords: multiple views, changes, versioned design documents, move and switch, the stale parameter, indexing
 
@@ -12,12 +12,14 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Design document management
+# Managing design document changes in {{site.data.keyword.cloudant_short_notm}} safely
 {: #design-document-management}
+
+Manage design document changes in {{site.data.keyword.cloudant_short_notm}} without disrupting your app. Learn about multiple views, coordinating changes, move and switch, and stale.
+{: shortdesc}
 
 The scalable JSON data store for {{site.data.keyword.cloudant_short_notm}} has several querying mechanisms,
 all of which generate indices that are created and maintained separately from the core data.
-{: shortdesc}
 
 Indexing isn't performed immediately when a document is saved.
 Instead,

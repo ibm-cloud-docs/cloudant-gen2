@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2022, 2023
-lastupdated: "2023-03-30"
+  years: 2022, 2026
+lastupdated: "2026-12-01"
 
 keywords: cloudant search, cloudant query, conflicts, delete documents, updates, replication, bulk api, eventual consistency
 
@@ -13,8 +13,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Indexing and querying
+# Indexing and querying best practices for {{site.data.keyword.cloudant_short_notm}}
 {: #indexing-and-querying}
+
+Follow indexing and querying best practices for {{site.data.keyword.cloudant_short_notm}}, including view design, Query indexes, limiting Search fields, and partitioned queries.
+{: shortdesc}
 
 The Index and querying document is the second best practice document in the series. It shows you the following best practices:
 
@@ -24,7 +27,6 @@ The Index and querying document is the second best practice document in the seri
 - How to manage design documents.
 - Why partitioned queries are faster and cheaper.
 - How to use the primary index as a free search index.
-{: shortdesc}
 
 For more information, see [Data modeling](/docs/cloudant-gen2?topic=cloudant-gen2-data-modeling) or [{{site.data.keyword.cloudant_short_notm}} in practice](/docs/cloudant-gen2?topic=cloudant-gen2-cloudant-in-practice).
 

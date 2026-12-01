@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: query a view, indexes, view freshness, combine parameters, sort returned rows, specify start and end keys, use keys to query view, multi-document fetching, send several queries to a view
 
@@ -12,12 +12,14 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Using Views
+# Querying {{site.data.keyword.cloudant_short_notm}} views: keys, sorting, and pagination
 {: #using-views}
+
+Query {{site.data.keyword.cloudant_short_notm}} views to find documents that match criteria. Learn about view freshness, sorting, start and end keys, key lists, and pagination.
+{: shortdesc}
 
 Use views to search for content within a database that matches specific criteria.
 The criteria are specified within the view definition.
-{: shortdesc}
 
 Criteria can also be supplied as arguments when you use the view.
 

@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2022
-lastupdated: "2022-11-10"
+  years: 2020, 2026
+lastupdated: "2026-12-01"
 
 keywords: resolve conflict, ignore conflict, identify conflict, eventual consistency, conflict
 
@@ -12,13 +12,15 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Document versioning and conflicts FAQ
+# Document versioning and conflicts in {{site.data.keyword.cloudant_short_notm}}: FAQ
 {: #faq-document-versioning-conflicts}
 {: faq}
 {: support}
 
-When you use distributed databases, copies of your data might be stored in multiple locations. Keeping this data in sync is important. However, your work environment might prevent your users from updating documents with their changes immediately, or even replicating to the database.
+Get answers about eventual consistency, document revisions, and conflicts in {{site.data.keyword.cloudant_short_notm}}, including how to identify conflicted documents and resolve them.
 {: shortdesc}
+
+When you use distributed databases, copies of your data might be stored in multiple locations. Keeping this data in sync is important. However, your work environment might prevent your users from updating documents with their changes immediately, or even replicating to the database.
 
 As a result, the copies of a document might have different updates. "Conflicts" occur because {{site.data.keyword.cloudantfull}} can't determine which copy is the correct one.
 
@@ -28,7 +30,7 @@ As a result, the copies of a document might have different updates. "Conflicts" 
 {: #what-eventual-consistency}
 {: faq}
 
-{{site.data.keyword.cloudant_short_notm}} databases are [eventually consistent](/docs/services/Cloudant?topic=Cloudant-cap-theorem#cap-theorem), which means {{site.data.keyword.cloudant_short_notm}} must ensure that no differences exist between nodes. These inconsistencies can happen when out-of-date documents are synchronized.
+{{site.data.keyword.cloudant_short_notm}} databases are [eventually consistent](/docs/cloudant-gen2?topic=cloudant-gen2-cap-theorem), which means {{site.data.keyword.cloudant_short_notm}} must ensure that no differences exist between nodes. These inconsistencies can happen when out-of-date documents are synchronized.
 
 It's important for {{site.data.keyword.cloudant_short_notm}} databases to have concurrent read and write access. MVCC enables that capability. MVCC is a form of [optimistic concurrency control](https://en.wikipedia.org/wiki/Optimistic_concurrency_control){: external} that makes read and write operations on {{site.data.keyword.cloudant_short_notm}} databases faster because a database lock isn't necessary for read and write operations.  At the same time, MVCC enables synchronization between {{site.data.keyword.cloudant_short_notm}} database nodes.
 
@@ -73,7 +75,7 @@ If you don't check for conflicts, or don't fix them, your {{site.data.keyword.cl
 
 After you find a conflict, follow these four steps to resolve it.
 
-1.  [Get](/docs/services/Cloudant?topic=Cloudant-document-versioning-and-mvcc#get-conflicting-revisions-mvcc) the conflicting revisions.
-2.  [Merge](/docs/services/Cloudant?topic=Cloudant-document-versioning-and-mvcc#merge-the-changes-mvcc) them into your application or ask the owner what to do.
-3.  [Upload](/docs/services/Cloudant?topic=Cloudant-document-versioning-and-mvcc#upload-the-new-revision-mvcc) the new revision.
-4.  [Delete](/docs/services/Cloudant?topic=Cloudant-document-versioning-and-mvcc#delete-old-revisions-mvcc) old revisions.
+1.  [Get](/docs/cloudant-gen2?topic=cloudant-gen2-document-versioning-and-mvcc#get-conflicting-revisions-mvcc) the conflicting revisions.
+2.  [Merge](/docs/cloudant-gen2?topic=cloudant-gen2-document-versioning-and-mvcc#merge-the-changes-mvcc) them into your application or ask the owner what to do.
+3.  [Upload](/docs/cloudant-gen2?topic=cloudant-gen2-document-versioning-and-mvcc#upload-the-new-revision-mvcc) the new revision.
+4.  [Delete](/docs/cloudant-gen2?topic=cloudant-gen2-document-versioning-and-mvcc#delete-old-revisions-mvcc) old revisions.

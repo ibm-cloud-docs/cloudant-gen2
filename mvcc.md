@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-12-01"
 
 keywords: revisions, distributed databases, conflicts, resolve conflicts, find conflicting revisions, merge changes, upload new revisions, delete old revisions
 
@@ -12,13 +12,15 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Document versioning and MVCC
+# Document versioning and MVCC in {{site.data.keyword.cloudant_short_notm}} databases
 {: #document-versioning-and-mvcc}
+
+Learn how {{site.data.keyword.cloudant_short_notm}} uses multi-version concurrency control to manage document revisions, handle conflicts in distributed databases, and resolve them.
+{: shortdesc}
 
 [Multi-version concurrency control (MVCC)](https://en.wikipedia.org/wiki/Multiversion_concurrency_control){: external}
 is how {{site.data.keyword.cloudantfull}} databases ensures that all of the nodes in a database's cluster contain
 only the [newest version](/docs/cloudant-gen2?topic=cloudant-gen2-documents) of a document.
-{: shortdesc}
 
 Because {{site.data.keyword.cloudant_short_notm}} databases are [eventually consistent](/docs/cloudant-gen2?topic=cloudant-gen2-cap-theorem),
 it is necessary to prevent inconsistencies from arising between nodes
@@ -44,7 +46,7 @@ The two main uses of the revision number are to help in the following cases:
 1.  Determine what documents must be replicated between servers.
 2.  Confirm that a client is trying to modify the latest version of a document.
 
-You must specify the previous `_rev` when you [update a document](/docs/cloudant-gen2?topic=cloudant-gen2-documents#update)
+You must specify the previous `_rev` when you [update a document](/docs/cloudant-gen2?topic=cloudant-gen2-update-docs)
 or else your request fails and returns a [409 error](/docs/apis/cloudant/cloudant-gen2#error-handling){: external}.
 
 `_rev` must not be used to build a version control system because it is an internal value that is used by the server. Therefore, older revisions of a document are transient, and removed regularly.

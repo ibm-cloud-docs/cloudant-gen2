@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-06-01"
+lastupdated: "2026-12-01"
 
 keywords: create index, json index type, cloudant query, performance
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# JSON indexes
+# Creating JSON indexes for {{site.data.keyword.cloudant_short_notm}} Query requests
 {: #json-indexes}
 
-JSON indexes are {{site.data.keyword.cloudant_short_notm}} Query indexes that are excellent for equality (`$eq`) and range (`$lt`, `$lte`, `$gte` and `$gte`) queries. Create JSON indexes to support queries that include these operators.
+Create JSON indexes for {{site.data.keyword.cloudant_short_notm}} Query to support equality and range queries. Review how to define the index fields and the partitioned option.
 {: shortdesc}
+
+JSON indexes are {{site.data.keyword.cloudant_short_notm}} Query indexes that are excellent for equality (`$eq`) and range (`$lt`, `$lte`, `$gte` and `$gte`) queries. Create JSON indexes to support queries that include these operators.
 
 ## Creating JSON indexes
 {: #creating-json-indexes}
@@ -73,7 +75,7 @@ See the following example of returned JSON, confirming that the index was create
 
 | Field | Description |
 |-------|-------------|
-| `index` | fields - A JSON array of field names that uses the [sort syntax](/docs/cloudant-gen2?topic=cloudant-gen2-query#sort-syntax). Nested fields are also allowed, for example, `person.name`. |
+| `index` | fields - A JSON array of field names that uses the [sort syntax](/docs/cloudant-gen2?topic=cloudant-gen2-ibm-cloudant-query-parameters#sort-syntax). Nested fields are also allowed, for example, `person.name`. |
 | `ddoc` (optional) | Name of the design document in which the index is created. By default, each index is created in its own design document. Indexes can be grouped into design documents for efficiency. However, a change to one index in a design document invalidates all other indexes in the same document. |
 | `type` (optional) | Can be `json` or `text`. Defaults to `json`. |
 | `name` (optional) | Name of the index. If no name is provided, a name is generated automatically. |

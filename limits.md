@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2019, 2022
-lastupdated: "2022-06-23"
+  years: 2019, 2026
+lastupdated: "2026-12-01"
 
 keywords: databases, indexes, request payload, request timeouts, query, query results
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Limits
+# {{site.data.keyword.cloudant_short_notm}} limits for databases, indexes, and requests
 {: #limits}
 
-Limits that pertain to the usage of {{site.data.keyword.cloudantfull}} databases are shown in the following tables.
+Review the limits that apply to {{site.data.keyword.cloudant_short_notm}} databases, indexes, request payload size, timeouts, queries, and instances so that you can plan your apps.
 {: shortdesc}
+
+Limits that pertain to the usage of {{site.data.keyword.cloudantfull}} databases are shown in the following tables.
 
 ## Databases
 {: #databases-overview}

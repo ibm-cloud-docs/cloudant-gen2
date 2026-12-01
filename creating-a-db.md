@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: create database, database topology, multiple queries, work with databases, partition database, delete database, back up data, create database applications
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Creating a database
+# Creating a database in {{site.data.keyword.cloudant_short_notm}} by using the API
 {: #create-database}
+
+Create a partitioned or non-partitioned database in {{site.data.keyword.cloudant_short_notm}} with a PUT request. Review query arguments, naming rules, and database topology.
+{: shortdesc}
 
 To create a database,
 submit a `PUT` request with the following format:

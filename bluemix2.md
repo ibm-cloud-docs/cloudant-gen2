@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-10-15"
+lastupdated: "2026-12-01"
 
 keywords: standard plan, isolated plan, request class, provisioned throughput capacity, consumption, capacity, monitor usage, data usage, size limits, locations, tenancy, authentication methods, high availability, disaster recovery, backup, support
 
@@ -12,23 +12,29 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Plans and provisioning
+# {{site.data.keyword.cloudant_short_notm}} plans: Standard, Isolated, and provisioning
 {: #plans-and-provisioning}
 
-{{site.data.keyword.cloudantfull}}'s Standard & Isolated plans allow you to scale your
-application to meet your needs. API capacity can be scaled up and down to meet your application's needs, and disk usage is billed based on the amount of data stored.
+Compare {{site.data.keyword.cloudant_short_notm}} Standard and Isolated plans, review locations and tenancy, and learn how capacity and storage are billed so that you can pick a plan.
+{: shortdesc}
+
+{{site.data.keyword.cloudantfull}} Standard and Isolated plans allow you to scale your
+application to meet your needs. You can scale API capacity up and down, and disk usage is billed based on the amount of data stored.
 
 ## Plans
 {: #plans}
 
-The available plan for {{site.data.keyword.cloudantfull}} is:
+The following plans are available for {{site.data.keyword.cloudantfull}}:
 
-- **Standard Plan** – API usage for read, write and query operations is billed on the provisioned capacity configured for your {{site.data.keyword.cloudant_short_notm}} instance, where the capacity is number of blocks between `1` and `100` (each block containing 100 reads, 50 writes and 5 queries per second).
-- **Isolated Plan** – Same as Standard Plan, but provisioned in a single-tenant environment with compute, storage and IOPS dedicated to a single Cloudant instance. Capacity blocks of `40`, `60`, `80`, and `100` are available.
+Standard plan
+:   Billing for API usage for read, write, and query operations is based on the provisioned capacity that is configured for your {{site.data.keyword.cloudant_short_notm}} instance. The capacity is a number of blocks between `1` and `100`. Each block contains 100 reads, 50 writes, and 5 queries per second.
 
-For both plans, storage is billed on the amount of data used to store primary JSON data and any secondary indexes, with the first 20GB free.
+Isolated plan
+:   The same as the Standard plan, but provisioned in a single-tenant environment with compute, storage, and IOPS dedicated to a single {{site.data.keyword.cloudant_short_notm}} instance. Capacity blocks of `40`, `60`, `80`, and `100` are available.
 
-Refer to the {{site.data.keyword.cloud_notm}} Cost Estimator in the dashboard for charges at different capacities and currencies, and the [Usage and charges](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges){: external} information for examples to estimate costs.
+For both plans, storage is billed on the amount of data that is used to store primary JSON data and any secondary indexes. The first 20 GB are free.
+
+For charges at different capacities and currencies, see the {{site.data.keyword.cloud_notm}} Cost Estimator in the dashboard. For examples to estimate costs, see [Usage and charges](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges).
 
 ### Plan summary
 {: #plan-summary}
@@ -36,7 +42,7 @@ Refer to the {{site.data.keyword.cloud_notm}} Cost Estimator in the dashboard fo
 | Feature                          | **Standard Plan**                                      | **Isolated Plan**                                      |
 |----------------------------------|--------------------------------------------------------|--------------------------------------------------------|
 | **Cost**                         | Provisioning capacity + storage                        | Provisioning capacity + storage                        |
-| **Use-case**                     | Development and production workloads requiring optimum compute performance and data isolation.                   | Production workloads requiring predictable compute performance and enhanced data isolation.                   |
+| **Use case**                     | Development and production workloads requiring optimum compute performance and data isolation.                   | Production workloads requiring predictable compute performance and enhanced data isolation.                   |
 | **Throughput capacity**          | Starts at 100 reads/sec, 50 writes/sec, 5 global queries/sec; scalable in [provisioned throughput capacity units](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges#provisioned-throughput-capacity-units)       | Starts at 4000 reads/sec, 2000 writes/sec, 200 global queries/sec; available in capacity blocks of `40`, `60`, `80`, and `100`       |
 | **Throughput scaling**           | Throughput scalable via UI or API                      | Throughput scalable via UI or API                      |
 | **Included storage**             | 20GB                                                   | 20GB                                                   |
@@ -48,12 +54,11 @@ Refer to the {{site.data.keyword.cloud_notm}} Cost Estimator in the dashboard fo
 | **Upgrade path**                 | Can scale up/down anytime                              | Can scale up/down anytime                              |
 {: caption="Summary of {{site.data.keyword.cloudantfull}} Standard and Isolated plans" caption-side="bottom"}
 
-Refer to [Usage and charges](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges){: external}
-for more details on data storage and provisioned throughput capacity, including
-how to estimate costs for both plans.
+For more details about data storage and provisioned throughput capacity, including
+how to estimate costs for both plans, see [Usage and charges](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges).
 {: tip}
 
-Ready to get started? [Provision an instance today](/docs/cloudant-gen2?topic=cloudant-gen2-getting-started-with-cloudant).
+To get started, see [Getting started with {{site.data.keyword.cloudant_short_notm}}](/docs/cloudant-gen2?topic=cloudant-gen2-getting-started-with-cloudant).
 
 ## Locations and tenancy
 {: #locations-and-tenancy}
@@ -67,7 +72,7 @@ The Standard plan is deployed on multi-tenant environments. The Isolated plan is
 - Sydney (au-syd)
 - Washington DC (us-east)
 
-Please refer to [IBM Cloud regions and data centers for high availability](/docs/overview?topic=overview-locations) page for more information on the configuration of the data centers in each location.
+For more information about the configuration of the data centers in each location, see [{{site.data.keyword.cloud_notm}} regions and data centers for high availability](/docs/overview?topic=overview-locations).
 
 &Dagger;All {{site.data.keyword.cloudant_short_notm}} instances that are deployed from the
 {{site.data.keyword.cloud_notm}} Frankfurt region
@@ -79,8 +84,6 @@ outside an EU-managed environment can't be granted access to an EU-managed
 ## High availability, disaster recovery, and backup in a data center
 {: #high-availability-disaster-recovery-and-backup-in-a-data-center}
 
-To provide high availability (HA) and disaster recovery (DR) within a data center, all data is
-stored in triplicate across three separate zones in a region. You can provision
-accounts in multiple regions, then use continuous data replication to provide HA/DR across georgrahic areas. {{site.data.keyword.cloudant_short_notm}} data isn't automatically backed up, but supported tools are provided to handle backups. Review the
-[Disaster recovery and backup guide](/docs/cloudant-gen2?topic=cloudant-gen2-disaster-recovery-and-backup)
-to explore all HA, DR, and backup considerations to meet your application requirements.
+To provide high availability (HA) and disaster recovery (DR) within a data center, {{site.data.keyword.cloudant_short_notm}} stores all data in triplicate across three separate zones in a region. You can provision
+accounts in multiple regions, and then use continuous data replication to provide HA and DR across geographic areas. {{site.data.keyword.cloudant_short_notm}} doesn't automatically back up your data, but it provides supported tools to handle backups. For all HA, DR, and backup considerations to meet your application requirements, see the
+[Disaster recovery and backup guide](/docs/cloudant-gen2?topic=cloudant-gen2-disaster-recovery-and-backup).

@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2017, 2024, 2026
-lastupdated: "2026-10-08"
+  years: 2017, 2026
+lastupdated: "2026-12-01"
 
 keywords: identify, api endpoints, log in, select ibm cloudant plan, create ibm cloudant service, create credentials, list service credentials, use ibm cloudant service instance, delete service credentials, delete service instance
 
@@ -17,15 +17,17 @@ completion-time: 20m
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Creating an instance with CLI
+# Creating an {{site.data.keyword.cloudant_short_notm}} instance by using the {{site.data.keyword.cloud_notm}} CLI
 {: #creating-an-ibm-cloudant-instance-on-ibm-cloud-by-using-the-ibm-cloud-cli}
 {: toc-content-type="tutorial"}
 {: toc-services="Cloudant"}
 {: toc-completion-time="20m"}
 
+Follow this tutorial to create an {{site.data.keyword.cloudant_short_notm}} instance on {{site.data.keyword.cloud_notm}} by using the CLI. Log in, create the service and credentials, and retrieve them.
+{: shortdesc}
+
 This tutorial shows you how to create an {{site.data.keyword.cloudantfull}} service instance on {{site.data.keyword.cloud}}
 by using the {{site.data.keyword.cloud_notm}} CLI.
-{: shortdesc}
 
 ## Objectives
 {: #objectives-service-create-cli}

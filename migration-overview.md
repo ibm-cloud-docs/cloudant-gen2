@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-10-08"
+lastupdated: "2026-12-01"
 
 keywords: database-as-a-service,json document store, lite plan, standard plan, enterprise plan, benefits of lite and standard plans
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Migration overview
+# Migrating to {{site.data.keyword.cloudant_short_notm}} Standard and Isolated plans
 {: #migrating-to-ibm-cloudant-on-ibm-cloud}
 
-The [{{site.data.keyword.cloudantfull}}](https://www.ibm.com/products/cloudant){: external} database-as-a-service offering is a JSON document store that runs on multi-tenant clusters. The service is available with a choice of geographical locations with predictable costs, scalability, and a service-level agreement (SLA).
+Plan your migration to an {{site.data.keyword.cloudant_short_notm}} Standard or Isolated plan on {{site.data.keyword.cloud_notm}}. Review the benefits of each plan and how throughput capacity is measured.
 {: shortdesc}
+
+The [{{site.data.keyword.cloudantfull}}](https://www.ibm.com/products/cloudant){: external} database-as-a-service offering is a JSON document store that runs on multi-tenant clusters. The service is available with a choice of geographical locations with predictable costs, scalability, and a service-level agreement (SLA).
 
 You can migrate to an {{site.data.keyword.cloudant_short_notm}} Standard plan or Isolated instance on {{site.data.keyword.cloud_notm}} from one of the following plans:
 
@@ -48,7 +50,7 @@ By using the slider in the {{site.data.keyword.cloudant_short_notm}} Dashboard, 
 
 ![You can increase or decrease your capacity for {{site.data.keyword.cloudant_short_notm}} service by using the slider.](images/slider.png){: caption="Slider" caption-side="bottom"}
 
-You're billed on the highest capacity that is selected in any given hourly window. Your database throughput can scale up to deal with seasonal demands and scale down again for the quiet times. Your monthly bill is always predictable; upgrades are automatic; and your SLA is [99.99%](https://www.ibm.com/support/customer/csol/terms?id=i126-6627&lc=en#detail-document){: external}.
+You're billed on the highest capacity that is selected in any given hourly window. Your database throughput can scale up to deal with seasonal demands and scale down again for the quiet times. Your monthly bill is always predictable; upgrades are automatic; and your SLA is [99.99%](https://www.ibm.com/support/customer/csol/terms/?id=i126-6627){: external}.
 
 If you exceed your quota of reads, writes, and global queries in a given second, the {{site.data.keyword.cloudant_short_notm}} API responds with a `429: too many requests` HTTP response. Your application might retry the request later. You can use our official libraries to retry such requests with an exponential back off, but a sustained excessive API load will still result in a `429` response.
 

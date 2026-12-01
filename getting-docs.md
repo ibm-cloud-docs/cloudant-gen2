@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: create database, database topology, multiple queries, work with databases, partition database, delete database, back up data, create database applications
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Getting documents
+# Getting a list of documents in an {{site.data.keyword.cloudant_short_notm}} database
 {: #get-documents}
+
+List the documents in an {{site.data.keyword.cloudant_short_notm}} database by sending a GET request to the _all_docs endpoint. Learn about pagination, parameters, and examples.
+{: shortdesc}
 
 To list all the documents in a database,
 send a `GET` request to `https://$ACCOUNT.abc.cloudant.eu-de.dataservices.appdomain.cloud/$DATABASE/_all_docs`.

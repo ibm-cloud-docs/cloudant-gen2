@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-06-05"
+lastupdated: "2026-12-01"
 
 keywords: service credentials, locate service credentials
 
@@ -17,14 +17,16 @@ completion-time: 5m
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Locating your service credentials
+# Locating your {{site.data.keyword.cloudant_short_notm}} service credentials
 {: #locating-your-service-credentials}
 {: toc-content-type="tutorial"}
 {: toc-services="Cloudant"}
 {: toc-completion-time="5m"}
 
-You can find the credentials for any service that is associated with your account.
+Find the service credentials for your {{site.data.keyword.cloudant_short_notm}} instance in your {{site.data.keyword.cloud_notm}} account. Learn how to locate them and what each credential field means.
 {: shortdesc}
+
+You can find the credentials for any service that is associated with your account.
 
 ## Objectives
 {: #objectives-locate-credentials}
@@ -45,7 +47,7 @@ Create a service instance in the {{site.data.keyword.cloud_notm}} Dashboard by f
 
 2. Find the service instance called `Cloudant-o7` and open it.
 
-   This instance is the one you created as in the [Before you begin](#prereqs-locate-credentials) section.
+   This instance is the one you created as in the [Before you begin](#prereq-locate-credentials) section.
 
     ![This Resource list is a list of all the instances in your service. Cloudant-07 is the instance we use in this tutorial.](images/img0011.png){: caption="Selecting the {{site.data.keyword.cloudant_short_notm}} service" caption-side="bottom"}
 

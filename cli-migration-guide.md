@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026, 2026
-lastupdated: "2026-10-13"
+lastupdated: "2026-12-01"
 
 subcollection: cloudant-gen2
 
@@ -13,13 +13,15 @@ content-type: reference
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Migrating from Gen 1 to Gen 2 CLI commands
+# Migrating from Gen 1 to Gen 2 {{site.data.keyword.cloudant_short_notm}} CLI commands
 {: #cli-migration-guide}
 
 [Gen 2]{: tag-purple}
 
-{{site.data.keyword.cloudant_short_notm}} Gen 2 uses {{site.data.keyword.cloud_notm}} resource management for configuration that {{site.data.keyword.cloudant_short_notm}}-specific functions handled in Gen 1. As a result, the `ibmcloud cloudant` CLI plug-in (alias `cl`) supports only Gen 1 instances. For Gen 2 instances, use the `ibmcloud resource` CLI commands described in this topic.
+Migrate your scripts from Gen 1 to Gen 2 {{site.data.keyword.cloudant_short_notm}} CLI commands. Review prerequisites, RESOURCE_ID, a side-by-side comparison, and key differences.
 {: shortdesc}
+
+{{site.data.keyword.cloudant_short_notm}} Gen 2 uses {{site.data.keyword.cloud_notm}} resource management for configuration that {{site.data.keyword.cloudant_short_notm}}-specific functions handled in Gen 1. As a result, the `ibmcloud cloudant` CLI plug-in (alias `cl`) supports only Gen 1 instances. For Gen 2 instances, use the `ibmcloud resource` CLI commands described in this topic.
 
 This topic provides a side-by-side comparison of Gen 1 and Gen 2 CLI commands to help you migrate your scripts and workflows.
 
@@ -203,5 +205,5 @@ When you migrate from Gen 1 to Gen 2 CLI commands, keep these key differences in
 
 * Review the [{{site.data.keyword.cloudant_short_notm}} Gen 2 CLI reference](/docs/cloudant-gen2?topic=cloudant-gen2-cloudant-cli) for complete Gen 2 command documentation.
 * Review the [{{site.data.keyword.cloudant_short_notm}} Gen 1 CLI reference](/docs/Cloudant?topic=Cloudant-cloudant-cli) for Gen 1 command documentation.
-* Learn more about [{{site.data.keyword.cloud_notm}} resource management commands](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_cli){: external}.
+* Learn more about [{{site.data.keyword.cloud_notm}} resource management commands](/docs/cli?topic=cli-ibmcloud_cli).
 * Explore the [{{site.data.keyword.cloud_notm}} Monitoring API](/docs/monitoring?topic=monitoring-metrics_api) for throughput metrics.

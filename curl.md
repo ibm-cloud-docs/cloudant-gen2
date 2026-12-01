@@ -1,26 +1,28 @@
 ---
 
 copyright:
-  years: 2015, 2024
-lastupdated: "2024-11-15"
+  years: 2015, 2026
+lastupdated: "2026-12-01"
 
 keywords: encode username, encode password, create alias, activate alias, test acurl, acurl
 
-subcollection: Cloudant
+subcollection: cloudant-gen2
 
 ---
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Working with `curl`
+# Using curl with {{site.data.keyword.cloudant_short_notm}}: IAM credentials and acurl
 {: #working-with-curl}
+
+Simplify secure access to {{site.data.keyword.cloudant_short_notm}} by creating an acurl alias for curl. The alias sends your credentials automatically when you make database requests.
+{: shortdesc}
 
 To simplify secure interaction with {{site.data.keyword.cloudant_short_notm}}, we suggest creating
 an `acurl` alias to `curl`. This alias automatically sends your
 {{site.data.keyword.cloudantfull}} credentials when making database HTTP
 requests, without exposing them in your terminal history or needing them to be
 typed in for every request.
-{: shortdesc}
 
 You use `curl` examples by following these steps.
 

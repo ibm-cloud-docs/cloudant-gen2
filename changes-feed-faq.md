@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-10-08"
+lastupdated: "2026-12-01"
 
 keywords: changes feed, filtered replication, using changes feed
 
@@ -12,10 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Using the {{site.data.keyword.cloudant_short_notm}} changes feed FAQ
+# {{site.data.keyword.cloudant_short_notm}} changes feed FAQ: delivery and ordering
 {: #faq-using-changes-feed}
 {: faq}
 {: support}
+
+Get answers about the {{site.data.keyword.cloudant_short_notm}} changes feed, including how to consume it, delivery guarantees, ordering, filtered feeds, and continuous feeds.
+{: shortdesc}
 
 An {{site.data.keyword.cloudant_short_notm}} database's changes feed's primary use-case is to power the replication of data from a source to a target database. The {{site.data.keyword.cloudant_short_notm}} replicator is built to handle the changes feed and runs the necessary checks to ensure data is copied accurately to its destination.
 

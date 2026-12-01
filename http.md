@@ -1,22 +1,24 @@
 ---
 
 copyright:
-  years: 2015, 2022
-lastupdated: "2022-11-09"
+  years: 2015, 2026
+lastupdated: "2026-12-01"
 
 keywords: http headers, response headers, request headers, http status codes
 
-subcollection: Cloudant
+subcollection: cloudant-gen2
 
 ---
 
 {{site.data.keyword.attribute-definition-list}}
 
-# How HTTP works with {{site.data.keyword.cloudant_short_notm}}
+# How HTTP headers work with {{site.data.keyword.cloudant_short_notm}} requests
 {: #how-http-works-with-cloudant}
 
-Learn details about the HTTP headers you need to know when you use {{site.data.keyword.cloudantfull}}.
+Learn the details of the HTTP headers that you need to know when you use {{site.data.keyword.cloudant_short_notm}}, so that you can send correct requests and read the responses.
 {: shortdesc}
+
+Learn details about the HTTP headers you need to know when you use {{site.data.keyword.cloudantfull}}.
 
 ## HTTP headers
 {: #http-headers}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-12-01"
 
 keywords: create document, update document, read document, bulk operations, tombstone documents
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Bulk operations
+# Inserting, updating, and deleting documents in bulk
 {: #bulk-operations}
+
+Use the {{site.data.keyword.cloudant_short_notm}} bulk document API to create, update, and delete multiple documents in one request. Review the request structure and responses.
+{: shortdesc}
 
 Use the bulk document API to create and update multiple documents at the same time within a single request.
 The basic operation is similar to creating or updating a single document,

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: cloudant query, query parameters, query troubleshooting, query performance, monitor query usage, query scalability, performance, indexes, text indexes, json indexes, application scaling, building scalable databases
 
@@ -12,12 +12,15 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# {{site.data.keyword.cloudant_short_notm}} Query performance guide
+# {{site.data.keyword.cloudant_short_notm}} Query performance guide: indexes and operators
 {: #cloudant-query-performance-guide}
 
-This guide walks you through the essential techniques for optimizing {{site.data.keyword.cloudant_short_notm}} Query performance, starting with the most foundational optimizations and progressing to advanced techniques. By following this guide, you'll transform slow, expensive queries into fast, efficient ones that scale with your data.
+Optimize {{site.data.keyword.cloudant_short_notm}} Query performance by avoiding large scans, ordering index fields, using index-friendly operators, and using partial indexes.
+{: shortdesc}
 
-The guide will cover:
+This guide describes the essential techniques for optimizing {{site.data.keyword.cloudant_short_notm}} Query performance. It starts with the most foundational optimizations and progresses to advanced techniques. By following this guide, you can convert slow, expensive queries into fast, efficient ones that scale with your data.
+
+The guide covers the following topics:
 
 - **Concepts:**
     - Selectivity of indexes
@@ -32,21 +35,21 @@ The guide will cover:
     - Covering indexes
     - Index consolidation strategy
 
-The guide finishes with a production readiness checklist.
+The guide ends with a production readiness checklist.
 
 ## Key concept: selectivity
 {: #key-concept-selectivity}
 
-Performant and scalable queries depend on matching your query needs with indexes that efficiently serve those queries. A key concept in building such indexes is _selectivity_ — how well an index helps narrow down the result set.
+Performant and scalable queries depend on matching your query needs with indexes that efficiently serve those queries. A key concept in building such indexes is _selectivity_, which describes how well an index helps narrow down the result set.
 
 A _high selectivity_ index (or _highly selective_ index) dramatically reduces the number of documents matched by a query. In contrast, a _low selectivity_ index matches many documents and offers less performance benefit.
 
 - For an orders table, examples of _high selectivity_ indexes include:
-    - `order_id`: each order has a unique ID, so queries match at most one document.
-    - `username`: each user has far fewer orders than the total number of orders.
+    - `order_id`: Each order has a unique ID, so queries match at most one document.
+    - `username`: Each user has far fewer orders than the total number of orders.
 - Examples of _low selectivity_ indexes include:
-    - `status`: many orders may share the same status.
-    - `country`: a broad field like this will likely match many orders.
+    - `status`: Many orders can share the same status.
+    - `country`: A broad field like this likely matches many orders.
 
 Understanding selectivity helps you design indexes that make queries faster and more efficient.
 
@@ -55,15 +58,15 @@ Understanding selectivity helps you design indexes that make queries faster and 
 
 **Impact: 1000x+ performance improvement**
 
-The single most devastating performance problem in {{site.data.keyword.cloudant_short_notm}} Query is triggering a large database scan. There are two causes of this problem:
+The most severe performance problem in {{site.data.keyword.cloudant_short_notm}} Query is a large database scan. Two causes of this problem exist:
 
 - The query uses a _low selectivity_ index, which causes many documents to be scanned to generate a much smaller result set.
-- The query cannot use a user-defined index, so falls back on the built-in `_all_docs` index, which results in scanning all the documents in the database.
+- The query can't use a user-defined index, so it falls back on the built-in `_all_docs` index, which scans all the documents in the database.
 
 ### How to identify large scans
 {: #how-to-identify-large-scans}
 
-Use the `_explain` endpoint to check which index your query will use:
+Use the `_explain` endpoint to check which index your query uses:
 
 ```bash
 POST /orders/_explain
@@ -97,7 +100,7 @@ If the response shows a specific index, evaluate whether the index is _high_ or 
 ```
 {: codeblock}
 
-If the response shows `"name": "_all_docs"`, your query will scan the entire database:
+If the response shows `"name": "_all_docs"`, your query scans the entire database:
 
 ```json
 {
@@ -143,9 +146,9 @@ If you know a certain index will be highly selective for a query, combine `use_i
 ```
 {: codeblock}
 
-This will return an error if `my_design_doc/username-index` is unusable for the query, rather than silently performing an expensive scan. The default for `allow_fallback` is `true`, meaning that {{site.data.keyword.cloudant_short_notm}} will use a different index to respond to the query, potentially resulting in a large scan.
+This query returns an error if `my_design_doc/username-index` is unusable for the query, rather than silently performing an expensive scan. The default for `allow_fallback` is `true`, meaning that {{site.data.keyword.cloudant_short_notm}} uses a different index to respond to the query, potentially resulting in a large scan.
 
-If you don't supply `use_index`, then `allow_fallback: false` will still prevent a query using the `_all_docs` index:
+If you don't supply `use_index`, `allow_fallback: false` still prevents a query from using the `_all_docs` index:
 
 ```json
 {
@@ -155,7 +158,7 @@ If you don't supply `use_index`, then `allow_fallback: false` will still prevent
 ```
 {: codeblock}
 
-This will return an error if no suitable user-defined index exists, avoiding an expensive scan.
+This query returns an error if no suitable user-defined index exists, which avoids an expensive scan.
 
 See the [Query API documentation](/docs/apis/cloudant/cloudant-gen2#postfind) for more details on these query parameters.
 
@@ -253,11 +256,11 @@ If date were first, {{site.data.keyword.cloudant_short_notm}} would need to exam
 
 It's essential to combine high-selectivity indexes with query selectors that allow use of those indexes. The operators used in the conditions of a selector can prevent index use.
 
-When executing a query, only some operators allow {{site.data.keyword.cloudant_short_notm}} to use an index to efficiently answer it. If you have a high-selectivity index on a field, but the operator used in that field's condition doesn't support index usage, then the query won't be able to use the index. As a result, it will be inefficient.
+When {{site.data.keyword.cloudant_short_notm}} runs a query, only some operators allow it to use an index to answer the query efficiently. If you have a high-selectivity index on a field, but the operator in the condition for that field doesn't support index usage, the query can't use the index. As a result, the query is inefficient.
 
 JSON and text indexes support use of different operators in conditions. If a JSON index doesn't support the operator you need, a text index might do.
 
-The following table summarises the key properties of indexes, and the operators they support:
+The following table summarizes the key properties of indexes and the operators that they support:
 
 | Characteristic                | JSON index                             | Text index                         |
 | ----------------------------- | -------------------------------------- | ---------------------------------- |
@@ -294,26 +297,27 @@ The following table summarises the key properties of indexes, and the operators 
 | **Query page size limits**    |                                        |                                    |
 | Global query                  | ???                                    | 200                                |
 | Partition-scoped query        | ???                                    | 200                                |
+{: caption="Comparison of JSON and text indexes" caption-side="bottom"}
 
 ### Index type selection guidelines
 {: #index-type-selection-guidelines}
 
-**Choose JSON indexes when:**
+Choose JSON indexes when:
 
 - Query patterns are predictable and consistent.
 - You need maximum performance for exact matches.
 - Documents have consistent structure.
 - You're primarily using `$and`, `$eq`, and range operators.
 
-**Choose text indexes when:**
+Choose text indexes when:
 
 - You need `$or` operations across multiple fields.
 - Documents have varying structures.
 - You need full-text search capabilities.
-- Query patterns are ad-hoc or user-driven.
+- Query patterns are ad hoc or user-driven.
 - You're using `$ne`, `$exists`, or complex operators.
 
-**Example decision matrix:**
+The following example shows a decision matrix:
 
 ```jsonc
 // Predictable e-commerce queries → JSON index
@@ -419,14 +423,14 @@ A text index will index documents missing the `date` (or other) fields.
 
 **Impact: 50-90% reduction in index size and query latency**
 
-Partial indexes are a powerful optimization technique that pre-filters documents before indexing, creating smaller, faster indexes while reducing storage costs.
+Partial indexes are an optimization technique that pre-filters documents before indexing. They create smaller, faster indexes and reduce storage costs.
 
 ### When to use partial indexes
 {: #advanced-when-to-use-partial-indexes}
 
 Partial indexes are ideal when:
 
-- You consistently query a subset of documents (e.g., only active records).
+- You consistently query a subset of documents (for example, only active records).
 - Your database contains large amounts of irrelevant data for most queries.
 - You want to reduce {{site.data.keyword.cloudant_short_notm}} storage costs (pay-per-GB pricing).
 
@@ -518,7 +522,7 @@ This doesn't work:
 
 **Impact: 2-5x performance improvement for read-heavy workloads**
 
-Covering indexes are a powerful optimization technique - they can answer queries entirely from the index without retrieving the original documents.
+Covering indexes are an optimization technique that can answer queries entirely from the index without retrieving the original documents.
 
 ### Understanding covering indexes
 {: #advanced-understanding-covering-indexes}
@@ -566,7 +570,7 @@ const commonQueries = [
 {: codeblock}
 {: node}
 
-The [`_explain` endpoint](/docs/apis/cloudant/cloudant-gen2#postexplain) will contain `"covering": true` when an index is found that can cover the query.
+The [`_explain` endpoint](/docs/apis/cloudant/cloudant-gen2#postexplain) contains `"covering": true` when it finds an index that can cover the query.
 
 ## Advanced: index consolidation strategy
 {: #advanced-index-consolidation-strategy}
@@ -638,22 +642,22 @@ Before deploying queries to production, verify:
 
 The {{site.data.keyword.cloudant_short_notm}} blog has further in-depth articles on exploring and improving query performance:
 
-- [Explaining Explain](https://blog.cloudant.com/2024/01/17/Explaining-Explain.html) describes how to interpret and use the output of the `_explain` request.
-- [Optimising {{site.data.keyword.cloudant_short_notm}} Queries](https://blog.cloudant.com/2020/05/20/Optimising-Cloudant-Queries.html).
-- [Avoiding Query Fallback](https://blog.cloudant.com/2025/02/04/Avoid-Fallback.html) shows a technique to prevent critical queries falling back to full table scans.
+- [Explaining Explain](https://blog.cloudant.com/2024/01/17/Explaining-Explain.html){: external} describes how to interpret and use the output of the `_explain` request.
+- [Optimising {{site.data.keyword.cloudant_short_notm}} Queries](https://blog.cloudant.com/2020/05/20/Optimising-Cloudant-Queries.html){: external} describes how to improve the performance of queries.
+- [Avoiding Query Fallback](https://blog.cloudant.com/2025/02/04/Avoid-Fallback.html){: external} shows a technique to prevent critical queries from falling back to full table scans.
 
 ## Conclusion
 {: #conclusion}
 
-Optimizing {{site.data.keyword.cloudant_short_notm}} Query performance is a systematic process that starts with avoiding the most expensive mistakes (large database scans) and progresses through increasingly sophisticated techniques. By following this guide:
+Optimizing {{site.data.keyword.cloudant_short_notm}} Query performance is a systematic process. It starts with avoiding the most expensive mistakes (large database scans) and progresses through increasingly sophisticated techniques. By following this guide, you complete the following tasks:
 
 1. **Foundation**: Create appropriate indexes and avoid large scans
 2. **Structure**: Order compound index fields correctly with ranges last
 3. **Operators**: Choose efficient query operators
 4. **Compatibility**: Understand document structure requirements
 5. **Monitoring**: Continuously measure and optimize performance
-6. **Advanced**: Leverage partial indexes and covering patterns
+6. **Advanced**: Use partial indexes and covering patterns
 
-Small changes in index design can produce dramatic performance improvements. A properly optimized query examining 2 documents to return 2 results will always outperform an unoptimized query examining 50,000 documents for the same 2 results.
+Small changes in index design can produce large performance improvements. A properly optimized query that examines two documents to return two results outperforms an unoptimized query that examines 50,000 documents for the same two results.
 
-Remember: the difference between a well-optimized and poorly-optimized query isn't just performance - it's the difference between a scalable application and one that breaks under load.
+The difference between a well-optimized and a poorly optimized query affects more than performance. It determines whether an application scales or fails under load.

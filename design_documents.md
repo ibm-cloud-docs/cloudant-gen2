@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-11-25"
+lastupdated: "2026-12-01"
 
 keywords: create design document, update design document, copy design document, filter functions, update validators, partitioned index, global index
 
@@ -12,12 +12,14 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# How design documents work
+# Design documents in {{site.data.keyword.cloudant_short_notm}}: views and indexes
 {: #design-documents}
+
+Learn how design documents work in {{site.data.keyword.cloudant_short_notm}}. Create, copy, and delete them, and use them to define views, indexes, filter functions, and validators.
+{: shortdesc}
 
 {{site.data.keyword.cloudantfull}} reads specific fields and values of design documents as functions.
 Design documents are used to [build indexes](#indexes-design-docs) and [validate updates](#update-validators).
-{: shortdesc}
 
 Each design document defines either *partitioned* or *global* indexes,
 which are controlled by the `options.partitioned` field. A *partitioned* index allows only queries over a single data partition in a partitioned database. A *global* index allows querying over all data within a database, at a cost of latency and throughput over a partitioned index.
@@ -111,7 +113,7 @@ Validate_doc_update (optional, disallowed when `partitioned` is `true`)
 :  Update validation function.
 
 ### The `options.partitioned` field
-{: #the-options.partitioned-field}
+{: #the-options-partitioned-field}
 
 This field sets whether the created index is a partitioned or global index.
 
@@ -1293,7 +1295,7 @@ Update validators require four arguments:
 |----------|--------|
 | `newDoc`  | The version of the document passed in the request. |
 | `oldDoc`  | The version of the document currently in the database, or `null` if none exists. |
-| `secObj`  | The [security object](/docs/apis/cloudant/cloudant-gen2#getsecurity){: external} for the database. |
+| `secObj`  | The security object  for the database. |
 | `userCtx` | Context regarding the currently authenticated user, such as `name` and `roles`. |
 {: caption="Arguments for the update validator" caption-side="top"}
 

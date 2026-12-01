@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-04-23"
+lastupdated: "2026-12-01"
 
 keywords: cloudant query, create index, json index type, text index type, partial index
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Partial indexes
+# Creating partial indexes for {{site.data.keyword.cloudant_short_notm}} Query
 {: #partial-indexes}
 
-Use partial indexes to create indexes using a subset of the documents of the database. This is a powerful optimisation technique when used correctly: it reduces the overall size of an index, making queries faster and reducing data storage costs.
+Create partial indexes in {{site.data.keyword.cloudant_short_notm}} Query to index only a subset of documents. Reduce index size, speed up queries, and lower storage costs.
 {: shortdesc}
+
+Use partial indexes to create indexes using a subset of the documents of the database. This is a powerful optimisation technique when used correctly: it reduces the overall size of an index, making queries faster and reducing data storage costs.
 
 ## Creating a partial index
 {: #creating-a-partial-index}

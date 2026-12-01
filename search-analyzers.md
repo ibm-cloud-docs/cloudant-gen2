@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-06-01"
+lastupdated: "2026-12-01"
 
 keywords: search analyzers, keyword analyzer, simple analyzer, white space analyzer, classic analyzer, english analyzer, simple_asciifolding analyzer, normalize, store option, include_docs option, pick best analyzer
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Search analyzers
+# Choosing an analyzer for an {{site.data.keyword.cloudant_short_notm}} Search index
 {: #search-analyzers}
 
-{{site.data.keyword.cloudantfull}} Search is the free-text search technology that is built into the {{site.data.keyword.cloudant_short_notm}} database that is powered by [Apache Lucene](https://lucene.apache.org/){: external}.
+Choose the right analyzer for an {{site.data.keyword.cloudant_short_notm}} Search index. Learn how analyzers tokenize and stem text, how to test an analyzer, and which one to pick.
 {: shortdesc}
+
+{{site.data.keyword.cloudantfull}} Search is the free-text search technology that is built into the {{site.data.keyword.cloudant_short_notm}} database that is powered by [Apache Lucene](https://lucene.apache.org/){: external}.
 
 When you create an {{site.data.keyword.cloudant_short_notm}} Search index, you must consider which fields from your documents need to be indexed, and how they are to be indexed.
 

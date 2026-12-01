@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2019, 2023, 2026
-lastupdated: "2026-06-09"
+  years: 2019, 2026
+lastupdated: "2026-12-01"
 
 keywords: endpoints, service credentials, authentication, ibm cloudant dashboard, curl, client libraries, IP allowlisting
 
@@ -12,16 +12,18 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Connecting
+# Connecting to {{site.data.keyword.cloudant_short_notm}}: endpoints and credentials
 {: #connecting}
+
+Connect to {{site.data.keyword.cloudant_short_notm}} by using HTTPS endpoints, service credentials, IAM authentication, the Dashboard, curl, or client libraries for your applications.
+{: shortdesc}
 
 {{site.data.keyword.cloudantfull}} is accessed through an HTTP API. You can see the different parts that you use to connect to {{site.data.keyword.cloudant_short_notm}} in the following list:
 - Endpoints
 - Service keys
 - Authentication
 - Accessing the {{site.data.keyword.cloudant_short_notm}} Dashboard
-- Programmatically accessing {{site.data.keyword.cloudant_short_notm}} by using [curl](https://curl.haxx.se/){: external} or client libraries
-{: shortdesc}
+- Programmatically accessing {{site.data.keyword.cloudant_short_notm}} by using [curl](https://curl.se/){: external} or client libraries
 
 ## Endpoints
 {: #endpoints}

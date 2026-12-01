@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2015, 2022
-lastupdated: "2022-08-04"
+  years: 2015, 2026
+lastupdated: "2026-12-01"
 
 keywords: read document, query parameters, read many documents
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Reading a document
+# Reading a document in {{site.data.keyword.cloudant_short_notm}} by using the API
 {: #read-a-document}
+
+Read a document from {{site.data.keyword.cloudant_short_notm}} by sending a GET request. Review the query parameters, how to read many documents at once, and the request examples.
+{: shortdesc}
 
 The steps shown here demonstrate how to read a document:
 

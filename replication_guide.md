@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-11-25"
+lastupdated: "2026-12-01"
 
 keywords: replication, configuring replication, _replicator database, start replicating with dashboard, run replication across different accounts, run replication on source or destination, checkpoints, permissions, two-way replication, continuous replication, filtered replication, selector, monitoring replication, replication scheduler, replication states, tuning replication speed, throttling replication, bulk get
 
@@ -12,12 +12,14 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# What is replication?
+# Replicating data between {{site.data.keyword.cloudant_short_notm}} databases
 {: #replication-guide}
+
+Replicate data between {{site.data.keyword.cloudant_short_notm}} databases in the same instance, across instances, or across regions. Configure, start, stop, and filter replications.
+{: shortdesc}
 
 Replication is the act of copying data from one database to another in the same {{site.data.keyword.cloudantfull}} instance,
 across instances or across regions.
-{: shortdesc}
 
 Replication can be used for:
 

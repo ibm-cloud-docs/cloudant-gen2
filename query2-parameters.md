@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-06-01"
+lastupdated: "2026-12-01"
 
 keywords: query, json index type, text index type, query parameters
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Query parameters
+# {{site.data.keyword.cloudant_short_notm}} Query parameters: fields, sort, and pagination
 {: #ibm-cloudant-query-parameters}
 
-Query parameters change the output of {{site.data.keyword.cloudant_short_notm}} Query requests, altering the sort order, fields returned or paginating responses. Parameters are supplied in the query, alongside the `selector` field.
+Use {{site.data.keyword.cloudant_short_notm}} Query parameters to choose the fields that are returned, sort results, paginate responses, and hint at or force use of an index.
 {: shortdesc}
+
+Query parameters change the output of {{site.data.keyword.cloudant_short_notm}} Query requests, altering the sort order, fields returned or paginating responses. Parameters are supplied in the query, alongside the `selector` field.
 
 ## Overview of parameters
 {: #overview-of-parameters}
@@ -137,7 +139,7 @@ it may be necessary for a field type to be specified. For example:
 
 A text index of all fields
 in all documents is created when you use the syntax:
-[`"index": {}`](/docs/cloudant-gen2?topic=cloudant-gen2-query#the-index-field).
+[`"index": {}`](/docs/cloudant-gen2?topic=cloudant-gen2-text-indexes#the-index-field).
 {: tip}
 
 The sorting order is undefined when fields contain different data types. This characteristic is an important difference between text and view indexes. Sorting behavior for fields with different data types might change in future versions.

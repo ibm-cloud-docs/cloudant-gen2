@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-06-04"
+lastupdated: "2026-12-01"
 
 keywords: feature comparison, function comparison
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Comparing Apache CouchDB and {{site.data.keyword.cloudant_short_notm}}
+# Comparing Apache CouchDB and {{site.data.keyword.cloudant_short_notm}} managed service
 {: #couchdb-and-cloudant}
 
-The differences between the fully managed cloud service {{site.data.keyword.cloudantfull}} and self-managed open source Apache CouchDB still exist and are discussed here.
+Compare the fully managed {{site.data.keyword.cloudant_short_notm}} service with self-managed Apache CouchDB, including API compatibility and where the two products differ.
 {: shortdesc}
+
+The differences between the fully managed cloud service {{site.data.keyword.cloudantfull}} and self-managed open source Apache CouchDB still exist and are discussed here.
 
 The foundation of the {{site.data.keyword.cloudant_short_notm}} managed database service is the Apache CouchDB database. {{site.data.keyword.IBM_notm}} is active in the Apache CouchDB committee, employs members of the PMC, and commits most of its feature, functions, and enhancements back to the open source project. Over the last few years, {{site.data.keyword.IBM_notm}} made significant effort to align the core feature set of {{site.data.keyword.cloudant_short_notm}} and CouchDB. The {{site.data.keyword.cloudant_short_notm}} team contributed key features like {{site.data.keyword.cloudant_short_notm}} Query and Mango query language, full-text search, and partition queries to CouchDB. 
 

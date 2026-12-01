@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2015, 2023
-lastupdated: "2023-04-03"
+  years: 2015, 2026
+lastupdated: "2026-12-01"
 
 keywords: create database, database topology, multiple queries, work with databases, partition database, delete database, back up data, create database applications
 
@@ -12,12 +12,14 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Database overview
+# Databases in {{site.data.keyword.cloudant_short_notm}}: overview of types and documents
 {: #databases}
+
+Learn how {{site.data.keyword.cloudant_short_notm}} databases store JSON documents, and compare partitioned and non-partitioned databases to decide which type suits your application.
+{: shortdesc}
 
 {{site.data.keyword.cloudantfull}} databases contain JSON objects.
 These JSON objects are called [documents](/docs/cloudant-gen2?topic=cloudant-gen2-documents#documents).
-{: shortdesc}
 
 All documents must be contained in a database. For more information, see [partitioned databases](#partitioned-databases-database).
 

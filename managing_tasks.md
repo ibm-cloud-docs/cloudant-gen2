@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: curl and jq basics, monitor view builds and search indexes, estimate time to complete task, monitor replication, troubleshooting
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Managing tasks
+# Managing and monitoring long-running tasks in {{site.data.keyword.cloudant_short_notm}}
 {: #managing-tasks}
 
-Creating new indexes over lots of data or replicating a large database can take quite a while.
+Monitor view builds, search index builds, and replications in {{site.data.keyword.cloudant_short_notm}}. Estimate completion time, use curl and jq, and troubleshoot tasks that stall.
 {: shortdesc}
+
+Creating new indexes over lots of data or replicating a large database can take quite a while.
 
 How can you determine whether your tasks are progressing
 or completed?

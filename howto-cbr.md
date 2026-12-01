@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years:  2026
-lastupdated: "2026-09-17"
+  years:  2026, 2026
+lastupdated: "2026-12-01"
 
 keywords: restricting access to cloudant databases, cloudant cbr
 
@@ -12,25 +12,27 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Context-based restrictions
+# Restricting access to {{site.data.keyword.cloudant_short_notm}} with context-based rules
 {: #cbr}
 
-Context-based restrictions give account owners and administrators the ability to define and enforce access restrictions for {{site.data.keyword.cloud}} resources based on the context of access requests. Access to {{site.data.keyword.cloudant_short_notm}} resources can be controlled with context-based restrictions and Identity and Access Management (IAM) policies.
+Restrict access to {{site.data.keyword.cloudant_short_notm}} with context-based restrictions. Learn how the integration works, and how to create network zones and rules.
 {: shortdesc}
+
+Context-based restrictions give account owners and administrators the ability to define and enforce access restrictions for {{site.data.keyword.cloud}} resources based on the context of access requests. Access to {{site.data.keyword.cloudant_short_notm}} resources can be controlled with context-based restrictions and Identity and Access Management (IAM) policies.
 
 This document outlines the process for using context-based restrictions to protect your {{site.data.keyword.cloudant_short_notm}} resources. Use this document to prepare your resources for context-based restrictions.
 
 Context-based restrictions are supported only on {{site.data.keyword.cloudant_short_notm}} Gen2 instances.
 {: note}
 
-These restrictions work with traditional IAM policies, which are based on identity, to provide an extra layer of protection. Unlike IAM policies, context-based restrictions don't assign access. Context-based restrictions check that an access request comes from an allowed context that you configure. Since both IAM access and context-based restrictions enforce access, context-based restrictions offer protection even in the face of compromised or mismanaged credentials. For more information, see [What are context-based restrictions](/docs/account?topic=account-context-restrictions-whatis).
+These restrictions work with traditional IAM policies, which are based on identity, to provide an extra layer of protection. Unlike IAM policies, context-based restrictions don't assign access. Context-based restrictions check that an access request comes from an allowed context that you configure. Since both IAM access and context-based restrictions enforce access, context-based restrictions offer protection even in the face of compromised or mismanaged credentials. For more information, see [What are context-based restrictions](/docs/iam?topic=iam-context-restrictions-whatis).
 
 A user must have the Administrator role on the {{site.data.keyword.cloudant_short_notm}} service to create, update, or delete rules. A user must also have either the Editor or Administrator role on the context-based restrictions service to create, update, or delete network zones. A user with the Viewer role on the context-based restrictions service can add network zones to a rule.
 {: note}
 
-Any {{site.data.keyword.cloudaccesstraillong_notm}} or audit log events generated come from the context-based restrictions service, not {{site.data.keyword.cloudant_short_notm}}. {{site.data.keyword.cloudant_short_notm}} supports audit events only for customer interactions with context-based restrictions-protected platform endpoint calls. For more information, see [Monitoring context-based restrictions](/docs/account?topic=account-cbr-monitor).
+Any {{site.data.keyword.cloudaccesstraillong_notm}} or audit log events generated come from the context-based restrictions service, not {{site.data.keyword.cloudant_short_notm}}. {{site.data.keyword.cloudant_short_notm}} supports audit events only for customer interactions with context-based restrictions-protected platform endpoint calls. For more information, see [Monitoring context-based restrictions](/docs/iam?topic=iam-cbr-monitor).
 
-To start protecting your {{site.data.keyword.cloudant_short_notm}} resources with context-based restrictions, see the tutorial for [Leveraging context-based restrictions to secure your resources](/docs/account?topic=account-context-restrictions-tutorial).
+To start protecting your {{site.data.keyword.cloudant_short_notm}} resources with context-based restrictions, see the tutorial for [Leveraging context-based restrictions to secure your resources](/docs/iam?topic=iam-context-restrictions-tutorial).
 
 ## How {{site.data.keyword.cloudant_short_notm}} integrates with context-based restrictions
 {: #cbr-overview}
@@ -86,7 +88,7 @@ Service references function only from {{site.data.keyword.keymanagementservicesh
 ### Create network zones in the CLI
 {: #network-zone-cli}
 
-To create network zones in the CLI, use the `cbr-zone-create` command to add resources to network zones. For more information, see the [context-based restrictions CLI reference](/docs/account?topic=account-cbr-plugin#cbr-zones-cli).
+To create network zones in the CLI, use the `cbr-zone-create` command to add resources to network zones. For more information, see the [context-based restrictions CLI reference](/docs/iam?topic=iam-cbr-plugin#cbr-zones-cli).
 
 Create a zone by using a command like:
 
@@ -217,7 +219,7 @@ To create a rule in the CLI, you need the appropriate {{site.data.keyword.clouda
 
 * `cloudantnosqldb`
 
-All the other parameters that follow are explained in the [CBR plugin reference guide](/docs/account?topic=account-cbr-plugin#cbr-rules-cli).
+All the other parameters that follow are explained in the [CBR plugin reference guide](/docs/iam?topic=iam-cbr-plugin#cbr-rules-cli).
 
 Example command for creating a CBR Rule:
 

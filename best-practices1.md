@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: api, http, database, partitioned query, eventual consistency, time box
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Data modeling
+# Data modeling best practices for {{site.data.keyword.cloudant_short_notm}} databases
 {: #data-modeling}
+
+Learn data modeling best practices for {{site.data.keyword.cloudant_short_notm}}, including how to group data that changes together, keep documents small, and avoid attachments.
+{: shortdesc}
 
 The Data modeling document is the first best practice document in the series. It shows you the following best practices:
 
@@ -22,7 +25,6 @@ The Data modeling document is the first best practice document in the series. It
 - What size documents you must use.
 - What to avoid.
 - How to configure your databases.
-{: shortdesc}
 
 For more information, see [Indexing and querying](/docs/cloudant-gen2?topic=cloudant-gen2-indexing-and-querying) or [{{site.data.keyword.cloudant_short_notm}} in practice](/docs/cloudant-gen2?topic=cloudant-gen2-cloudant-in-practice).
 

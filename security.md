@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-12-01"
 
 keywords: dbaas data protection, tier 1 physical platforms, secure access control, data loss, corruption, byok, encryption, protection
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Security
+# Securing your data in {{site.data.keyword.cloudant_short_notm}}: access and encryption
 {: #security}
+
+{{site.data.keyword.cloudant_short_notm}} protects your data with Tier-1 infrastructure, IAM access control, encryption, and BYOK. Learn how its security features guard against loss.
+{: shortdesc}
 
 Protecting application data for large-scale web and mobile apps can be complex,
 especially with distributed and NoSQL databases.
@@ -21,7 +24,6 @@ especially with distributed and NoSQL databases.
 Just as it reduces the effort of maintaining your databases
 to keep them running and growing nonstop,
 {{site.data.keyword.cloudantfull}} also ensures your data stays secure and protected.
-{: shortdesc}
 
 ## Tier one physical platforms
 {: #top-tier-physical-platforms}
@@ -55,7 +57,7 @@ including (but not limited to):
 | TLS | {{site.data.keyword.cloudant_short_notm}} requires the use of TLS 1.2+. {{site.data.keyword.cloudant_short_notm}} strongly recommends that you do not pin certificates in your application. Certificates renew regularly, at least annually, and intermediate and root certificates could change when they do. {{site.data.keyword.cloudant_short_notm}} does not send out notifications before certificate renewals. We recommend that you keep your certificate truststore up to date with the latest root certificates. {{site.data.keyword.cloudant_short_notm}} acquires its certificates from Let's Encrypt. You can find their root certificates on the [Let's Encrypt Chains Of Trust](https://letsencrypt.org/certificates/){: external} page. {{site.data.keyword.cloudant_short_notm}} sends a notification if we move to a different certificate authority. |
 | Public Endpoints | All {{site.data.keyword.cloudant_short_notm}} instances are provided with external endpoints that are publicly accessible. |
 | Private Endpoints | Using private endpoints allows customers to connect to an {{site.data.keyword.cloudant_short_notm}} instance through the internal {{site.data.keyword.cloud}} network to avoid upstream application traffic from going over the public network and incurring bandwidth charges. For more information, see [Service Endpoint documentation](/docs/account?topic=account-service-endpoints-overview){: external}, and also. |
-| CORS | Enable CORS support for specific domains by using the {{site.data.keyword.cloudant_short_notm}} Dashboard or API. For more information, see the [CORS API documentation](/docs/apis/cloudant/cloudant-gen2#getcorsinformation){: external}. |
+| CORS | Enable CORS support for specific domains by using the {{site.data.keyword.cloudant_short_notm}} Dashboard or API. For more information, see [Cross-origin resource sharing (CORS)](/docs/cloudant-gen2?topic=cloudant-gen2-cross-origin-resource-sharing). |
 {: caption="{{site.data.keyword.cloudant_short_notm}} security features" caption-side="top"}
 
 

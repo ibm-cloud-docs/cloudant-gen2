@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-08-18"
+lastupdated: "2026-12-01"
 
 keywords: principal, action, resource, timestamp, access audit logs, activity tracker
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Auditing events
+# {{site.data.keyword.cloudant_short_notm}} audit events: types and configuration
 {: #at_events}
 
-As a security officer, auditor, or manager, you can use the {{site.data.keyword.atracker_full}} service to track how users and applications interact with the {{site.data.keyword.cloudantfull}} service in {{site.data.keyword.cloud}}.
+Track how users and applications interact with {{site.data.keyword.cloudant_short_notm}} by using audit events. Review the event types, configure data events, and view the events list.
 {: shortdesc}
+
+As a security officer, auditor, or manager, you can use the {{site.data.keyword.atracker_full}} service to track how users and applications interact with the {{site.data.keyword.cloudantfull}} service in {{site.data.keyword.cloud}}.
 
 {{site.data.keyword.atracker_full_notm}} records user-initiated activities that change the state of a service in {{site.data.keyword.cloud_notm}}. You can use this service to investigate abnormal activity and critical actions and to comply with regulatory audit requirements. You can also be alerted about actions as they happen. The events that are collected comply with the Cloud Auditing Data Federation (CADF) standard. For more information, see the [Getting started tutorial for {{site.data.keyword.atracker_full_notm}}](/docs/cloud-logs?topic=cloud-logs-getting-started){: external}.
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: create database, database topology, multiple queries, work with databases, partition database, delete database, back up data, create database applications
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Deleting a database
+# Deleting a database in {{site.data.keyword.cloudant_short_notm}} by using the API
 {: #deleting-a-database}
+
+Delete a database and all of its contents in {{site.data.keyword.cloudant_short_notm}} by sending a DELETE request to the database URL. Review the request format and the examples.
+{: shortdesc}
 
 To delete a database and its contents,
 send a `DELETE` request to `https://$ACCOUNT.abc.cloudant.eu-de.dataservices.appdomain.cloud/$DATABASE`.

@@ -1,23 +1,25 @@
 ---
 
 copyright:
-  years: 2015, 2022
-lastupdated: "2022-06-22"
+  years: 2015, 2026
+lastupdated: "2026-12-01"
 
 keywords: numbers, strings, booleans, arrays, objects, JSON parser, JavaScript
 
-subcollection: Cloudant
+subcollection: cloudant-gen2
 
 ---
 
 {{site.data.keyword.attribute-definition-list}}
 
-# How JavaScript Object Notation (JSON) works
+# How JSON works with {{site.data.keyword.cloudant_short_notm}}: data types and syntax
 {: #how-json-works}
+
+Learn how {{site.data.keyword.cloudant_short_notm}} uses JSON for requests and responses, including numbers, strings, booleans, arrays, and objects, so that you format data correctly.
+{: shortdesc}
 
 Most requests and responses to and from {{site.data.keyword.cloudantfull}}
 use [JSON](https://en.wikipedia.org/wiki/JSON){: external} for formatting the content and structure of the data and responses.
-{: shortdesc}
 
 In {{site.data.keyword.cloudant_short_notm}} databases,
 the JSON object is used to represent various structures,

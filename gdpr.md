@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2018, 2023
-lastupdated: "2023-09-12"
+  years: 2018, 2026
+lastupdated: "2026-12-01"
 
 keywords: audit access ibm cloudant, supported classifications of personal data, personal data, sensitive personal data, restrictions on processing, encrypt data, data locations, service security, delete data
 
@@ -12,12 +12,14 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# General Data Protection Regulation (GDPR)
+# General Data Protection Regulation (GDPR) and {{site.data.keyword.cloudant_short_notm}}
 {: #general-data-protection-regulation-gdpr-}
+
+Learn how {{site.data.keyword.cloudant_short_notm}} supports GDPR requirements, including auditing access, personal data classifications, data locations, encryption, and data deletion.
+{: shortdesc}
 
 The GDPR seeks to create a harmonized data protection law framework across the EU. It aims to give citizens back the control of their personal data, while it imposes strict rules on
 the ones who host and "process" this data, anywhere in the world. The Regulation also introduces rules that relate to the free movement of personal data within and outside the EU.
-{: shortdesc}
 
 With the [General Data Protection Regulation](https://gdpr.eu/){: external},
 {{site.data.keyword.cloudantfull}} customers can rely on
@@ -46,7 +48,7 @@ for GDPR:
 
 **Sensitive Personal Data** is restricted to the following category:
 
-- Health data, extra conditions apply to be covered in the [{{site.data.keyword.cloudant_short_notm}} Dedicated Cluster Service Description](https://www-03.ibm.com/software/sla/sladb.nsf/pdf/6756-04/$file/i126-6756-04_05-2018_en_US.pdf){: external} and [{{site.data.keyword.cloud}} Additional Service Description](https://www-03.ibm.com/software/sla/sladb.nsf/sla/saas?OpenDocument){: external}.
+- Health data, extra conditions apply to be covered in the Dedicated Cluster Service Description and {{site.data.keyword.cloud}} Additional Service Description.
 
 If you store healthcare data, you *must* notify {{site.data.keyword.cloudant_short_notm}} before you write any data.
 
@@ -76,7 +78,7 @@ customer interactions with the {{site.data.keyword.cloudant_short_notm}} Dashboa
 ### Restriction of processing
 {: #restriction-of-processing}
 
-{{site.data.keyword.cloudant_short_notm}} sends dashboard interaction data to Segment. It's possible to ask {{site.data.keyword.cloudant_short_notm}} to restrict processing of customer PI in this way with an {{site.data.keyword.cloudant_short_notm}} support request through the [{{site.data.keyword.cloud_notm}} Support portal](https://www.ibm.com/cloud/support). Upon
+{{site.data.keyword.cloudant_short_notm}} sends dashboard interaction data to Segment. It's possible to ask {{site.data.keyword.cloudant_short_notm}} to restrict processing of customer PI in this way with an {{site.data.keyword.cloudant_short_notm}} support request through the [{{site.data.keyword.cloud_notm}} Support portal](https://www.ibm.com/products/cloud/support). Upon
 receipt of such a request, {{site.data.keyword.cloudant_short_notm}} deletes information that is associated
 with the customer as sent to Segment, and prevents further data from being sent. {{site.data.keyword.cloudant_short_notm}} needs to retain the
 ability to contact dedicated customers by email. {{site.data.keyword.cloudant_short_notm}} provides an interface for customers to keep this
@@ -153,7 +155,7 @@ on how you delete it:
 - If you make a `DELETE` call, the tombstone includes the `_id`, `_rev`, and `_deleted` fields.
 - If you delete by updating the document with a `_deleted: true` field and add a `PUT` or `POST` request to it, the tombstone includes what you set in the document body. This practice can be useful in some circumstances, for example, when recording why a document was deleted in its tombstone.
 
-For more information, see [Simple removal of "tombstone" documents](/docs/cloudant-gen2?topic=cloudant-gen2-documents#tombstone-documents){: external}.
+For more information, see [Simple removal of "tombstone" documents](/docs/cloudant-gen2?topic=cloudant-gen2-tombstone-docs).
 
 ### When is a deleted document removed?
 {: #when-is-a-deleted-document-removed-}
@@ -187,7 +189,7 @@ Tombstones are completely removed shortly after 90 days from the document's dele
 
 If a document needs removal through a *right to be forgotten* request, follow these steps:
 
-1. File a request with the [{{site.data.keyword.IBM_notm}} DPO](https://w3-03.ibm.com/ibm/privacy/index.html){: external} to request purging of specific document `_id` values along with the reason.
+1. File a request with the [{{site.data.keyword.IBM_notm}} DPO](https://www.ibm.com/us-en/privacy/additional-data-subjects-rights){: external} to request purging of specific document `_id` values along with the reason.
 1. On receipt of a formal request by the {{site.data.keyword.IBM_notm}} DPO, {{site.data.keyword.cloudant_short_notm}} operations verifies the request to confirm the `id` contains PI. {{site.data.keyword.cloudant_short_notm}} doesn't purge data that doesn't have PI in the `_id`.
 1. {{site.data.keyword.cloudant_short_notm}} triggers the purging action to permanently remove the requested data.
 
@@ -214,4 +216,4 @@ file system. The {{site.data.keyword.cloudant_short_notm}} team *does not* make 
 database are removed from your system. For more information, see
 [{{site.data.keyword.cloudant_short_notm}} backup and recovery](/docs/cloudant-gen2?topic=cloudant-gen2-ibm-cloudant-backup-and-recovery#ibm-cloudant-backup-and-recovery){: external}.
 
-If you need more help, go to the [{{site.data.keyword.cloud_notm}} Support portal](https://www.ibm.com/cloud/support).
+If you need more help, go to the [{{site.data.keyword.cloud_notm}} Support portal](https://www.ibm.com/products/cloud/support).

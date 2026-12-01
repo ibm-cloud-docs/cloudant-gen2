@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-09-03"
+lastupdated: "2026-12-01"
 
 keywords: create document, update document, read document, bulk operations, tombstone documents
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Deleting a document
+# Deleting a document in {{site.data.keyword.cloudant_short_notm}} by using the API
 {: #delete-a-doc}
+
+Delete a document in {{site.data.keyword.cloudant_short_notm}} by sending a DELETE request with the latest revision. Learn how tombstones work and how to avoid 409 conflict errors.
+{: shortdesc}
 
 The steps shown here demonstrate how to delete a document.
 

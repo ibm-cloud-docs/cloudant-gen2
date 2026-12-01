@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-09-30"
+lastupdated: "2026-12-01"
 
 keywords: dbaas data protection, top-tier physical platforms, secure access control, data loss, corruption, byok, encryption
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Securing your data in {{site.data.keyword.cloudant_short_notm}}
+# Securing your data in {{site.data.keyword.cloudant_short_notm}}: protection and deletion
 {: #securing-your-data-in-cloudant}
+
+Learn how {{site.data.keyword.cloudant_short_notm}} protects your data with Tier-1 platforms, secure access control, and protection against data loss, and how you can delete your data.
+{: shortdesc}
 
 ## {{site.data.keyword.cloudant_short_notm}} DBaaS data protection and security
 {: #ibm-cloudant-dbaas-data-protection-and-security-sd}
@@ -24,7 +27,6 @@ especially with distributed and NoSQL databases.
 Just as it reduces the effort of maintaining your databases
 to keep them running and growing nonstop,
 {{site.data.keyword.cloudantfull}} also ensures that your data stays secure and protected.
-{: shortdesc}
 
 ## Tier one physical platforms
 {: #top-tier-physical-platforms-sd}

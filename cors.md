@@ -1,25 +1,27 @@
 ---
 
 copyright:
-  years: 2015, 2022, 2026
-lastupdated: "2026-07-23"
+  years: 2015, 2026
+lastupdated: "2026-12-01"
 
 keywords: cross-domain, security, configuration endpoints, json format, dashboard, set CORS configuration, read CORS configuration, IBM Cloudant Dashboard, same origin security policy
 
-subcollection: Cloudant
+subcollection: cloudant-gen2
 
 ---
 
 {{site.data.keyword.attribute-definition-list}}
 
-# How Cross-origin resource sharing (CORS) works
+# Cross-origin resource sharing (CORS) in {{site.data.keyword.cloudant_short_notm}}
 {: #cross-origin-resource-sharing}
+
+Learn how cross-origin resource sharing (CORS) lets browser JavaScript request {{site.data.keyword.cloudant_short_notm}} data. Review browser support, security, and CORS configuration.
+{: shortdesc}
 
 [CORS](https://www.w3.org/wiki/CORS){: external} is a mechanism that allows resources
 such as JSON documents in an {{site.data.keyword.cloudantfull}} database to be requested
 from JavaScript running in a browser - specifically when host website and the  {{site.data.keyword.cloudant_short_notm}}
 database are served on different domains.
-{: shortdesc}
 
 These "cross-domain" requests would normally be forbidden by web browsers. The requests use the [same origin security policy](https://en.wikipedia.org/wiki/Same-origin_policy){: external}.
 

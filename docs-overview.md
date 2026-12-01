@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-12-01"
 
 keywords: create document, update document, read document, bulk operations, tombstone documents
 
@@ -12,14 +12,16 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Overview
+# Documents in {{site.data.keyword.cloudant_short_notm}}: fields, IDs, and size limits
 {: #documents}
+
+Learn how {{site.data.keyword.cloudant_short_notm}} stores JSON documents, including required fields, document IDs, field name restrictions, quorum, time to live, and size limits.
+{: shortdesc}
 
 Documents are
 [JSON objects](https://en.wikipedia.org/wiki/JSON#Data_types.2C_syntax_and_example){: external}.
 Documents are also containers for your data,
 and are the basis of the {{site.data.keyword.cloudantfull}} database.
-{: shortdesc}
 
 If you're using an {{site.data.keyword.cloudant_short_notm}} service on {{site.data.keyword.cloud}}, documents are limited to a maximum size of 1 MB. Exceeding this limit causes a [`413` error](/docs/apis/cloudant/cloudant-gen2#error-handling){: external}.
 {: tip}

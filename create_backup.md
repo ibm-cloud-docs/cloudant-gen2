@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-06-24"
+lastupdated: "2026-12-01"
 
 keywords: create database, create documents, set environment variable, back up database, create log file, restore backup from log file
 
@@ -17,17 +17,19 @@ completion-time: 20m
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Creating a backup
+# Backing up and restoring {{site.data.keyword.cloudant_short_notm}} with CouchBackup
 {: #creating-a-backup}
 {: toc-content-type="tutorial"}
 {: toc-services="Cloudant"}
 {: toc-completion-time="20m"}
 
+Use CouchBackup to back up and restore an {{site.data.keyword.cloudant_short_notm}} database. Install the tool, set environment variables, create a backup and log file, and restore.
+{: shortdesc}
+
 This tutorial demonstrates how to use the
 [CouchBackup](https://www.npmjs.com/package/@cloudant/couchbackup){: external} utility to back up and restore a {{site.data.keyword.cloudantfull}} database. CouchBackup backs up
 the database to a file. If the database fails, you can use the backup file to
 restore the information to an new, empty database.
-{: shortdesc}
 
 This tutorial assumes you have a pre-existing database called `mydb` which is to be backed-up.
 

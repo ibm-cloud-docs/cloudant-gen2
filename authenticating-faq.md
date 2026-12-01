@@ -1,7 +1,7 @@
 ---
 copyright:
-  years: 2020
-lastupdated: "2026-08-24"
+  years: 2020, 2026
+lastupdated: "2026-12-01"
 
 keywords: legacy, iam access controls, use only iam mode, generate service credentials, iam mode
 
@@ -11,13 +11,15 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Authenticating with {{site.data.keyword.cloudant_short_notm}} FAQ
+# Authenticating with {{site.data.keyword.cloudant_short_notm}}: IAM and legacy access FAQ
 {: #faq-authenticating-cloudant}
 {: faq}
 {: support}
 
-{{site.data.keyword.cloud}} Identity and Access Management (IAM) combines managing user identities, services, and access control into one approach. {{site.data.keyword.cloudantfull}} integrates with {{site.data.keyword.cloud_notm}} Identity and Access Management.
+Get answers about IAM and legacy access control for {{site.data.keyword.cloudant_short_notm}}, including IAM advantages, creating instances, generating credentials, and rotating them.
 {: shortdesc}
+
+{{site.data.keyword.cloud}} Identity and Access Management (IAM) combines managing user identities, services, and access control into one approach. {{site.data.keyword.cloudantfull}} integrates with {{site.data.keyword.cloud_notm}} Identity and Access Management.
 
 
 
@@ -29,8 +31,6 @@ IAM has the following benefits:
 
 - Managing access to {{site.data.keyword.cloudant_short_notm}} with the standard tooling of {{site.data.keyword.cloud_notm}}.
 - Using credentials that you can easily revoke and rotate when you use {{site.data.keyword.cloud_notm}} IAM.
-
-For more information about the advantages and disadvantages between these modes, see [Advantages and disadvantages of the two access control mechanisms](/docs/cloudant-gen2?topic=cloudant-gen2-managing-access-for-cloudant#advantages-and-disadvantages-of-the-two-access-control-mechanisms-ai).
 
 ## How can I create an instance by using the command line?
 {: #create-iam-command-line}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: create index, search index partitioning, index functions, guard clauses, language-specific analyzers, per-field analyzers, stop words, queries, query syntax, faceting, geographical searches, search terms, search index metadata
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Using {{site.data.keyword.cloudant_short_notm}} Search
+# Using {{site.data.keyword.cloudant_short_notm}} Search: full-text and geospatial queries
 {: #cloudant-search}
 
-{{site.data.keyword.cloudantfull}} Search allows language-aware free-text, multi-field and simple geospatial queries backed by [Apache Lucene](https://lucene.apache.org/), an open-source search engine.
+Use {{site.data.keyword.cloudant_short_notm}} Search for free-text, multi-field, and geospatial queries. Learn when to use it, how to build an index, and about analyzers.
 {: shortdesc}
+
+{{site.data.keyword.cloudantfull}} Search allows language-aware free-text, multi-field and simple geospatial queries backed by [Apache Lucene](https://lucene.apache.org/), an open-source search engine.
 
 {{site.data.keyword.cloudant_short_notm}} Search is used to create flexible queries using one, many or all of the indexed fields using the [Apache Lucene query syntax](https://lucene.apache.org/core/4_6_1/queryparser/org/apache/lucene/queryparser/classic/package-summary.html#Overview).
 

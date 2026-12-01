@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2023
-lastupdated: "2023-04-04"
+  years: 2023, 2026
+lastupdated: "2026-12-01"
 
 keywords: support, get help, create support case
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Getting help and support for {{site.data.keyword.cloudant_short_notm}}
+# Getting help and support for {{site.data.keyword.cloudant_short_notm}} issues
 {: #help-and-support}
 
-If you experience an issue or have questions when you use {{site.data.keyword.cloudantfull}}, you can use the following resources before you open a support case.
+Find resources to troubleshoot {{site.data.keyword.cloudant_short_notm}} issues before you contact IBM, and learn which case details to provide when you open a support case.
 {: shortdesc}
+
+If you experience an issue or have questions when you use {{site.data.keyword.cloudantfull}}, you can use the following resources before you open a support case.
 
 * Review the [FAQs](/docs/cloudant-gen2?topic=cloudant-gen2-faq-authenticating-cloudant) in the product documentation.
 * Click [Learning Center](/docs/cloudant-gen2?topic=cloudant-gen2-learning-center) to find helpful videos on {{site.data.keyword.cloudant_short_notm}} features. The videos build on each other to guide you through the steps that are needed to complete various tasks. For example, the videos show how to add your first document to query a database and how to understand {{site.data.keyword.cloudant_short_notm}}'s organization.

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: create index, query, json index type, text index type, query parameters, partial index, implicit operators, explicit operators, combination operators, condition operators, selector expressions, sort, filter,  pagination, partitioned field, index field, default_field field, fields array, index_array_lengths field, list indexes, delete index, selector syntax
 
@@ -12,14 +12,16 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Working with {{site.data.keyword.cloudant_short_notm}} Query
+# Working with {{site.data.keyword.cloudant_short_notm}} Query: selectors and indexes
 {: #query}
+
+Use {{site.data.keyword.cloudant_short_notm}} Query to fetch documents that match a JSON selector. Learn how it works, when to use it, when to avoid it, and how pagination works.
+{: shortdesc}
 
 ## Overview
 {: #query-overview}
 
 {{site.data.keyword.cloudant_short_notm}} Query is a flexible query language that allows fetching documents from a database that match a "selector" -- a JSON object that defines the search criteria.
-{: shortdesc}
 
 ## How {{site.data.keyword.cloudant_short_notm}} Query works
 {: #query-how-it-works}

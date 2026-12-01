@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-11-25"
+lastupdated: "2026-12-01"
 
 keywords: cloudant gen 2 overview
 
@@ -11,10 +11,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Overview of Gen 1 (Classic) and Gen 2 (VPC)
+# Overview of Gen 1 (Classic) and Gen 2 (VPC) {{site.data.keyword.cloudant_short_notm}}
 {: #overview-gen1-gen2}
 
 [Gen 2]{: tag-purple}
+
+Compare {{site.data.keyword.cloudant_short_notm}} Gen 1 (Classic) and Gen 2 (VPC), including the feature, performance, access, compliance, and security differences between generations.
+{: shortdesc}
 
 This page outlines the key differences between {{site.data.keyword.cloudant_short_notm}} built on IBM’s Classic platform (Gen 1) and the latest VPC based platform (Gen 2).
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-06-22"
+lastupdated: "2026-12-01"
 
 keywords: active tasks, compaction tasks, replication tasks, indexing tasks, specific response fields, retrieve active tasks
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Active tasks
+# Monitoring active tasks in {{site.data.keyword.cloudant_short_notm}} with _active_tasks
 {: #active-tasks}
 
-The `/_active_tasks` endpoint provides a list of the tasks that are running on the server, which is helpful for monitoring the performance of your system.
+Use the _active_tasks endpoint to list the tasks that are running on your {{site.data.keyword.cloudant_short_notm}} server, and to monitor the progress and status of each task.
 {: shortdesc}
+
+The `/_active_tasks` endpoint provides a list of the tasks that are running on the server, which is helpful for monitoring the performance of your system.
 
 You can retrieve a list of active tasks, including compaction, replication, and indexing tasks. For more examples on using the `/_active_tasks` endpoint,
 see the [Managing tasks](/docs/cloudant-gen2?topic=cloudant-gen2-managing-tasks#managing-tasks) guide.

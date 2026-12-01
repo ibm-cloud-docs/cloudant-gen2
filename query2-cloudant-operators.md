@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-12-01"
 
 keywords: implicit operators, explicit operators, combination operators, condition operators, selector expressions, sort, filter, pagination
 
@@ -12,11 +12,13 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Query operators
+# {{site.data.keyword.cloudant_short_notm}} Query operators reference for selectors
 {: #operators}
 
-Operators are identified by the use of a dollar sign (`$`) prefix in the name field.
+Reference for {{site.data.keyword.cloudant_short_notm}} Query operators, including combination operators such as $and and $or, and condition operators such as $eq, $gt, and $in.
 {: shortdesc}
+
+Operators are identified by the use of a dollar sign (`$`) prefix in the name field.
 
 The selector syntax has two core types of operators:
 

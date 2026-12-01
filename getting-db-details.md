@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-01"
 
 keywords: create database, database topology, multiple queries, work with databases, partition database, delete database, back up data, create database applications
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Getting database details
+# Getting database details in {{site.data.keyword.cloudant_short_notm}} by using the API
 {: #getting-database-details}
+
+Get details about an {{site.data.keyword.cloudant_short_notm}} database, such as the document count, by sending a GET request to the database URL. Review the response and examples.
+{: shortdesc}
 
 Sending a `GET` request to `https://$ACCOUNT.abc.cloudant.eu-de.dataservices.appdomain.cloud/$DATABASE`
 returns details about the database,

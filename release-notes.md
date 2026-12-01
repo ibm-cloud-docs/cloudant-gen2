@@ -1,12 +1,12 @@
 ---
 
 copyright:
-  years: 2026
-lastupdated: "2026-11-25"
+  years: 2026, 2026
+lastupdated: "2026-12-01"
 
 keywords:
 
-subcollection: cloudant-gen2-gen2
+subcollection: cloudant-gen2
 
 content-type: release-note
 
@@ -18,11 +18,13 @@ content-type: release-note
 
 
 
-# Release notes for {{site.data.keyword.cloudant_short_notm}} Gen2
+# Release notes for {{site.data.keyword.cloudant_short_notm}} Gen 2 service updates
 {: #cloudant-gen2-relnotes}
 
-Use these release notes to learn about the latest updates to {{site.data.keyword.cloudant_short_notm}} Gen2 that are grouped by date. Release notes are available for a minimum of three years.
+Read the release notes for {{site.data.keyword.cloudant_short_notm}} Gen 2 to learn about the latest features, changes, and fixes, grouped by date and kept for at least three years.
 {: shortdesc}
+
+Use these release notes to learn about the latest updates to {{site.data.keyword.cloudant_short_notm}} Gen2 that are grouped by date. Release notes are available for a minimum of three years.
 
 ## October 2026
 {: #cloudant-oct26}
@@ -44,7 +46,7 @@ Customers can provision the Isolated-Gen2 plan instances by selecting provisione
 {: release-note}
 
 {{site.data.keyword.cloudant_short_notm}} Gen 2 is now available in all VPC multizone regions.
-:  You can now deploy {{site.data.keyword.cloudant_short_notm}} Gen 2 in all supported {{site.data.keyword.cloud}} VPC multizone regions (MZRs). This release adds support for Toronto (ca-tor), Tokyo (jp-tok), Osaka (jp-osa), Mumbai (in-mum) and Sao Paulo (br-sao). For more information, see [Overview of Gen 1 and Gen 2](docs/cloudant-gen2?topic=cloudant-gen2-overview-gen1-gen2).
+:  You can now deploy {{site.data.keyword.cloudant_short_notm}} Gen 2 in all supported {{site.data.keyword.cloud}} VPC multizone regions (MZRs). This release adds support for Toronto (ca-tor), Tokyo (jp-tok), Osaka (jp-osa), Mumbai (in-mum) and Sao Paulo (br-sao). For more information, see [Overview of Gen 1 and Gen 2](/docs/cloudant-gen2?topic=cloudant-gen2-overview-gen1-gen2).
 
 ### 16 September 2026
 {: #cloudant-16sep2026}

@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2015, 2023, 2026
-lastupdated: "2026-11-25"
+  years: 2015, 2026
+lastupdated: "2026-12-01"
 
 keywords: dashboard, example, create a database, populate database, queries, retrieve data, api endpoint, close connection, create database, retrieve data, query data, create query, monitor active tasks, replicate database, add documents
 
@@ -17,14 +17,16 @@ completion-time: 20m
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Using the {{site.data.keyword.cloudant_short_notm}} Dashboard
+# Using the {{site.data.keyword.cloudant_short_notm}} Dashboard to manage databases
 {: #navigate-the-dashboard}
 {: toc-content-type="tutorial"}
 {: toc-services="Cloudant"}
 {: toc-completion-time="20m"}
 
-By using the {{site.data.keyword.cloudantfull}} Dashboard, you create an {{site.data.keyword.cloudant_short_notm}} database, populate the database with data, and retrieve data by using queries or API endpoints. For more information about API endpoints, see the [API and SDK reference](/docs/apis/cloudant/cloudant-gen2#intro){: external}.
+Use the {{site.data.keyword.cloudant_short_notm}} Dashboard to create a database, add documents, run queries, replicate a database, and monitor active tasks in a step-by-step tutorial.
 {: shortdesc}
+
+By using the {{site.data.keyword.cloudantfull}} Dashboard, you create an {{site.data.keyword.cloudant_short_notm}} database, populate the database with data, and retrieve data by using queries or API endpoints. For more information about API endpoints, see the [API and SDK reference](/docs/apis/cloudant/cloudant-gen2#intro){: external}.
 
 ## Objectives
 {: #objectives-navigate}

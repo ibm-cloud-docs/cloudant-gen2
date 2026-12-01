@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-06-01"
+lastupdated: "2026-12-01"
 
 keywords: selector expressions, sort, filter, pagination, partitioned field, index field, default_field field, fields array, index_array_lengths field, selector syntax
 
@@ -12,13 +12,15 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Query selector syntax
+# {{site.data.keyword.cloudant_short_notm}} Query selector syntax: fields and expressions
 {: #selector-syntax}
+
+Learn the {{site.data.keyword.cloudant_short_notm}} Query selector syntax, including basic selectors, multiple fields, subfields, complex expressions, and the $text operator.
+{: shortdesc}
 
 The {{site.data.keyword.cloudant_short_notm}} Query language is expressed as a JSON object that describes documents of interest.
 Within this structure,
 you can apply conditional logic by using specially named fields.
-{: shortdesc}
 
 The {{site.data.keyword.cloudant_short_notm}} Query language has some similarities with MongoDB query documents, but these similarities arise from a commonality of purpose and don't necessarily extend to equivalence of function or result.
 
@@ -68,7 +70,7 @@ Only the equality operators such as `$eq`,
 `$lt`,
 and `$lte` - but *not* `$ne` - can be used as the basis of a more complex query.
 For more information about creating complex selector expressions,
-see [Creating selector expressions](#creating-selector-expressions).
+see [Creating selector expressions](#building-complex-selector-expressions).
 
 ## Selector with two fields
 {: #selector-with-two-fields}
@@ -130,7 +132,6 @@ In general,
 whenever you have an operator that takes an argument,
 that argument can itself be another operator with arguments of its own.
 This expansion enables more complex selector expressions.
-{: shortdesc}
 
 Combination or array logical operators, such as `$regex`, can
 result in a full database scan when you use indexes of type JSON,
@@ -144,7 +145,7 @@ the [Perl Compatible Regular Expression (PCRE) library](https://en.wikipedia.org
 However, not all of the PCRE library is implemented.
 Additionally, some parts of the `$regex` operator go beyond what PCRE offers.
 For more information about what is implemented,
-see the [Erlang Regular Expression](https://www.erlang.org/doc/man/re.html){: external} information.
+see the [Erlang Regular Expression](https://www.erlang.org/doc/apps/stdlib/re.html){: external} information.
 
 ## Using the `$text` operator
 {: #using-the-text-operator}

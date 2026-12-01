@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-12-01"
 
 keywords: create, update, read, delete an attachment, inline, performance considerations, BLOB, attachments
 
@@ -12,13 +12,15 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# How to use attachments
+# Using attachments in {{site.data.keyword.cloudant_short_notm}} to store binary data
 {: #how-to-use-attachments}
+
+Store binary data in {{site.data.keyword.cloudant_short_notm}} by using attachments. Learn how to create, read, update, and delete attachments, and review performance considerations.
+{: shortdesc}
 
 Another way to store data is to use attachments.
 Attachments are Binary Large OBject ([BLOB](https://en.wikipedia.org/wiki/Binary_large_object){: external})
 files that are included within documents.
-{: shortdesc}
 
 It's a good idea to keep attachments small in size and number because attachments can impact performance.
 {: important}
@@ -40,7 +42,7 @@ For example,
 if you want to attach a `.jpg` image file to a document,
 you specify the attachment MIME type as `image/jpeg`.
 
-Attachments aren't permitted on documents in [`_replicator`](/docs/apis/cloudant/cloudant-gen2#postreplicate){: external} or [`_users`](/docs/apis/cloudant/cloudant-gen2#putsecurity){: external} databases.
+Attachments aren't permitted on documents in `_replicator` or `_users` databases.
 {: important}
 
 ## Create or update

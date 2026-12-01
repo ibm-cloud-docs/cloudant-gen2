@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-12-01"
 
 keywords: create document, examples of create document, create document with http
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Creating a document
+# Creating a document in {{site.data.keyword.cloudant_short_notm}} by using the API
 {: #create-document}
+
+Create a document in {{site.data.keyword.cloudant_short_notm}} by sending an HTTP request. Review the request format and examples that show how to store your JSON data in a database.
+{: shortdesc}
 
 The steps that are shown here demonstrate how to create a document.
 

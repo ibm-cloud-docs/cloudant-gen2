@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2022, 2026
-lastupdated: "2026-10-15"
+  years: 2020, 2026
+lastupdated: "2026-12-01"
 
 keywords: capacity settings, capacity limit, exceed limit, usage data, provisioned throughput capacity
 
@@ -12,17 +12,19 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Pricing FAQ
+# {{site.data.keyword.cloudant_short_notm}} pricing FAQ: capacity, usage, and billing
 {: #faq-pricing}
 {: faq}
 {: support}
 
-{{site.data.keyword.cloudant_short_notm}} pricing is based on the provisioned throughput capacity that you set for your instance and the amount of data storage you use.
+Get answers about {{site.data.keyword.cloudant_short_notm}} pricing, including how to change your provisioned throughput capacity, detect when you exceed it, and view your usage data.
 {: shortdesc}
+
+{{site.data.keyword.cloudant_short_notm}} pricing is based on the provisioned throughput capacity that you set for your instance and the amount of data storage you use.
 
 With {{site.data.keyword.cloudantfull}}, you can increase or decrease your provisioned throughput capacity as needed and pay pro-rated hourly. The provisioned throughput capacity is a reserved number of reads per second, writes per second, and global queries per second allocated to an instance. The throughput capacity setting is the maximum usage level for a given second.
 
-For more information, see [{{site.data.keyword.cloudant_short_notm}} Pricing](/docs/services/Cloudant?topic=Cloudant-usage-and-charges).
+For more information, see [{{site.data.keyword.cloudant_short_notm}} Pricing](/docs/cloudant-gen2?topic=cloudant-gen2-usage-and-charges).
 
 ## Can I change my capacity setting?
 {: #change-capacity}

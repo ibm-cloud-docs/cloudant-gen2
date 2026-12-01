@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2015, 2022
-lastupdated: "2023-04-21"
+  years: 2015, 2026
+lastupdated: "2026-12-01"
 
 keywords: principal, action, resource, timestamp, access audit logs
 
@@ -12,16 +12,18 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Audit logging
+# Audit logging for {{site.data.keyword.cloudant_short_notm}}: how to get audit logs
 {: #audit-logging}
 
-Audit logs are available for {{site.data.keyword.cloudantfull}}. You can find more details on how to obtain audit logs depending on whether you use {{site.data.keyword.cloudant_short_notm}} or outside {{site.data.keyword.cloud}}.
+Learn how to obtain audit logs for {{site.data.keyword.cloudant_short_notm}} on {{site.data.keyword.cloud_notm}} so that you can track activity on your instance and meet your auditing and compliance needs.
 {: shortdesc}
+
+Audit logs are available for {{site.data.keyword.cloudantfull}}. You can find more details on how to obtain audit logs depending on whether you use {{site.data.keyword.cloudant_short_notm}} or outside {{site.data.keyword.cloud}}.
 
 ## IBM Cloudant for IBM Cloud
 {: #audit-logs-ibm-cloud}
 
-Users of {{site.data.keyword.cloudant_short_notm}} can use {{site.data.keyword.atracker_full}} a platform service, to route auditing events in your account to destinations of your choice by configuring targets and routes that define where activity tracking events are sent. {{site.data.keyword.atracker_full_notm}} records user-initiated activities that change the state of a service in {{site.data.keyword.cloud_notm}}. You can use this service to investigate abnormal activity and critical actions and to comply with regulatory audit requirements. You can also be alerted about actions as they happen. The events that are collected comply with the {{site.data.keyword.cloud_notm}} Auditing Data Federation (CADF) standard. For more information, see [{{site.data.keyword.atracker_full_notm}} events](/docs/services/Cloudant?topic=Cloudant-at_events){: external}.
+Users of {{site.data.keyword.cloudant_short_notm}} can use {{site.data.keyword.atracker_full}} a platform service, to route auditing events in your account to destinations of your choice by configuring targets and routes that define where activity tracking events are sent. {{site.data.keyword.atracker_full_notm}} records user-initiated activities that change the state of a service in {{site.data.keyword.cloud_notm}}. You can use this service to investigate abnormal activity and critical actions and to comply with regulatory audit requirements. You can also be alerted about actions as they happen. The events that are collected comply with the {{site.data.keyword.cloud_notm}} Auditing Data Federation (CADF) standard. For more information, see [{{site.data.keyword.atracker_full_notm}} events](/docs/cloudant-gen2?topic=cloudant-gen2-at_events).
 
 ### How to access audit logs for your account
 {: #how-to-access-audit-logs-for-your-account}

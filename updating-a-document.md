@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-07-07"
+lastupdated: "2026-12-01"
 
 keywords: create document, update document, read document, bulk operations, tombstone documents
 
@@ -12,8 +12,11 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Updating a document
+# Updating a document in {{site.data.keyword.cloudant_short_notm}} by using the API
 {: #update-docs}
+
+Update a document in {{site.data.keyword.cloudant_short_notm}} by sending a PUT or POST request with the latest _rev value. Review the request format, responses, and examples.
+{: shortdesc}
 
 To update a document,
 send a `PUT` or `POST` request with the updated JSON content and the latest `_rev` value

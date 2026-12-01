@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-06-08"
+lastupdated: "2026-12-01"
 
 keywords: incident management, operations management, change management, security compliance, regulation compliance, disaster recovery, responsibilities
 
@@ -12,13 +12,15 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Understanding your responsibilities when you use {{site.data.keyword.cloudant_short_notm}}
+# Your responsibilities when you use {{site.data.keyword.cloudant_short_notm}}
 {: #cloudant-responsibilities}
 
-Learn about the management responsibilities, and terms and conditions, that you own when you use {{site.data.keyword.cloudantfull}}. For a high-level view of the service types in {{site.data.keyword.cloud}}, and the breakdown of responsibilities between the customer and {{site.data.keyword.IBM}} for each type, see [Shared responsibilities for using {{site.data.keyword.cloud_notm}} offerings](/docs/overview?topic=overview-shared-responsibilities).
+Understand your responsibilities and those of IBM when you use {{site.data.keyword.cloudant_short_notm}}, including incident, change, security, compliance, and disaster recovery tasks.
 {: shortdesc}
 
-Review the following sections to understand the specific responsibilities between you and {{site.data.keyword.IBM_notm}} when you use {{site.data.keyword.cloudant_short_notm}}. For the overall terms of use, see [{{site.data.keyword.cloud_notm}} Terms and Notices](/docs/overview/terms-of-use?topic=overview-terms).
+Learn about the management responsibilities, and terms and conditions, that you own when you use {{site.data.keyword.cloudantfull}}. For a high-level view of the service types in {{site.data.keyword.cloud}}, and the breakdown of responsibilities between the customer and {{site.data.keyword.IBM}} for each type, see [Shared responsibilities for using {{site.data.keyword.cloud_notm}} offerings](/docs/overview?topic=overview-shared-responsibilities).
+
+Review the following sections to understand the specific responsibilities between you and {{site.data.keyword.IBM_notm}} when you use {{site.data.keyword.cloudant_short_notm}}. For the overall terms of use, see [{{site.data.keyword.cloud_notm}} Terms and Notices](/docs/overview?topic=overview-terms).
 
 ## Incident and operations management
 {: #incident-and-ops}

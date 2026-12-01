@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-04-30"
+lastupdated: "2026-12-01"
 
 keywords: develop applications, supported library, mobile, java, node.js, python, swift, go
 
@@ -12,12 +12,14 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Client libraries
+# {{site.data.keyword.cloudant_short_notm}} client libraries for Java, Node.js, Python, Go
 {: #client-libraries}
+
+Develop applications for {{site.data.keyword.cloudant_short_notm}} by using the supported client libraries for Java, Node.js, Python, and Go, and review other useful tools.
+{: shortdesc}
 
 Client libraries are the tools that you use to develop your own applications
 to work with {{site.data.keyword.cloudantfull}} databases.
-{: shortdesc}
 
 The following client libraries are formally supported by {{site.data.keyword.cloudant_short_notm}}: Java&trade;, Node.js, Python, and Go.
 
@@ -85,7 +87,7 @@ For more information, see the [python.org](https://www.python.org/about/){: exte
 
 The {{site.data.keyword.cloudant_short_notm}} SDK for Go library is the official {{site.data.keyword.cloudant_short_notm}} library for Go.
 
-Install the [{{site.data.keyword.cloudant_short_notm}} SDK for Go](https://pkg.go.dev/mod/github.com/IBM/cloudant-go-sdk){: external} library by running the following command:
+Install the [{{site.data.keyword.cloudant_short_notm}} SDK for Go](https://pkg.go.dev/github.com/IBM/cloudant-go-sdk){: external} library by running the following command:
 
 ```sh
 go get -u github.com/IBM/cloudant-go-sdk/cloudantv1
@@ -119,7 +121,7 @@ npm install -g @cloudant/couchbackup
 ```
 {: codeblock}
 
-For more information, see [`couchbackup`](https://github.com/cloudant/couchbackup){: external}.
+For more information, see [`couchbackup`](https://github.com/IBM/couchbackup){: external}.
 
 ### Unsupported tools
 {: #unsupported-tools-cl}
@@ -131,7 +133,7 @@ Unsupported tools are not maintained or supported by {{site.data.keyword.cloudan
 
 A tool that you use from the command line to transfer data.
 
-For more information, see [`curl`](https://curl.haxx.se/){: external}.
+For more information, see [`curl`](https://curl.se/){: external}.
 
 #### `jq`
 {: #jq-cl}
@@ -197,17 +199,3 @@ npm install -g couchreplicate
 {: codeblock}
 
 For more information, see [`couchreplicate`](https://www.npmjs.com/package/couchreplicate){: external}.
-
-#### `couchxray` (deprecated)
-{: #couchxray-cl}
-
-A tool that you use from the command line to see the CouchDB features used by a database.
-
-To install `couchxray`, run the following command by using `npm`:
-
-```sh
-npm install -g couchxray
-```
-{: codeblock}
-
-For more information, see [`couchxray`](https://www.npmjs.com/package/couchxray){: external}.

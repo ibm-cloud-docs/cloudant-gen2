@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-25"
+lastupdated: "2026-12-01"
 
 keywords: api keys, enable iam, provisioning, making requests, required client libraries, actions, endpoints, map actions to iam roles, manage credentials
 
@@ -12,12 +12,14 @@ subcollection: cloudant-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Managing access for {{site.data.keyword.cloudant_short_notm}}
+# Managing access for {{site.data.keyword.cloudant_short_notm}} with IAM roles and policies
 {: #managing-access-for-cloudant}
+
+Manage access to {{site.data.keyword.cloudant_short_notm}} with IAM. Learn about policy enforcement, database-level policies, roles and actions, IAM credentials in requests, and fixes.
+{: shortdesc}
 
 {{site.data.keyword.cloud}} Identity and Access Management provides a unified
 approach to managing user identities, services, and access control.
-{: shortdesc}
 
 The following text describes the integration of {{site.data.keyword.cloudantfull}} with {{site.data.keyword.cloud_notm}} Identity and
 Access Management. The following topics are discussed:
