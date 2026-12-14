@@ -2,7 +2,7 @@
 
 copyright:
   years:  2026, 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-14"
 
 keywords: restricting access to cloudant databases, cloudant cbr
 
@@ -65,6 +65,10 @@ A network zone represents an allowlist of IP addresses where an access request i
 
 * IP addresses, which include individual addresses, ranges, or subnets.
 * VPCs.
+* Cloud Service.
+
+If you want to replicate data to a {{site.data.keyword.cloudant_short_notm}} instance that is protected by context-based restrictions, you must add {{site.data.keyword.cloudant_short_notm}} as a **Service** location that is allowed to access the target {{site.data.keyword.cloudant_short_notm}} instance.
+{: important}
 
 ### Creating network zones in the UI
 {: #network-zone-ui}
@@ -80,10 +84,7 @@ A network zone represents an allowlist of IP addresses where an access request i
 
 1. Choose your *Allowed VPCs*, selecting as many as you like.
 
-1. **Reference a service**: You can select {{site.data.keyword.cloudant_short_notm}} as a source service for context-based restrictions, but not as a target service. In the *Service* dropdown, select the {{site.data.keyword.cloudant_short_notm}} service. If the zone you create is associated with a rule targeting {{site.data.keyword.cloudant_short_notm}}, then a service reference is not allowed.
-
-Service references function only from {{site.data.keyword.keymanagementserviceshort}} service to {{site.data.keyword.cloudant_short_notm}}.
-{: important}
+2. **Reference a service**: You can select {{site.data.keyword.cloudant_short_notm}} as a source service for context-based restrictions. In the *Service* dropdown, select the {{site.data.keyword.cloudant_short_notm}} service.
 
 ### Create network zones in the CLI
 {: #network-zone-cli}
