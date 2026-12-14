@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-14"
 
 keywords: replication, configuring replication, _replicator database, start replicating with dashboard, run replication across different accounts, run replication on source or destination, checkpoints, permissions, two-way replication, continuous replication, filtered replication, selector, monitoring replication, replication scheduler, replication states, tuning replication speed, throttling replication, bulk get
 
@@ -83,6 +83,9 @@ After the document is written to the `_replicator` database on the _mediator_ in
 Steps 1 through 5 are repeated until there are no more changes for one-shot replications, or indefinitely for continuous replications.
 
 For replications mediated by {{site.data.keyword.cloudant_short_notm}} Gen 2, the `source` and `target` must be {{site.data.keyword.cloudant_short_notm}} Gen 2 instances and the URLs supplied must be each instance's **private endpoint**.
+{: important}
+
+If the target {{site.data.keyword.cloudant_short_notm}} Gen 2 instance is protected by context-based restrictions, you must add {{site.data.keyword.cloudant_short_notm}} as a **Service** location that is allowed to access the target instance. For more information, see [Creating network zones](/docs/cloudant-gen2?topic=cloudant-gen2-cbr#network-zone).
 {: important}
 
 For replications where the `source` or `target` is {{site.data.keyword.cloudant_short_notm}} Gen 1, Apache CouchDB, or [PouchDB](https://pouchdb.com/){: external}, a {{site.data.keyword.cloudant_short_notm}} Gen 2 database can be the `source` or the `target`, and the Gen 2 URLs supplied must be the instance's **public endpoint**. Such replications cannot be mediated by {{site.data.keyword.cloudant_short_notm}} Gen 2.
