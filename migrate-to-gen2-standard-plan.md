@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026, 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-17"
 
 keywords: cloudant standard migration, gen1 to gen2, classic infrastructure, vpc, replication, private endpoints, iam authentication
 
@@ -252,3 +252,26 @@ After your applications are confirmed to be running on the target:
 1. Delete migration-related service credentials that are no longer needed.
 1. Keep the Gen 1 source instance available through your planned retention period before decommissioning it, in line with your rollback policy.
 1. Delete the source instance from the {{site.data.keyword.cloud_notm}} dashboard only after validation and retention requirements are met.
+1. If your source instance is hosted on a {{site.data.keyword.cloudant_short_notm}} Standard Dedicated environment, ensure that all instances hosted on that environment are migrated before decommisioning the host cluster.
+1. If you migrated from a legacy dedicated-hosted service, see [Decommissioning a legacy dedicated-hosted cluster](#decommissioning-legacy-dedicated).
+
+### Decommissioning a legacy dedicated-hosted cluster
+{: #decommissioning-legacy-dedicated}
+
+This section applies only if you migrated from an {{site.data.keyword.cloudant_short_notm}} legacy dedicated-hosted service (such an instance will  have friendly hostname such as `acmecorp.cloudant.com` rather than a hostname containing a UUID). It extends the previous post-migration tasks. If you migrated from a multi-tenant Standard plan instance or Standard Dedicated plan instance, skip this section.
+{: note}
+
+Legacy dedicated-hosted clusters don't appear in the {{site.data.keyword.cloud_notm}} dashboard, so you can't delete them by using the console, the CLI, or Terraform.
+
+A cluster can host more than one {{site.data.keyword.cloudant_short_notm}} instance. IBM can decommission the cluster only after you migrate all of the instances that it hosts and delete all of their data.
+
+To decommission a legacy dedicated-hosted cluster, complete the following steps:
+
+1. Migrate every {{site.data.keyword.cloudant_short_notm}} instance that is hosted on the cluster to Gen 2, and confirm that your applications no longer use the source instances.
+1. Delete all of the data on the cluster. For each instance, delete all of the databases by using the {{site.data.keyword.cloudant_short_notm}} Dashboard or the [`DELETE /{db}` API](/docs/apis/cloudant/cloudant-gen1#deletedatabase). IBM Support can't delete your data on your behalf.
+1. Ask the cluster administrator to open a support ticket through the [{{site.data.keyword.cloud_notm}} Support portal](https://www.ibm.com/cloud/support){: external} to request decommissioning of the cluster.
+
+After IBM receives a valid support ticket from the cluster administrator and confirms that all of the data is deleted, IBM removes the cluster as soon as possible.
+
+Deleting databases is permanent. Before you delete any data, confirm that you migrated all of it successfully and that you meet your retention requirements.
+{: important}
